@@ -30,8 +30,8 @@ const PREVIOUS_SPECIAL_MATH_LOOKUP: Record<string, Record<string, number>> = {
   "unyielding": { specialBonus: 3 },
   "powered": { apRegen: 0.05 },
   "poisoners": { pr: 50 },
-  "fireproof": { fr: 50 },
-  "warming": { cr: 50 },
+  "pyro-technicians": { fr: 50 },
+  "cryologists": { cr: 50 },
   "hazmat": { rr: 50 },
   "rapid": { damagePct: 0.05 },
   "explosive": { damagePct: 0.2 },
@@ -53,13 +53,13 @@ const PREVIOUS_SPECIAL_MATH_LOOKUP: Record<string, Record<string, number>> = {
 
 describe("legendary effect truth pack", () => {
   it("is stamped with the patch it was verified against", () => {
-    expect(LEGENDARY_EFFECT_MODEL_PATCH).toBe(70);
-    expect(LEGENDARY_EFFECT_MODEL_VERIFIED_AT).toBe("2026-09-18");
+    expect(LEGENDARY_EFFECT_MODEL_PATCH).toBe(72);
+    expect(LEGENDARY_EFFECT_MODEL_VERIFIED_AT).toBe("2026-12-15");
   });
 
-  it("pins the verified Patch 70 damage numbers", () => {
+  it("pins the verified Patch 72 damage numbers", () => {
     expect(requireEffectNumber("bloodied", "cap")).toBe(1.3);
-    expect(requireEffectNumber("bloodied", "capAtMissingHealth")).toBe(0.95);
+    expect(requireEffectNumber("bloodied", "capAtMissingHealth")).toBe(0.8);
     expect(requireEffectNumber("junkies", "perUnit")).toBe(0.1);
     expect(requireEffectNumber("junkies", "cap")).toBe(1.0);
     expect(requireEffectNumber("two-shot", "value")).toBe(0.75);
@@ -96,17 +96,23 @@ describe("legendary effect truth pack", () => {
     expect(requireEffectNumber("lucid", "threshold")).toBe(80);
     expect(requireEffectNumber("pyromaniacs", "value")).toBe(0.5);
     expect(requireEffectNumber("vipers", "value")).toBe(0.5);
+    expect(requireEffectNumber("icemens", "value")).toBe(0.5);
+    expect(requireEffectNumber("retaliators", "value")).toBe(0.5);
+    expect(requireEffectNumber("stabilizers", "value")).toBe(0.4);
     expect(requireEffectNumber("vital", "value")).toBe(0.5);
     expect(requireEffectNumber("rapid", "value")).toBe(1.25);
+    expect(requireEffectNumber("rapid", "meleeValue")).toBe(1.4);
+    expect(requireEffectNumber("rapid", "chargeTimeMultiplier")).toBe(0.75);
     expect(requireEffectNumber("quad", "value")).toBe(4);
     expect(requireEffectNumber("explosive", "value")).toBe(0.2);
   });
 
-  it("pins the Patch 66 armour numbers", () => {
+  it("pins the Patch 72 elemental resist + weapon numbers", () => {
     expect(requireEffectNumber("overeaters", "value")).toBe(40);
     expect(getEffectModel("overeaters")?.kind).toBe("max-hp");
-    for (const slug of ["poisoners", "fireproof", "warming", "hazmat"]) {
+    for (const slug of ["poisoners", "pyro-technicians", "cryologists", "hazmat"]) {
       expect(requireEffectNumber(slug, "value")).toBe(50);
+      expect(requireEffectNumber(slug, "weaponDamagePct")).toBe(0.3);
       expect(getEffectModel(slug)?.kind).toBe("flat-resist");
     }
     expect(requireEffectNumber("unyielding", "value")).toBe(3);

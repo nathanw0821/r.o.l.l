@@ -300,7 +300,7 @@
       "model": "note-only",
       "ranks": 1,
       "confidence": "verified",
-      "source": "Patch 62: damage and AP regen as health drops; no Damage Resistance any more. The damage part is perk-curves-p70.json perks/nerdragedamagebonus (+80% at 5% HP, +40% at 20%, +1% at 80%), applied in combat-firepower-engine.ts."
+      "source": "Patch 72: damage and AP regen cap at <=20% HP (+60% damage, +25% AP regen); no Damage Resistance. Applied via perks/nerdragedamagebonus and perks/nerdrageapbonus."
     },
     "tenderizer": {
       "id": "tenderizer",
@@ -332,9 +332,9 @@
       "condition": "always",
       "maxPct": 10,
       "scaling": "health-low",
-      "fullAtHealthPct": 5,
-      "confidence": "approximate",
-      "source": "Up to 10% damage reduction, full at 5% HP, linear towards 0 at 100% HP. Stacking across pieces unverified: modelled once per set."
+      "fullAtHealthPct": 20,
+      "confidence": "datamined",
+      "source": "Patch 72 live client data (1.7.28.16): legendarymods/armor_bolstering_01..05, full 10% per piece at <=20% HP, multiplicative stacking across 1-5 pieces (up to 41% reduction)."
     },
     "mutants": {
       "id": "mutants",
@@ -411,8 +411,8 @@
   "evadeDeflect": {
     "deflectHeavyArmorMultiplier": 1.5,
     "deflectDamageTakenPct": 50,
-    "chanceCapPct": 100,
-    "source": "Deflect reflects 100% of a ranged hit and the player takes 50% of it; +50% Deflect chance multiplier in heavy armor or Power Armor."
+    "chanceCapPct": 95,
+    "source": "Deflect reflects 100% of a ranged hit and the player takes 50% of it; +50% Deflect chance multiplier in heavy armor or Power Armor; Evade capped at 95% (Patch 72)."
   },
   "powerArmorInnate": {
     "perPiecePct": 0,

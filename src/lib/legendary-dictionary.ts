@@ -13,19 +13,19 @@ export const LEGENDARY_MOD_DICTIONARY = {
     "Vampire's", "Vanguard's", "Heavyweight", "Zealot's"
   ],
   "2_STAR": [
-    "Agility", "Antiseptic", "Basher's", "Charisma", "Crippling", "Elementalist", 
-    "Endurance", "Explosive", "Fierce", "Fireproof", "Glutton", "Hardy", "HazMat", 
+    "Agility", "Antiseptic", "Basher's", "Charisma", "Crippling", "Cryologist's", "Elementalist", 
+    "Endurance", "Explosive", "Fierce", "Glutton", "Hardy", "HazMat", 
     "Heavy Hitter's", "Hitman's", "Inertial", "Intelligence", "Last Shot", "Luck", 
-    "Pain Killer", "Perception", "Pick Pocketer's", "Poisoner's", "Powered", 
+    "Pain Killer", "Perception", "Pick Pocketer's", "Poisoner's", "Powered", "Pyro-Technician's", 
     "Rapid", "Riposting", "Rushing", "Steady", "Strength", "V.A.T.S. Enhanced", 
-    "Vital", "Warming"
+    "Vital"
   ],
   "3_STAR": [
     "Acrobat's", "Active", "Adamantium", "Agility", "Arms Keeper's", "Barbarian", 
     "Belted", "Blocker", "Burning", "Cavalier's", "Charisma", "Defender's", 
     "Dissipating", "Diver's", "Doctor's", "Durability", "Electrified", "Endurance", 
     "Frozen", "Ghost's", "Glowing", "Healthy", "Intelligence", "Lightweight", 
-    "Luck", "Lucky", "Nimble", "Pack Rat's", "Perception", "Reflex", "Resilient", 
+    "Luck", "Lucky Hit", "Nimble", "Pack Rat's", "Perception", "Reflex", "Resilient", 
     "Safecracker's", "Secret Agent's", "Sentinel's", "Steadfast", "Strength", 
     "Swift", "Thru-hiker's", "Toxic", "V.A.T.S. Optimized"
   ],
@@ -34,7 +34,7 @@ export const LEGENDARY_MOD_DICTIONARY = {
     "Combo-Breaker's", "Conductor's", "Electrician's", "Encircler's", "Fencer's", 
     "Fracturer's", "Hauler's", "Icemen's", "Limit-Breaking", "Miasma's", "Pin-Pointer's", 
     "Polished", "Pounder's", "Propelling", "Pyromaniac's", "Radioactive-Powered", 
-    "Raging", "Ranger's", "Reflective", "Rejuvenator's", "Runner's", "Satiated", "Sawbones's", 
+    "Raging", "Ranger's", "Reflective", "Rejuvenator's", "Retaliator's", "Runner's", "Satiated", "Sawbones", 
     "Scanner's", "Severing", "Stabilizer's", "Stalwart's", "Tanky's", "Tarnished", "Thrill-Seeker's", "Vector", "Viper's"
   ]
 };
@@ -109,6 +109,12 @@ Object.values(LEGENDARY_MOD_DICTIONARY).forEach((mods) => {
       NORMALIZED_MOD_MAP[norm("Arms Keeper")] = canonical;
     }
     
+    // Legacy Patch <=70 OCR aliases
+    NORMALIZED_MOD_MAP["warming"] = "Cryologist's";
+    NORMALIZED_MOD_MAP["fireproof"] = "Pyro-Technician's";
+    NORMALIZED_MOD_MAP["lucky"] = "Lucky Hit";
+    NORMALIZED_MOD_MAP["sawboness"] = "Sawbones";
+
     // Localized Variants
     const translations = MOD_TRANSLATIONS[canonical] || [];
     translations.forEach(variant => {

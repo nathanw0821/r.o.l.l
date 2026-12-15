@@ -34,7 +34,8 @@ export type LegendaryEffectKind =
   | "explosive-damage"
   | "carry-weight"
   | "heal-on-hit"
-  | "stealth-field";
+  | "stealth-field"
+  | "stability";
 
 export type LegendaryEffectAppliesTo = "weapon" | "armor" | "universal";
 
@@ -47,6 +48,14 @@ export type LegendaryEffectModel = {
   kind: LegendaryEffectKind;
   /** Primary magnitude (fraction of base damage, percent, or flat points — see `kind`). */
   value?: number;
+  /** Melee weapon speed multiplier when a mod differs between ranged and melee (Rapid). */
+  meleeValue?: number;
+  /** Charge-time multiplier on charging weapons (Rapid). */
+  chargeTimeMultiplier?: number;
+  /** Weapon-side elemental damage multiplier when an armor resist mod also rolls on weapons. */
+  weaponDamagePct?: number;
+  /** Element boosted on weapons for dual-role 2-star elemental mods. */
+  weaponDamageType?: "fire" | "cryo" | "poison" | "radiation";
   /** Magnitude added per stack / addiction / mutation / crippled limb. */
   perUnit?: number;
   /** Highest number of units counted before the cap applies. */
@@ -92,14 +101,19 @@ const KINDS = new Set<string>([
   "carry-weight",
   "heal-on-hit",
   "stealth-field",
+  "stability",
 ]);
 
 const APPLIES_TO = new Set<string>(["weapon", "armor", "universal"]);
 const CONFIDENCE = new Set<string>(["verified", "datamined", "approximate"]);
 const RESIST_KEYS = new Set<string>(["dr", "er", "fr", "cr", "pr", "rr"]);
+const WEAPON_DAMAGE_TYPES = new Set<string>(["fire", "cryo", "poison", "radiation"]);
 
 const NUMERIC_FIELDS = [
   "value",
+  "meleeValue",
+  "chargeTimeMultiplier",
+  "weaponDamagePct",
   "perUnit",
   "maxStacks",
   "cap",
@@ -160,6 +174,12 @@ function validatePack(raw: unknown): LegendaryEffectPack {
     }
     if (entry.kind === "flat-resist" && entry.resist === undefined) {
       fail(`effect "${key}" is a flat-resist entry without a resist key`);
+    }
+    if (
+      entry.weaponDamageType !== undefined &&
+      (typeof entry.weaponDamageType !== "string" || !WEAPON_DAMAGE_TYPES.has(entry.weaponDamageType))
+    ) {
+      fail(`effect "${key}" has weaponDamageType "${String(entry.weaponDamageType)}"`);
     }
 
     let hasNumber = false;

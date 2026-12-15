@@ -378,7 +378,9 @@ export default function BuilderExperimentClient({
         targetBleeding: Boolean(switchboardState?.targetBleeding),
         targetBurning: Boolean(switchboardState?.targetBurning),
         targetPoisoned: Boolean(switchboardState?.targetPoisoned),
+        targetFrozen: Boolean(switchboardState?.targetFrozen),
         targetCrippledLimbs: switchboardState?.targetCrippledLimbs ?? 0,
+        wasHitByMeleeRecently: Boolean(switchboardState?.wasHitByMeleeRecently),
         feralPct: switchboardState?.feralPct ?? 100,
         intelligence: statsBand.special.int,
         isGhoul: payload.ghoul,
@@ -444,8 +446,15 @@ export default function BuilderExperimentClient({
       rangedWeaponEquipped: activeWeaponPiece.weaponSub !== "melee",
       isDiseased: Boolean(switchboardState?.isDiseased),
       isOverEncumbered: Boolean(switchboardState?.isOverEncumbered),
+      healthPct: switchboardState?.healthPct ?? 100,
+      hasEmergencyProtocols:
+        isPA &&
+        (payload.powerArmorPiecesEquipped[1] ?? true) &&
+        payload.armorPieceCrafting[1]?.miscModId === "emergency-protocols",
+      worldPetSpecies: switchboardState?.worldPetSpecies ?? null,
+      petCarrierRank: switchboardState?.petCarrierRank ?? 0,
     });
-  }, [equippedModsOrdered, statsBand.special, equippedPerkCards, totals.hp, totals.apRegen, totals.carryWeight, weaponFirepowerResult, payload.ghoul, isPA, switchboardState, activeWeaponPiece.weaponSub]);
+  }, [equippedModsOrdered, statsBand.special, equippedPerkCards, totals.hp, totals.apRegen, totals.carryWeight, weaponFirepowerResult, payload.ghoul, payload.powerArmorPiecesEquipped, payload.armorPieceCrafting, isPA, switchboardState, activeWeaponPiece.weaponSub]);
   const statsBandWithVitals = React.useMemo(
     () => ({ ...statsBand, maxHp: vitals.maxHp, maxAp: vitals.maxAp, carryWeight: vitals.carryWeight }),
     [statsBand, vitals],
@@ -943,7 +952,17 @@ export default function BuilderExperimentClient({
         weaponFirepowerResult={weaponFirepowerResult}
         payload={payload}
         setPayload={setPayload}
-        activeTacticalTags={[...stanceAndBiometricsLayer.activeTacticalTags, ...getArmorSetBonusTags(effectiveArmorSetKeys)]}
+        activeTacticalTags={[
+          ...stanceAndBiometricsLayer.activeTacticalTags,
+          ...getArmorSetBonusTags(effectiveArmorSetKeys),
+          ...(switchboardState?.worldPetSpecies
+            ? [
+                `World Pet: ${switchboardState.worldPetSpecies.charAt(0).toUpperCase() + switchboardState.worldPetSpecies.slice(1)}${
+                  (switchboardState.petCarrierRank ?? 0) > 0 ? ` (+${(switchboardState.petCarrierRank ?? 0) * 10} CW)` : ""
+                }`,
+              ]
+            : []),
+        ]}
         defensiveProfile={defensiveProfile}
         playerResists={{ dr: totals.dr, er: totals.er }}
         armorModeIsPA={isPA}

@@ -1,6 +1,6 @@
 /**
- * Reader for the datamined Patch 70 curve tables in `src/data/truth/perk-curves-p70.json`
- * (SeventySix - Startup.ba2, build 1.7.26.13). Each curve is a list of `[x, y]` control points;
+ * Reader for the datamined Patch 72 curve tables in `src/data/truth/perk-curves-p72.json`
+ * (SeventySix - Startup.ba2, build 1.7.28.16). Each curve is a list of `[x, y]` control points;
  * values between points are read linearly (standard curve-table behaviour, assumed in the pack's
  * `$comment`) and clamped to the first and last point.
  *
@@ -8,7 +8,7 @@
  * normal SPECIAL maximum, and the x = 100 point is only reachable with boosts. Reading the
  * x = 100 value as the SPECIAL-15 value was the bug fixed on 2026-10-12.
  */
-import perkCurves from "@/data/truth/perk-curves-p70.json";
+import perkCurves from "@/data/truth/perk-curves-p72.json";
 
 const CURVES = perkCurves.curves as unknown as Record<string, readonly (readonly [number, number])[]>;
 
@@ -17,7 +17,7 @@ export type PerkCurveName = keyof typeof perkCurves.curves;
 /** The control points of a curve; throws on an unknown name so a typo cannot read as zero. */
 export function perkCurvePoints(name: PerkCurveName): readonly (readonly [number, number])[] {
   const curve = CURVES[name];
-  if (!curve || curve.length === 0) throw new Error(`perk-curves-p70.json has no curve ${String(name)}`);
+  if (!curve || curve.length === 0) throw new Error(`perk-curves-p72.json has no curve ${String(name)}`);
   return curve;
 }
 

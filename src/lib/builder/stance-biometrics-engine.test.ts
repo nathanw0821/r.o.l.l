@@ -334,7 +334,7 @@ describe("stance-biometrics-engine", () => {
     expect(res.activeTacticalTags).toContain("Sentinel's (-5% damage taken · standing still)");
   });
 
-  it("Bolstering no longer adds flat DR/ER: Patch 66 made it a reducer that is full (-10%) at 5% HP", () => {
+  it("Bolstering no longer adds flat DR/ER: Patch 72 stacks 1-5 pcs multiplicatively at <=20% HP (-19% for 2 pcs)", () => {
     const mods = [createMockMod("bolstering", "Bolstering"), createMockMod("bolstering", "Bolstering")];
     const low = calculateStanceAndBiometricModifiers({
       switchboard: baseSwitchboard({ healthPct: 5 }),
@@ -344,7 +344,7 @@ describe("stance-biometrics-engine", () => {
     expect(low.layer.dr).toBe(0);
     expect(low.layer.er).toBe(0);
     expect(low.resistanceBreakdowns).toHaveLength(0);
-    expect(low.activeTacticalTags).toContain("Bolstering (approx.) (-10% damage taken · 5% HP)");
+    expect(low.activeTacticalTags).toContain("Bolstering ×2 (-19% damage taken · 5% HP)");
 
     const full = calculateStanceAndBiometricModifiers({
       switchboard: baseSwitchboard({ healthPct: 100 }),

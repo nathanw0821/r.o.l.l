@@ -285,7 +285,7 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "effectName": "Bloodied",
     "tierLabel": "1 Star",
     "categories": "Weapon: Ranged \u2022 Weapon: Melee",
-    "description": "Damage increases up to +130% as Health decreases.",
+    "description": "Damage increases up to +130% as Health decreases (full bonus at 20% HP).",
     "extraComponent": "1 Adrenal Reaction Serum",
     "legendaryModules": 15,
     "notes": "",
@@ -322,7 +322,7 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "effectName": "Bolstering",
     "tierLabel": "1 Star",
     "categories": "Armor \u2022 Power Armor",
-    "description": "Grants up to 10% Damage Reduction at lower Health Percent.",
+    "description": "Grants up to 10% Damage Reduction per piece at lower Health (full bonus at 20% HP; stacks multiplicatively up to 41% across 5 pieces).",
     "extraComponent": "5 Med-X",
     "legendaryModules": 15,
     "notes": "",
@@ -1225,7 +1225,7 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "id": "effect-1star-stalkers",
     "effectName": "Stalker's",
     "tierLabel": "1 Star",
-    "categories": "Weapon: Ranged",
+    "categories": "Weapon: Ranged \u2022 Weapon: Melee",
     "description": "+100% sneak attack damage.",
     "extraComponent": "1 Calmex",
     "legendaryModules": 15,
@@ -1249,6 +1249,11 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
       {
         "category": {
           "name": "Weapon: Ranged"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Melee"
         }
       }
     ]
@@ -1845,7 +1850,7 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "id": "effect-2star-fierce",
     "effectName": "Fierce",
     "tierLabel": "2 Star",
-    "categories": "Armor \u2022 Power Armor",
+    "categories": "Armor",
     "description": "Fortify limb resistance based on Kill Streak count (1% per kill).",
     "extraComponent": "1 Bobblehead: Strength",
     "legendaryModules": 30,
@@ -1871,25 +1876,20 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
         "category": {
           "name": "Armor"
         }
-      },
-      {
-        "category": {
-          "name": "Power Armor"
-        }
       }
     ]
   },
   {
-    "id": "effect-2star-fireproof",
-    "effectName": "Fireproof",
+    "id": "effect-2star-pyro-technicians",
+    "effectName": "Pyro-Technician's",
     "tierLabel": "2 Star",
-    "categories": "Armor \u2022 Power Armor",
-    "description": "+25 Fire Resistance.",
-    "extraComponent": "10 Floater Flamer Puc Sac",
+    "categories": "Armor \u2022 Power Armor \u2022 Weapon: Ranged \u2022 Weapon: Melee",
+    "description": "[Armor/PA] +50 Fire Resistance. [Weapon] +30% Fire Damage.",
+    "extraComponent": "10 Floater Flamer Pus Sac",
     "legendaryModules": 30,
-    "notes": "",
+    "notes": "Renamed from Fireproof; expanded to weapons in Patch 72 (World Pets).",
     "origins": [
-      "Scrapping Fireproof Items",
+      "Scrapping Pyro-Technician's Items",
       "Legendary Crafting"
     ],
     "unlocked": false,
@@ -1898,7 +1898,7 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "unlockedBy": [],
     "selectionSource": "default",
     "effect": {
-      "name": "Fireproof"
+      "name": "Pyro-Technician's"
     },
     "tier": {
       "label": "2 Star"
@@ -1912,6 +1912,16 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
       {
         "category": {
           "name": "Power Armor"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Ranged"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Melee"
         }
       }
     ]
@@ -1994,11 +2004,11 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "id": "effect-2star-hazmat",
     "effectName": "HazMat",
     "tierLabel": "2 Star",
-    "categories": "Armor \u2022 Power Armor",
-    "description": "+25 Radiation Resistance.",
+    "categories": "Armor \u2022 Power Armor \u2022 Weapon: Ranged \u2022 Weapon: Melee",
+    "description": "[Armor/PA] +50 Radiation Resistance. [Weapon] +30% Radiation Damage.",
     "extraComponent": "10 Rad-x",
     "legendaryModules": 30,
-    "notes": "",
+    "notes": "Expanded to weapons in Patch 72 (World Pets).",
     "origins": [
       "Scrapping HazMat Items",
       "Legendary Crafting"
@@ -2023,6 +2033,16 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
       {
         "category": {
           "name": "Power Armor"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Ranged"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Melee"
         }
       }
     ]
@@ -2346,11 +2366,11 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "id": "effect-2star-poisoners",
     "effectName": "Poisoner's",
     "tierLabel": "2 Star",
-    "categories": "Armor \u2022 Power Armor",
-    "description": "+25 Poison Resistance.",
-    "extraComponent": "10 Floater Gnasher Puc Sac",
+    "categories": "Armor \u2022 Power Armor \u2022 Weapon: Ranged \u2022 Weapon: Melee",
+    "description": "[Armor/PA] +50 Poison Resistance. [Weapon] +30% Poison Damage.",
+    "extraComponent": "10 Floater Gnasher Pus Sac",
     "legendaryModules": 30,
-    "notes": "",
+    "notes": "Expanded to weapons in Patch 72 (World Pets).",
     "origins": [
       "Scrapping Poisoner's Items",
       "Legendary Crafting"
@@ -2375,6 +2395,16 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
       {
         "category": {
           "name": "Power Armor"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Ranged"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Melee"
         }
       }
     ]
@@ -2421,7 +2451,7 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "effectName": "Rapid",
     "tierLabel": "2 Star",
     "categories": "Weapon: Ranged \u2022 Weapon: Melee",
-    "description": "[Ranged] +25% weapon speed. [Melee] +40% weapon speed.",
+    "description": "[Ranged] +25% weapon speed, -25% charge time on charging weapons. [Melee] +40% weapon speed.",
     "extraComponent": "1 Speed Demon Serum",
     "legendaryModules": 30,
     "notes": "",
@@ -2662,16 +2692,16 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     ]
   },
   {
-    "id": "effect-2star-warming",
-    "effectName": "Warming",
+    "id": "effect-2star-cryologists",
+    "effectName": "Cryologist's",
     "tierLabel": "2 Star",
-    "categories": "Armor \u2022 Power Armor",
-    "description": "+25 Cryo Resistance.",
+    "categories": "Armor \u2022 Power Armor \u2022 Weapon: Ranged \u2022 Weapon: Melee",
+    "description": "[Armor/PA] +50 Cryo Resistance. [Weapon] +30% Cryo Damage.",
     "extraComponent": "10 Floater Freezer Pus Sac",
     "legendaryModules": 30,
-    "notes": "",
+    "notes": "Renamed from Warming; expanded to weapons in Patch 72 (World Pets).",
     "origins": [
-      "Scrapping Warming Items",
+      "Scrapping Cryologist's Items",
       "Legendary Crafting"
     ],
     "unlocked": false,
@@ -2680,7 +2710,7 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "unlockedBy": [],
     "selectionSource": "default",
     "effect": {
-      "name": "Warming"
+      "name": "Cryologist's"
     },
     "tier": {
       "label": "2 Star"
@@ -2694,6 +2724,16 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
       {
         "category": {
           "name": "Power Armor"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Ranged"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Melee"
         }
       }
     ]
@@ -2980,11 +3020,11 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "id": "effect-3star-burning",
     "effectName": "Burning",
     "tierLabel": "3 Star",
-    "categories": "Armor \u2022 Power Armor",
-    "description": "5% chance to deal 12 Fire damage per second for 3s to melee attackers.",
+    "categories": "Armor \u2022 Power Armor \u2022 Weapon: Ranged \u2022 Weapon: Melee",
+    "description": "30% chance to deal 19\u2013115 Fire damage per second for 3s (scales 1\u20136 pieces across equipped armor and weapon).",
     "extraComponent": "15 Floater Flamer Pus Sac",
     "legendaryModules": 60,
-    "notes": "",
+    "notes": "Expanded to weapons and buffed from 5% to 30% proc chance in Patch 72 (World Pets).",
     "origins": [
       "Scrapping Burning Items",
       "Legendary Crafting"
@@ -3009,6 +3049,16 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
       {
         "category": {
           "name": "Power Armor"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Ranged"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Melee"
         }
       }
     ]
@@ -3287,7 +3337,7 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "effectName": "Electrified",
     "tierLabel": "3 Star",
     "categories": "Armor \u2022 Power Armor",
-    "description": "5% chance to deal 12 Energy damage per second for 3s to melee attackers.",
+    "description": "30% chance to deal 18\u2013105 Energy damage per second for 3s to melee attackers (scales with equipped pieces).",
     "extraComponent": "1 Electrically Charged Serum",
     "legendaryModules": 60,
     "notes": "",
@@ -3360,11 +3410,11 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "id": "effect-3star-frozen",
     "effectName": "Frozen",
     "tierLabel": "3 Star",
-    "categories": "Armor \u2022 Power Armor",
-    "description": "5% chance to deal 12 Cryo damage per second for 4s to melee attackers.",
+    "categories": "Armor \u2022 Power Armor \u2022 Weapon: Ranged \u2022 Weapon: Melee",
+    "description": "30% chance to deal 12\u201372 Cryo damage per second for 4s (scales 1\u20136 pieces across equipped armor and weapon).",
     "extraComponent": "15 Floater Freezer Pus Sac",
     "legendaryModules": 60,
-    "notes": "",
+    "notes": "Expanded to weapons and buffed from 5% to 30% proc chance in Patch 72 (World Pets).",
     "origins": [
       "Scrapping Frozen Items",
       "Legendary Crafting"
@@ -3389,6 +3439,16 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
       {
         "category": {
           "name": "Power Armor"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Ranged"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Melee"
         }
       }
     ]
@@ -4068,11 +4128,11 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "id": "effect-3star-toxic",
     "effectName": "Toxic",
     "tierLabel": "3 Star",
-    "categories": "Armor \u2022 Power Armor",
-    "description": "5% chance to deal 12 Poison damage per second for 7s to melee attackers.",
+    "categories": "Armor \u2022 Power Armor \u2022 Weapon: Ranged \u2022 Weapon: Melee",
+    "description": "30% chance to deal 12\u201370 Poison damage per second for 7s (scales 1\u20136 pieces across equipped armor and weapon).",
     "extraComponent": "15 Floater Gnasher Pus Sac",
     "legendaryModules": 60,
-    "notes": "",
+    "notes": "Expanded to weapons and buffed from 5% to 30% proc chance in Patch 72 (World Pets).",
     "origins": [
       "Scrapping Toxic Items",
       "Legendary Crafting"
@@ -4097,6 +4157,16 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
       {
         "category": {
           "name": "Power Armor"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Ranged"
+        }
+      },
+      {
+        "category": {
+          "name": "Weapon: Melee"
         }
       }
     ]
@@ -4585,11 +4655,11 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "id": "effect-4star-icemens",
     "effectName": "Icemen's",
     "tierLabel": "4 Star",
-    "categories": "Weapon: Melee",
-    "description": "Applies cryo on hit that slows targets when dealing damage in V.A.T.S.",
+    "categories": "Weapon: Ranged \u2022 Weapon: Melee",
+    "description": "+50% Damage to Frozen Targets.",
     "extraComponent": "5 Pure Fluorescent Flux",
     "legendaryModules": 120,
-    "notes": "RAID: Gleaming Depths (only Stage 4) \u2022 Bigfoot",
+    "notes": "RAID: Gleaming Depths (only Stage 4) \u2022 Bigfoot \u2022 Expanded to all weapons in Patch 72",
     "origins": [
       "RAID: Gleaming Depths (only Stage 4)",
       "Bigfoot"
@@ -4606,6 +4676,11 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
       "label": "4 Star"
     },
     "categoriesRel": [
+      {
+        "category": {
+          "name": "Weapon: Ranged"
+        }
+      },
       {
         "category": {
           "name": "Weapon: Melee"
@@ -5060,6 +5135,39 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     ]
   },
   {
+    "id": "effect-4star-retaliators",
+    "effectName": "Retaliator's",
+    "tierLabel": "4 Star",
+    "categories": "Weapon: Melee",
+    "description": "When hit by a melee attack, your next attack within 5 seconds will deal +50% damage.",
+    "extraComponent": "2 Scorchbeast Heart",
+    "legendaryModules": 120,
+    "notes": "Auto-unlocked by completing Brains in a Jar (150 canisters, Skyline Valley). Cannot be learned by scrapping.",
+    "origins": [
+      "Brains in a Jar (Skyline Valley)",
+      "Legendary Crafting"
+    ],
+    "unlocked": false,
+    "isSeeking": false,
+    "modCount": 0,
+    "unlockedBy": [],
+    "selectionSource": "default",
+    "effect": {
+      "name": "Retaliator's"
+    },
+    "tier": {
+      "label": "4 Star"
+    },
+    "categoriesRel": [
+      {
+        "category": {
+          "name": "Weapon: Melee"
+        }
+      }
+    ],
+    "introducedIn": 72
+  },
+  {
     "id": "effect-4star-runners",
     "effectName": "Runner's",
     "tierLabel": "4 Star",
@@ -5096,8 +5204,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     ]
   },
   {
-    "id": "effect-4star-sawboness",
-    "effectName": "Sawbones's",
+    "id": "effect-4star-sawbones",
+    "effectName": "Sawbones",
     "tierLabel": "4 Star",
     "categories": "Armor \u2022 Power Armor",
     "description": "Health regenerates slowly (+1 Health/s; up to +5 Health/s on full stack).",
@@ -5113,7 +5221,7 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "unlockedBy": [],
     "selectionSource": "default",
     "effect": {
-      "name": "Sawbones's"
+      "name": "Sawbones"
     },
     "tier": {
       "label": "4 Star"
@@ -5204,7 +5312,7 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
     "effectName": "Stabilizer's",
     "tierLabel": "4 Star",
     "categories": "Weapon: Ranged",
-    "description": "Improves Weapon Recoil & Stability by 50%.",
+    "description": "Improves Weapon Cone of Fire, Recoil, and Stability by 40%.",
     "extraComponent": "25 Rubber",
     "legendaryModules": 120,
     "notes": "RAID: Gleaming Depths (only Stage 2) \u2022 Bigfoot",

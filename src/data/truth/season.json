@@ -1,6 +1,6 @@
 {
-  "season": { "number": 26, "name": "Beware the Blood Moon", "start": "2026-09-15" },
-  "legacySeason": { "number": 4, "name": "Armor Ace and the Power Patrol in Cold Steel" },
+  "season": { "number": 27, "name": "You're S.P.E.C.I.A.L.", "start": "2026-12-01" },
+  "legacySeason": { "number": 10, "name": "City of Steel" },
   "event": {
     "id": "the-slasher",
     "name": "The Slasher",
@@ -17,5 +17,5 @@
       { "week": 9, "start": "2026-11-10", "title": "Blood Will Have Blood", "note": "Head Hunts, Super Slasher, Pint-Sized Slasher power armor paint" }
     ]
   },
-  "source": "Bethesda Slasher season overview; falloutbuilds.com Slasher update page"
+  "source": "Bethesda Patch 72 'World Pets' / Season 27 'You're S.P.E.C.I.A.L.' release notes (2026-12-01)"
 }

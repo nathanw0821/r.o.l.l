@@ -56,11 +56,11 @@ describe("tracker tier grouping", () => {
     expect(shouldGroupByTier([], "ALL")).toBe(false);
   });
 
-  it("matches the catalog's tier sizes (149 effects: 39/32/40/38)", () => {
+  it("matches the catalog's tier sizes (150 effects: 39/32/40/39)", () => {
     const rows = FALLBACK_LEGENDARY_EFFECTS.map((r) => ({ unlocked: false, tier: r.tier }));
     const groups = groupRowsByTier(rows, rows);
-    expect(groups.map((g) => g.total)).toEqual([39, 32, 40, 38]);
-    expect(groups.reduce((sum, g) => sum + g.total, 0)).toBe(149);
+    expect(groups.map((g) => g.total)).toEqual([39, 32, 40, 39]);
+    expect(groups.reduce((sum, g) => sum + g.total, 0)).toBe(150);
   });
 
   it("formats header text and progress", () => {

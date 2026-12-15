@@ -263,21 +263,64 @@ describe("calculateDefensiveProfile", () => {
     expect(p.notes.some((n) => n.includes("Nerd Rage"))).toBe(true);
   });
 
-  it("legendary reducers: Vanguard's full at 100% HP, Bolstering full at 5% HP, Mutant's 1%/mutation to 5", () => {
+  it("legendary reducers: Vanguard's full at 100% HP, Bolstering stacks 1-5 pcs at <=20% HP, Mutant's 1%/mutation to 5", () => {
     const slugs = ["vanguards", "bolstering", "mutants"];
     const fullHp = calculateDefensiveProfile([], { isPowerArmor: false, equippedModSlugs: slugs, healthPct: 100, mutationCount: 7 });
     expect(fullHp.reducers.find((r) => r.id === "vanguards")?.pct).toBe(10);
     expect(fullHp.reducers.find((r) => r.id === "bolstering")).toBeUndefined();
     expect(fullHp.reducers.find((r) => r.id === "mutants")?.pct).toBe(5);
 
-    const lowHp = calculateDefensiveProfile([], { isPowerArmor: false, equippedModSlugs: slugs, healthPct: 5, mutationCount: 2 });
-    expect(lowHp.reducers.find((r) => r.id === "vanguards")?.pct).toBe(0.5);
+    const lowHp = calculateDefensiveProfile([], { isPowerArmor: false, equippedModSlugs: slugs, healthPct: 20, mutationCount: 2 });
+    expect(lowHp.reducers.find((r) => r.id === "vanguards")?.pct).toBe(2);
     expect(lowHp.reducers.find((r) => r.id === "bolstering")?.pct).toBe(10);
     expect(lowHp.reducers.find((r) => r.id === "mutants")?.pct).toBe(2);
 
-    const halfHp = calculateDefensiveProfile([], { isPowerArmor: false, equippedModSlugs: ["bolstering"], healthPct: 52.5 });
-    expect(halfHp.reducers[0].pct).toBe(5);
-    expect(halfHp.reducers[0].label).toContain("approx.");
+    const fivePcLow = calculateDefensiveProfile([], {
+      isPowerArmor: false,
+      equippedModSlugs: ["bolstering", "bolstering", "bolstering", "bolstering", "bolstering"],
+      healthPct: 20,
+    });
+    expect(fivePcLow.reducers.find((r) => r.id === "bolstering")?.pct).toBe(41);
+    expect(fivePcLow.reducers.find((r) => r.id === "bolstering")?.label).toBe("Bolstering ×5");
+  });
+
+  it("Patch 72: Hellcat PA set bonus (5% + 5% per PA teammate), Emergency Protocols (-50% at <=20% HP), and 95% Evade cap", () => {
+    const hellcatSolo = calculateDefensiveProfile([], {
+      isPowerArmor: true,
+      matchingSet: true,
+      powerArmorFrameKey: "hellcat",
+      paTeammatesCount: 0,
+    });
+    expect(hellcatSolo.reducers.find((r) => r.id === "hellcat-set")?.pct).toBe(5);
+
+    const hellcatFullTeam = calculateDefensiveProfile([], {
+      isPowerArmor: true,
+      matchingSet: true,
+      powerArmorFrameKey: "hellcat",
+      paTeammatesCount: 3,
+      hasEmergencyProtocols: true,
+      healthPct: 20,
+    });
+    expect(hellcatFullTeam.reducers.find((r) => r.id === "hellcat-set")?.pct).toBe(20);
+    expect(hellcatFullTeam.reducers.find((r) => r.id === "emergency-protocols")?.pct).toBe(50);
+
+    const highEvade = calculateDefensiveProfile(
+      [
+        { cardId: "evasive", rank: 1 },
+        { cardId: "dodgy", rank: 1 },
+        { cardId: "serendipity", rank: 1 },
+        { cardId: "moving-target", rank: 1 },
+      ],
+      {
+        isPowerArmor: false,
+        special: { agi: 100, lck: 100 },
+        healthPct: 20,
+        isSprinting: true,
+        equippedModSlugs: ["reflex", "reflex", "reflex", "reflex", "reflex"],
+      },
+    );
+    expect(highEvade.evadeChance).toBeLessThanOrEqual(95);
+    expect(defensiveTruth.evadeDeflect.chanceCapPct).toBe(95);
   });
 
   it("Cavalier's 10% only while sprinting, Sentinel's 5% only while stationary", () => {

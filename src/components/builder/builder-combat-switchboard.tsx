@@ -54,6 +54,7 @@ import {
   type IncomingDamageType,
 } from "@/lib/builder/perk-defensive-layer";
 import combatConditions from "@/data/truth/combat-conditions.json";
+import worldPetsTruth from "@/data/truth/world-pets.json";
 import { equippedSwitchPerkNames } from "@/lib/builder/switch-perk-hints";
 
 /** Glow meter reading that counts as "Glow high" for the Ghoul cards (combat-conditions.json `glow`). */
@@ -88,7 +89,17 @@ export type CombatSwitchboardState = {
   targetBleeding?: boolean;
   targetBurning?: boolean;
   targetPoisoned?: boolean;
+  targetFrozen?: boolean;
   targetCrippledLimbs?: number;
+  wasHitByMeleeRecently?: boolean;
+  /** Number of teammates wearing Power Armor (0..3) for Hellcat PA set bonus. */
+  paTeammatesCount?: number;
+  /** Active World Pet species ("dog" | "cat" | "radhog" | "deathclaw" | null). */
+  worldPetSpecies?: "dog" | "cat" | "radhog" | "deathclaw" | null;
+  /** World Pet Pet Carrier rank (0..3 -> +0/+10/+20/+30 carry weight). */
+  petCarrierRank?: 0 | 1 | 2 | 3;
+  /** Active mix-and-match World Pet passive buff ids (up to 2). */
+  worldPetBuffs?: string[];
   /** Target-type overrides for Glow Sight / Exterminator (no shipped dummy carries the tag). */
   targetIsGlowing?: boolean;
   targetIsInsect?: boolean;
@@ -276,6 +287,7 @@ const STATE_GROUP_IDS = [
   "impairments",
   "mutations",
   "consumables",
+  "world-pet",
   "audit",
 ] as const;
 type StateGroupId = (typeof STATE_GROUP_IDS)[number];
@@ -512,7 +524,13 @@ export default function BuilderCombatSwitchboard({
       targetBleeding: false,
       targetBurning: false,
       targetPoisoned: false,
+      targetFrozen: false,
       targetCrippledLimbs: 0,
+      wasHitByMeleeRecently: false,
+      paTeammatesCount: 0,
+      worldPetSpecies: null,
+      petCarrierRank: 0,
+      worldPetBuffs: [],
       targetIsGlowing: false,
       targetIsInsect: false,
       combatStance: {
@@ -759,6 +777,20 @@ export default function BuilderCombatSwitchboard({
       : activeCampBuffs.filter((x) => x !== id);
     if (next === activeCampBuffs) return;
     updateField("activeCampBuffs", next);
+  };
+
+  const activeWorldPetBuffs = switchboard.worldPetBuffs || [];
+  const handleToggleWorldPetBuff = (buffId: string) => {
+    if (readOnly) return;
+    if (activeWorldPetBuffs.includes(buffId)) {
+      updateField("worldPetBuffs", activeWorldPetBuffs.filter((id) => id !== buffId));
+      return;
+    }
+    if (activeWorldPetBuffs.length >= worldPetsTruth.maxActiveBuffs) {
+      updateField("worldPetBuffs", [activeWorldPetBuffs[1]!, buffId]);
+      return;
+    }
+    updateField("worldPetBuffs", [...activeWorldPetBuffs, buffId]);
   };
 
   const handleRemoveFoodCategory = (categoryKey: string) => {
@@ -1528,6 +1560,23 @@ export default function BuilderCombatSwitchboard({
                     <span>Another Ghoul on the team (United Ordeal)</span>
                   </label>
                 )}
+                {armorModeIsPA && (switchboard.teamState ?? "casual") !== "solo" && (
+                  <label className="flex items-center gap-2 text-cyan-300 font-bold">
+                    <span>PA Teammates (Hellcat):</span>
+                    <select
+                      disabled={readOnly}
+                      aria-label="Teammates wearing Power Armor"
+                      value={switchboard.paTeammatesCount ?? 0}
+                      onChange={(e) => updateField("paTeammatesCount", parseInt(e.target.value, 10))}
+                      className="rounded bg-slate-900 border border-slate-700 px-2 py-0.5 text-xs text-slate-200 font-mono cursor-pointer"
+                    >
+                      <option value={0}>0 PA (5% DR)</option>
+                      <option value={1}>1 PA (10% DR)</option>
+                      <option value={2}>2 PA (15% DR)</option>
+                      <option value={3}>3 PA (20% DR)</option>
+                    </select>
+                  </label>
+                )}
               </div>
             </div>
           </div>
@@ -2197,6 +2246,8 @@ export default function BuilderCombatSwitchboard({
               switchboard.targetBleeding && "Bleeding",
               switchboard.targetBurning && "Burning",
               switchboard.targetPoisoned && "Poisoned",
+              switchboard.targetFrozen && "Frozen",
+              switchboard.wasHitByMeleeRecently && "Melee counter",
               (switchboard.targetCrippledLimbs ?? 0) > 0 && `${switchboard.targetCrippledLimbs} crippled`,
               switchboard.targetIsGlowing && "Glowing",
               switchboard.targetIsInsect && "Insect",
@@ -2212,7 +2263,7 @@ export default function BuilderCombatSwitchboard({
                 <span>Target Impairments (Enemy Debuffs)</span>
               </div>
               <span className="text-2xs text-dim font-mono">
-                Triggers Severing, Pyromaniac&apos;s, Viper&apos;s, Bully&apos;s, Wound Salter, Deal Sealer, Easy Target, Tormentor, Shotgun Champ, Glow Sight, Exterminator
+                Triggers Severing, Pyromaniac&apos;s, Viper&apos;s, Icemen&apos;s, Retaliator&apos;s, Bully&apos;s, Wound Salter, Deal Sealer, Easy Target, Tormentor, Shotgun Champ, Glow Sight, Exterminator
               </span>
             </div>
 
@@ -2266,6 +2317,40 @@ export default function BuilderCombatSwitchboard({
                   className="rounded bg-slate-900 border-slate-700 text-lime-500 focus:ring-0 cursor-pointer"
                 />
                 <span>🧪 Poisoned</span>
+              </label>
+
+              {/* Frozen Target */}
+              <label className={cn(
+                "flex items-center gap-2 p-2 rounded border cursor-pointer transition-colors text-xs select-none",
+                switchboard.targetFrozen
+                  ? "border-cyan-500/50 bg-cyan-500/10 text-cyan-300 font-semibold"
+                  : "border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700"
+              )}>
+                <input
+                  disabled={readOnly}
+                  type="checkbox"
+                  checked={Boolean(switchboard.targetFrozen)}
+                  onChange={(e) => updateField("targetFrozen", e.target.checked)}
+                  className="rounded bg-slate-900 border-slate-700 text-cyan-500 focus:ring-0 cursor-pointer"
+                />
+                <span>❄️ Frozen</span>
+              </label>
+
+              {/* Hit by melee recently (Retaliator's 4★) */}
+              <label className={cn(
+                "flex items-center gap-2 p-2 rounded border cursor-pointer transition-colors text-xs select-none",
+                switchboard.wasHitByMeleeRecently
+                  ? "border-orange-500/50 bg-orange-500/10 text-orange-300 font-semibold"
+                  : "border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700"
+              )}>
+                <input
+                  disabled={readOnly}
+                  type="checkbox"
+                  checked={Boolean(switchboard.wasHitByMeleeRecently)}
+                  onChange={(e) => updateField("wasHitByMeleeRecently", e.target.checked)}
+                  className="rounded bg-slate-900 border-slate-700 text-orange-500 focus:ring-0 cursor-pointer"
+                />
+                <span>🛡️ Hit by melee (5s)</span>
               </label>
 
               {/* Glowing target (Glow Sight) */}
@@ -2578,6 +2663,131 @@ export default function BuilderCombatSwitchboard({
             )}
           </div>
         </div>
+          </StateGroup>
+
+          <StateGroup
+            id="world-pet"
+            title="World Pet"
+            icon={<Heart className="h-3.5 w-3.5" />}
+            summary={
+              switchboard.worldPetSpecies
+                ? `${worldPetsTruth.species.find((s) => s.id === switchboard.worldPetSpecies)?.name ?? switchboard.worldPetSpecies}${
+                    (switchboard.petCarrierRank ?? 0) > 0 ? ` · +${(switchboard.petCarrierRank ?? 0) * 10} CW` : ""
+                  }${activeWorldPetBuffs.length > 0 ? ` · ${activeWorldPetBuffs.length}/2 buffs` : ""}`
+                : "None"
+            }
+            open={openGroups.has("world-pet")}
+            onToggle={() => toggleGroup("world-pet")}
+          >
+            <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-3 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs font-bold uppercase text-emerald-300">
+                  [ WORLD PET COMPANION ]
+                </div>
+                <span className="text-2xs text-dim font-mono">
+                  Patch 72 · Level cap {worldPetsTruth.maxLevel} · Mix any {worldPetsTruth.maxActiveBuffs} passive buffs
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Active World Pet species">
+                <button
+                  disabled={readOnly}
+                  type="button"
+                  aria-pressed={!switchboard.worldPetSpecies}
+                  onClick={() => updateField("worldPetSpecies", null)}
+                  className={cn(
+                    "min-h-8 px-2.5 rounded border text-2xs font-bold uppercase cursor-pointer transition-colors",
+                    !switchboard.worldPetSpecies
+                      ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-300"
+                      : "border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white"
+                  )}
+                >
+                  None
+                </button>
+                {worldPetsTruth.species.map((sp) => {
+                  const selected = switchboard.worldPetSpecies === sp.id;
+                  return (
+                    <button
+                      key={sp.id}
+                      disabled={readOnly}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => updateField("worldPetSpecies", sp.id as CombatSwitchboardState["worldPetSpecies"])}
+                      className={cn(
+                        "min-h-8 px-2.5 rounded border text-2xs font-bold uppercase cursor-pointer transition-colors",
+                        selected
+                          ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-300"
+                          : "border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white"
+                      )}
+                    >
+                      {sp.name}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {switchboard.worldPetSpecies && (
+                <>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="text-2xs font-bold uppercase text-slate-300">Pet Carrier:</span>
+                    {([0, 1, 2, 3] as const).map((rank) => {
+                      const active = (switchboard.petCarrierRank ?? 0) === rank;
+                      const unlockLvl = rank === 0 ? null : worldPetsTruth.petCarrier.find((c) => c.rank === rank)?.unlockLevel;
+                      return (
+                        <button
+                          key={rank}
+                          disabled={readOnly}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => updateField("petCarrierRank", rank)}
+                          title={unlockLvl ? `Unlocks at Pet Level ${unlockLvl}` : "No carry weight bonus"}
+                          className={cn(
+                            "min-h-8 px-2.5 rounded border text-2xs font-mono font-bold cursor-pointer transition-colors",
+                            active
+                              ? "border-amber-400/60 bg-amber-500/15 text-amber-200"
+                              : "border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white"
+                          )}
+                        >
+                          {rank === 0 ? "Off" : `R${rank} (+${rank * 10} CW · Lv.${unlockLvl})`}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="space-y-1.5 pt-1">
+                    <div className="text-2xs font-bold uppercase text-slate-300">
+                      Passive Pet Buffs ({activeWorldPetBuffs.length}/{worldPetsTruth.maxActiveBuffs} active)
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      {worldPetsTruth.buffs.map((buff) => {
+                        const checked = activeWorldPetBuffs.includes(buff.id);
+                        return (
+                          <button
+                            key={buff.id}
+                            disabled={readOnly}
+                            type="button"
+                            aria-pressed={checked}
+                            onClick={() => handleToggleWorldPetBuff(buff.id)}
+                            className={cn(
+                              "flex flex-col items-start gap-0.5 p-2 rounded border text-left cursor-pointer transition-colors",
+                              checked
+                                ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-200"
+                                : "border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700"
+                            )}
+                          >
+                            <div className="flex items-center justify-between w-full text-2xs font-bold">
+                              <span>{buff.name}</span>
+                              <span className="uppercase text-3xs text-dim">{buff.species}</span>
+                            </div>
+                            <span className="text-3xs text-slate-400">{buff.ranks[2]}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
           </StateGroup>
 
           <StateGroup

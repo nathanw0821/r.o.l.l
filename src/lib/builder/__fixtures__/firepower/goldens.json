@@ -18,11 +18,11 @@
       "firingMode": "vats_crit_cycle",
       "firingModeLabel": "V.A.T.S. (1:1 Crit Every 2nd Shot)",
       "damagePerShot": {
-        "normal": 368,
-        "critical": 844,
+        "normal": 410,
+        "critical": 886,
         "explosiveBonus": 0,
-        "totalPerShot": 368,
-        "activeShotDamage": 606,
+        "totalPerShot": 410,
+        "activeShotDamage": 648,
         "breakdown": [
           {
             "source": "Base Weapon Damage (Lvl 50)",
@@ -34,11 +34,11 @@
           },
           {
             "source": "Nerd Rage (20% HP)",
-            "value": "+40%"
+            "value": "+60%"
           },
           {
             "source": "Bloodied (80% Missing HP)",
-            "value": "+109%"
+            "value": "+130%"
           },
           {
             "source": "Psychotats / Psychobuff",
@@ -86,9 +86,9 @@
         "isQuad": false
       },
       "dps": {
-        "burstDPS": 1325,
-        "criticalCycleDPS": 2182,
-        "activeDPS": 2182,
+        "burstDPS": 1476,
+        "criticalCycleDPS": 2333,
+        "activeDPS": 2333,
         "breakdown": [
           {
             "source": "Base Fire Rate",
@@ -159,13 +159,13 @@
           "description": "Endgame Nuke Boss (300 DR, 70% flat damage reduction)"
         },
         "effectiveDR": 300,
-        "armorMitigationPct": 46,
-        "mitigationRatio": 0.5390999999999999,
-        "normalLanded": 60,
-        "criticalLanded": 185,
-        "burstDPSLanded": 216,
-        "criticalCycleDPSLanded": 441,
-        "activeDPSLanded": 441
+        "armorMitigationPct": 44,
+        "mitigationRatio": 0.5608,
+        "normalLanded": 69,
+        "criticalLanded": 197,
+        "burstDPSLanded": 248,
+        "criticalCycleDPSLanded": 479,
+        "activeDPSLanded": 479
       }
     },
     "earle-williams": {
@@ -186,11 +186,11 @@
       "firingMode": "vats_crit_cycle",
       "firingModeLabel": "V.A.T.S. (1:1 Crit Every 2nd Shot)",
       "damagePerShot": {
-        "normal": 368,
-        "critical": 844,
+        "normal": 410,
+        "critical": 886,
         "explosiveBonus": 0,
-        "totalPerShot": 368,
-        "activeShotDamage": 606,
+        "totalPerShot": 410,
+        "activeShotDamage": 648,
         "breakdown": [
           {
             "source": "Base Weapon Damage (Lvl 50)",
@@ -202,11 +202,11 @@
           },
           {
             "source": "Nerd Rage (20% HP)",
-            "value": "+40%"
+            "value": "+60%"
           },
           {
             "source": "Bloodied (80% Missing HP)",
-            "value": "+109%"
+            "value": "+130%"
           },
           {
             "source": "Psychotats / Psychobuff",
@@ -254,9 +254,9 @@
         "isQuad": false
       },
       "dps": {
-        "burstDPS": 1325,
-        "criticalCycleDPS": 2182,
-        "activeDPS": 2182,
+        "burstDPS": 1476,
+        "criticalCycleDPS": 2333,
+        "activeDPS": 2333,
         "breakdown": [
           {
             "source": "Base Fire Rate",
@@ -327,13 +327,13 @@
           "description": "Deep Mine Colossus Boss (300 DR, 80% flat damage reduction)"
         },
         "effectiveDR": 300,
-        "armorMitigationPct": 46,
-        "mitigationRatio": 0.5390999999999999,
-        "normalLanded": 40,
-        "criticalLanded": 123,
-        "burstDPSLanded": 144,
-        "criticalCycleDPSLanded": 293,
-        "activeDPSLanded": 293
+        "armorMitigationPct": 44,
+        "mitigationRatio": 0.5608,
+        "normalLanded": 46,
+        "criticalLanded": 132,
+        "burstDPSLanded": 166,
+        "criticalCycleDPSLanded": 320,
+        "activeDPSLanded": 320
       }
     },
     "ultracite-titan": {
@@ -354,11 +354,11 @@
       "firingMode": "vats_crit_cycle",
       "firingModeLabel": "V.A.T.S. (1:1 Crit Every 2nd Shot)",
       "damagePerShot": {
-        "normal": 368,
-        "critical": 844,
+        "normal": 410,
+        "critical": 886,
         "explosiveBonus": 0,
-        "totalPerShot": 368,
-        "activeShotDamage": 606,
+        "totalPerShot": 410,
+        "activeShotDamage": 648,
         "breakdown": [
           {
             "source": "Base Weapon Damage (Lvl 50)",
@@ -370,11 +370,11 @@
           },
           {
             "source": "Nerd Rage (20% HP)",
-            "value": "+40%"
+            "value": "+60%"
           },
           {
             "source": "Bloodied (80% Missing HP)",
-            "value": "+109%"
+            "value": "+130%"
           },
           {
             "source": "Psychotats / Psychobuff",
@@ -422,9 +422,9 @@
         "isQuad": false
       },
       "dps": {
-        "burstDPS": 1325,
-        "criticalCycleDPS": 2182,
-        "activeDPS": 2182,
+        "burstDPS": 1476,
+        "criticalCycleDPS": 2333,
+        "activeDPS": 2333,
         "breakdown": [
           {
             "source": "Base Fire Rate",
@@ -495,13 +495,13 @@
           "description": "Ash Heap Behemoth Boss (350 DR, 75% flat damage reduction)"
         },
         "effectiveDR": 350,
-        "armorMitigationPct": 49,
-        "mitigationRatio": 0.5096,
-        "normalLanded": 47,
-        "criticalLanded": 146,
-        "burstDPSLanded": 169,
-        "criticalCycleDPSLanded": 347,
-        "activeDPSLanded": 347
+        "armorMitigationPct": 47,
+        "mitigationRatio": 0.5301,
+        "normalLanded": 54,
+        "criticalLanded": 156,
+        "burstDPSLanded": 194,
+        "criticalCycleDPSLanded": 378,
+        "activeDPSLanded": 378
       }
     },
     "level-100-super-mutant": {
@@ -522,11 +522,11 @@
       "firingMode": "vats_crit_cycle",
       "firingModeLabel": "V.A.T.S. (1:1 Crit Every 2nd Shot)",
       "damagePerShot": {
-        "normal": 368,
-        "critical": 844,
+        "normal": 410,
+        "critical": 886,
         "explosiveBonus": 0,
-        "totalPerShot": 368,
-        "activeShotDamage": 606,
+        "totalPerShot": 410,
+        "activeShotDamage": 648,
         "breakdown": [
           {
             "source": "Base Weapon Damage (Lvl 50)",
@@ -538,11 +538,11 @@
           },
           {
             "source": "Nerd Rage (20% HP)",
-            "value": "+40%"
+            "value": "+60%"
           },
           {
             "source": "Bloodied (80% Missing HP)",
-            "value": "+109%"
+            "value": "+130%"
           },
           {
             "source": "Psychotats / Psychobuff",
@@ -590,9 +590,9 @@
         "isQuad": false
       },
       "dps": {
-        "burstDPS": 1325,
-        "criticalCycleDPS": 2182,
-        "activeDPS": 2182,
+        "burstDPS": 1476,
+        "criticalCycleDPS": 2333,
+        "activeDPS": 2333,
         "breakdown": [
           {
             "source": "Base Fire Rate",
@@ -663,13 +663,13 @@
           "description": "High-tier Appalachian standard target (210 DR, 0% flat reduction)"
         },
         "effectiveDR": 210,
-        "armorMitigationPct": 39,
-        "mitigationRatio": 0.614,
-        "normalLanded": 226,
-        "criticalLanded": 702,
-        "burstDPSLanded": 814,
-        "criticalCycleDPSLanded": 1670,
-        "activeDPSLanded": 1670
+        "armorMitigationPct": 36,
+        "mitigationRatio": 0.6386999999999999,
+        "normalLanded": 262,
+        "criticalLanded": 750,
+        "burstDPSLanded": 943,
+        "criticalCycleDPSLanded": 1822,
+        "activeDPSLanded": 1822
       }
     },
     "raw-unarmored": {
@@ -690,11 +690,11 @@
       "firingMode": "vats_crit_cycle",
       "firingModeLabel": "V.A.T.S. (1:1 Crit Every 2nd Shot)",
       "damagePerShot": {
-        "normal": 368,
-        "critical": 844,
+        "normal": 410,
+        "critical": 886,
         "explosiveBonus": 0,
-        "totalPerShot": 368,
-        "activeShotDamage": 606,
+        "totalPerShot": 410,
+        "activeShotDamage": 648,
         "breakdown": [
           {
             "source": "Base Weapon Damage (Lvl 50)",
@@ -706,11 +706,11 @@
           },
           {
             "source": "Nerd Rage (20% HP)",
-            "value": "+40%"
+            "value": "+60%"
           },
           {
             "source": "Bloodied (80% Missing HP)",
-            "value": "+109%"
+            "value": "+130%"
           },
           {
             "source": "Psychotats / Psychobuff",
@@ -758,9 +758,9 @@
         "isQuad": false
       },
       "dps": {
-        "burstDPS": 1325,
-        "criticalCycleDPS": 2182,
-        "activeDPS": 2182,
+        "burstDPS": 1476,
+        "criticalCycleDPS": 2333,
+        "activeDPS": 2333,
         "breakdown": [
           {
             "source": "Base Fire Rate",
@@ -833,11 +833,11 @@
         "effectiveDR": 0,
         "armorMitigationPct": 1,
         "mitigationRatio": 0.99,
-        "normalLanded": 364,
-        "criticalLanded": 836,
-        "burstDPSLanded": 1310,
-        "criticalCycleDPSLanded": 2160,
-        "activeDPSLanded": 2160
+        "normalLanded": 406,
+        "criticalLanded": 877,
+        "burstDPSLanded": 1462,
+        "criticalCycleDPSLanded": 2309,
+        "activeDPSLanded": 2309
       }
     }
   },
@@ -890,7 +890,7 @@
         "breakdown": [
           {
             "source": "Rapid 2★ Weapon Speed",
-            "value": "+25% Fire Rate"
+            "value": "+25% Fire Rate (-25% Charge Time)"
           },
           {
             "source": "Base Fire Rate",
@@ -1027,7 +1027,7 @@
         "breakdown": [
           {
             "source": "Rapid 2★ Weapon Speed",
-            "value": "+25% Fire Rate"
+            "value": "+25% Fire Rate (-25% Charge Time)"
           },
           {
             "source": "Base Fire Rate",
@@ -1164,7 +1164,7 @@
         "breakdown": [
           {
             "source": "Rapid 2★ Weapon Speed",
-            "value": "+25% Fire Rate"
+            "value": "+25% Fire Rate (-25% Charge Time)"
           },
           {
             "source": "Base Fire Rate",
@@ -1301,7 +1301,7 @@
         "breakdown": [
           {
             "source": "Rapid 2★ Weapon Speed",
-            "value": "+25% Fire Rate"
+            "value": "+25% Fire Rate (-25% Charge Time)"
           },
           {
             "source": "Base Fire Rate",
@@ -1438,7 +1438,7 @@
         "breakdown": [
           {
             "source": "Rapid 2★ Weapon Speed",
-            "value": "+25% Fire Rate"
+            "value": "+25% Fire Rate (-25% Charge Time)"
           },
           {
             "source": "Base Fire Rate",
@@ -2918,7 +2918,7 @@
         "breakdown": [
           {
             "source": "Rapid 2★ Weapon Speed",
-            "value": "+25% Fire Rate"
+            "value": "+25% Fire Rate (-25% Charge Time)"
           },
           {
             "source": "Base Fire Rate",
@@ -3069,7 +3069,7 @@
         "breakdown": [
           {
             "source": "Rapid 2★ Weapon Speed",
-            "value": "+25% Fire Rate"
+            "value": "+25% Fire Rate (-25% Charge Time)"
           },
           {
             "source": "Base Fire Rate",
@@ -3220,7 +3220,7 @@
         "breakdown": [
           {
             "source": "Rapid 2★ Weapon Speed",
-            "value": "+25% Fire Rate"
+            "value": "+25% Fire Rate (-25% Charge Time)"
           },
           {
             "source": "Base Fire Rate",
@@ -3371,7 +3371,7 @@
         "breakdown": [
           {
             "source": "Rapid 2★ Weapon Speed",
-            "value": "+25% Fire Rate"
+            "value": "+25% Fire Rate (-25% Charge Time)"
           },
           {
             "source": "Base Fire Rate",
@@ -3522,7 +3522,7 @@
         "breakdown": [
           {
             "source": "Rapid 2★ Weapon Speed",
-            "value": "+25% Fire Rate"
+            "value": "+25% Fire Rate (-25% Charge Time)"
           },
           {
             "source": "Base Fire Rate",

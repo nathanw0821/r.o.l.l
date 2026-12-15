@@ -34,7 +34,7 @@ export const GOLDEN_BUILDS: GoldenBuild[] = [
         { cardId: "expert-commando", rank: 3 },
         { cardId: "master-commando", rank: 3 },
         { cardId: "bloody-mess", rank: 3 },
-        { cardId: "nerd-rage", rank: 3 },
+        { cardId: "nerd-rage", rank: 1 },
         { cardId: "better-criticals", rank: 3 },
         { cardId: "critical-savvy", rank: 3 }
       ],

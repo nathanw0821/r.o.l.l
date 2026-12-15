@@ -85,4 +85,19 @@ describe("calculateVitalsSheet", () => {
     expect(normal.lines.carryWeight.some((l) => /Over-encumbered/.test(l.source))).toBe(false);
     expect(over.lines.carryWeight).toContainEqual({ source: "Over-encumbered: moving drains AP like sprinting", value: "on" });
   });
+
+  it("Patch 72: adds Nerd Rage! AP regen (+25% at <=20% HP), World Pet Pet Carrier (+30 CW at R3), and Emergency Protocols speed (+25%)", () => {
+    const r = calculateVitalsSheet(base({
+      perkCards: [{ cardId: "nerd-rage", rank: 1 }],
+      healthPct: 20,
+      isPowerArmor: true,
+      hasEmergencyProtocols: true,
+      worldPetSpecies: "dog",
+      petCarrierRank: 3,
+    }));
+    // 6 * (1 + 0.25) = 7.5 AP/s
+    expect(r.apRegenPerSecond).toBe(7.5);
+    expect(r.carryWeight).toBe(155 + 30);
+    expect(r.moveSpeedPct).toBe(25);
+  });
 });

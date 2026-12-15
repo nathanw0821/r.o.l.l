@@ -1,7 +1,7 @@
 {
   "$comment": "Single source of truth for every legendary-effect NUMBER the builder maths use: the per-effect models consumed by src/lib/builder/combat-firepower-engine.ts and the catalog `effectMath` rows consumed by src/lib/builder/legendary-mod-catalog-seeds.ts. Keys are the catalog slugs derived by deriveSeedSlug() in legendary-mod-catalog-seeds.ts (SPECIAL effects carry their star, e.g. 'strength-3'). Defensive legendary reducers (Bolstering, Vanguard's, Sentinel's, armour Mutant's, Hardy, Unstoppable Monster) are NOT here: they live in defensive-perks.json, which owns the Patch 66 order of operations. Crit-fill numbers (Lucky Hit +15) live in src/lib/calculator/creation-engine-math.ts. Changing a value here changes the engine output and will move src/lib/builder/__fixtures__/firepower/goldens.json - regenerate those on purpose only.",
-  "patch": 70,
-  "verifiedAt": "2026-09-18",
+  "patch": 72,
+  "verifiedAt": "2026-12-15",
   "fieldNotes": {
     "value": "Primary magnitude. Damage kinds are fractions of base damage (0.75 = +75%); armor-pen is a percent (50 = 50%); flat-resist/max-hp/special are flat points.",
     "perUnit": "Magnitude added per stack / addiction / mutation / crippled limb.",
@@ -29,10 +29,10 @@
       "kind": "conditional-damage",
       "value": 1.3,
       "cap": 1.3,
-      "capAtMissingHealth": 0.95,
+      "capAtMissingHealth": 0.8,
       "condition": "missing-health",
       "confidence": "verified",
-      "source": "Patch 70 datamine reviewed by Nathan 2026-09-18: up to +130% damage as health decreases, cap reached at 5% health (0.95 missing). Linear in missing health.",
+      "source": "Patch 72 live client data (1.7.28.16, weapon_damageinversehealth [[0.2,130],[1,0]]): up to +130% damage as health decreases, reaching cap at 20% HP (0.80 missing).",
       "catalogMath": { "damagePct": 0.25 }
     },
     "aristocrats": {
@@ -179,9 +179,11 @@
       "appliesTo": "weapon",
       "kind": "fire-rate-mult",
       "value": 1.25,
+      "meleeValue": 1.4,
+      "chargeTimeMultiplier": 0.75,
       "condition": "always",
       "confidence": "verified",
-      "source": "Rapid 2-star: +25% weapon speed, i.e. a x1.25 fire-rate multiplier.",
+      "source": "Patch 72 live client data (1.7.28.16): +25% ranged weapon speed (x1.25) and -25% charge time on charging weapons; +40% melee swing speed (x1.40).",
       "catalogMath": { "damagePct": 0.05 }
     },
     "explosive": {
@@ -249,49 +251,57 @@
     "poisoners": {
       "slug": "poisoners",
       "star": 2,
-      "appliesTo": "armor",
+      "appliesTo": "universal",
       "kind": "flat-resist",
       "value": 50,
       "resist": "pr",
+      "weaponDamagePct": 0.3,
+      "weaponDamageType": "poison",
       "condition": "always",
       "confidence": "verified",
-      "source": "Patch 66 resist-mod pass: single-resist armour mods give 50 points (was 25). Poisoner's = Poison Resistance.",
+      "source": "Patch 72 live client data (1.7.28.16): +50 Poison Resistance on armor/PA; +30% Poison Damage (STAT_DmgMultPoison +0.3) on weapons.",
       "catalogMath": { "pr": 50 }
     },
-    "fireproof": {
-      "slug": "fireproof",
+    "pyro-technicians": {
+      "slug": "pyro-technicians",
       "star": 2,
-      "appliesTo": "armor",
+      "appliesTo": "universal",
       "kind": "flat-resist",
       "value": 50,
       "resist": "fr",
+      "weaponDamagePct": 0.3,
+      "weaponDamageType": "fire",
       "condition": "always",
       "confidence": "verified",
-      "source": "Patch 66 resist-mod pass: single-resist armour mods give 50 points (was 25). Fireproof = Fire Resistance. (The Fireproof PERK was renamed Hardy in Patch 62 and is a reducer in defensive-perks.json.)",
+      "source": "Patch 72 live client data (1.7.28.16): Fireproof renamed to Pyro-Technician's. +50 Fire Resistance on armor/PA; +30% Fire Damage (STAT_DmgMultFire +0.3) on weapons.",
       "catalogMath": { "fr": 50 }
     },
-    "warming": {
-      "slug": "warming",
+    "cryologists": {
+      "slug": "cryologists",
       "star": 2,
-      "appliesTo": "armor",
+      "appliesTo": "universal",
       "kind": "flat-resist",
       "value": 50,
       "resist": "cr",
+      "weaponDamagePct": 0.3,
+      "weaponDamageType": "cryo",
       "condition": "always",
       "confidence": "verified",
-      "source": "Patch 66 resist-mod pass: single-resist armour mods give 50 points (was 25). Warming = Cryo Resistance.",
+      "source": "Patch 72 live client data (1.7.28.16): Warming renamed to Cryologist's. +50 Cryo Resistance on armor/PA; +30% Cryo Damage (STAT_DmgMultCryo +0.3) on weapons.",
       "catalogMath": { "cr": 50 }
     },
     "hazmat": {
       "slug": "hazmat",
       "star": 2,
-      "appliesTo": "armor",
+      "appliesTo": "universal",
       "kind": "flat-resist",
       "value": 50,
       "resist": "rr",
+      "weaponDamagePct": 0.3,
+      "weaponDamageType": "radiation",
       "condition": "always",
       "confidence": "verified",
-      "source": "Patch 66 resist-mod pass: single-resist armour mods give 50 points (was 25). HazMat = Radiation Resistance.",
+      "source": "Patch 72 live client data (1.7.28.16): +50 Radiation Resistance on armor/PA; +30% Radiation Damage (STAT_DmgMultRad +0.3) on weapons.",
       "catalogMath": { "rr": 50 }
     },
     "overeaters": {
@@ -355,6 +365,36 @@
       "condition": "target-poisoned",
       "confidence": "datamined",
       "source": "Viper's 4-star: +50% damage against poisoned targets."
+    },
+    "icemens": {
+      "slug": "icemens",
+      "star": 4,
+      "appliesTo": "weapon",
+      "kind": "conditional-damage",
+      "value": 0.5,
+      "condition": "target-frozen",
+      "confidence": "datamined",
+      "source": "Patch 72 live client data (1.7.28.16, mod_Legendary_Weapon4_Icemens): STAT_DmgVsFreezing +50% damage against frozen targets on all weapons."
+    },
+    "retaliators": {
+      "slug": "retaliators",
+      "star": 4,
+      "appliesTo": "weapon",
+      "kind": "conditional-damage",
+      "value": 0.5,
+      "condition": "after-melee-hit",
+      "confidence": "datamined",
+      "source": "Patch 72 live client data (1.7.28.16, mod_Legendary_Weapon4_Melee_Retaliators): +50% damage on next attack within 5s after being hit by a melee attack."
+    },
+    "stabilizers": {
+      "slug": "stabilizers",
+      "star": 4,
+      "appliesTo": "weapon",
+      "kind": "stability",
+      "value": 0.4,
+      "condition": "always",
+      "confidence": "datamined",
+      "source": "Patch 72 live client data (1.7.28.16, mod_Legendary_Weapon4_Guns_Stabilizers): Improves Weapon Cone of Fire, Recoil, and Stability by 40%."
     },
     "bullys": {
       "slug": "bullys",

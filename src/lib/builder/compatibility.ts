@@ -532,6 +532,17 @@ export function collectEquippedLegendaryModIds(payload: BuilderPayload): string[
   return out;
 }
 
+const LEGACY_MOD_SLUG_ALIASES: Record<string, string> = {
+  warming: "cryologists",
+  fireproof: "pyro-technicians",
+  sawboness: "sawbones",
+};
+
+function cleanModLookupKey(raw: string): string {
+  const clean = raw.replace(/^seed-|^effect-\d+star-|^et-/, "").replace(/\./g, "").toLowerCase();
+  return LEGACY_MOD_SLUG_ALIASES[clean] ?? clean;
+}
+
 /** Same mod may appear on multiple pieces — order follows bench (row-major). */
 export function listEquippedModsInBenchOrder(
   payload: BuilderPayload,
@@ -561,7 +572,7 @@ export function listEquippedModsInBenchOrder(
   }
   const out: BuilderModDTO[] = [];
   for (const id of ids) {
-    const clean = id.replace(/^seed-|^effect-\d+star-|^et-/, "").replace(/\./g, "").toLowerCase();
+    const clean = cleanModLookupKey(id);
     const m = map.get(id) ?? map.get(clean);
     if (m) out.push(m);
   }
@@ -598,7 +609,7 @@ export function listEquippedLegendariesWithBenchLabels(
   for (let s = 0; s < 4; s++) {
     const id = payload.legendaryModIds?.[s];
     if (!id) continue;
-    const clean = id.replace(/^seed-|^effect-\d+star-|^et-/, "").replace(/\./g, "").toLowerCase();
+    const clean = cleanModLookupKey(id);
     const mod = map.get(id) ?? map.get(clean);
     if (!mod) continue;
     const starName = BENCH_STAR_LABELS[s] ?? `${s + 1}th star`;
@@ -615,7 +626,7 @@ export function listEquippedLegendariesWithBenchLabels(
       for (let s = 0; s < 4; s++) {
         const id = stars[s];
         if (!id) continue;
-        const clean = id.replace(/^seed-|^effect-\d+star-|^et-/, "").replace(/\./g, "").toLowerCase();
+        const clean = cleanModLookupKey(id);
         const mod = map.get(id) ?? map.get(clean);
         if (!mod) continue;
         const starName = BENCH_STAR_LABELS[s] ?? `${s + 1}th star`;

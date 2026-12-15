@@ -31,7 +31,7 @@ describe("combat-firepower-engine", () => {
         { cardId: "expert-commando", rank: 3 },
         { cardId: "master-commando", rank: 3 },
         { cardId: "bloody-mess", rank: 3 },
-        { cardId: "nerd-rage", rank: 3 },
+        { cardId: "nerd-rage", rank: 1 },
         { cardId: "better-criticals", rank: 3 },
         { cardId: "critical-savvy", rank: 3 },
       ],
@@ -53,9 +53,9 @@ describe("combat-firepower-engine", () => {
 
     // Base: 103 (The Fixer's standard-receiver card at level 50)
     // Commando cards are gone (Patch 70 catalog); Bloody Mess has no damage number.
-    // Nerd Rage (+40% at 20% HP, perks/nerdragedamagebonus) + Bloodied (+109% at 20% HP, cap +130%)
-    // + Psychotats (+25%) + Small Guns (+20%) + Adrenal Reaction (+63%) = +257.5% -> 103 * 3.575 ≈ 368
-    expect(result.damagePerShot.normal).toBe(368);
+    // Patch 72: Nerd Rage (+60% at <=20% HP) + Bloodied (+130% at <=20% HP)
+    // + Psychotats (+25%) + Small Guns (+20%) + Adrenal Reaction (+63%) = +298% -> 103 * 3.98 ≈ 410
+    expect(result.damagePerShot.normal).toBe(410);
     expect(result.damagePerShot.breakdown.some((b) => b.source.startsWith("Commando"))).toBe(false);
 
     // Critical damage includes Better Crits (+100%), Vital (+50%), Blight Soup (+125%), G&B 3 (+100%), Eagle Eyes (+62.5%) = ~437.5%
@@ -721,7 +721,7 @@ describe("combat-firepower-engine", () => {
     });
 
     it("clamps melee and unarmed swing speed to +100% (2.0x multiplier limit)", () => {
-      // Combat knife with Rapid (+25%) and innate mods (+100%) would exceed 2.0x
+      // Combat knife with Rapid (+40% melee swing speed in Patch 72) is 1.4x
       const resClamped = calculateCombatFirepower({
         weaponId: "combat-knife",
         equippedMods: [{ slug: "rapid" }],
@@ -729,17 +729,15 @@ describe("combat-firepower-engine", () => {
         equippedPerks: [],
         playerStats: { agility: 10, luck: 10, strength: 10 },
       });
-      // Base fire rate is 2.9. With rapid alone it's 2.9 * 1.25 = 3.625 (under 2.0x)
-      expect(resClamped.fireRate.fireRateMultiplier).toBe(1.25);
+      expect(resClamped.fireRate.fireRateMultiplier).toBe(1.4);
 
-      // Now with Disorderly Conduct (+20%) and extreme swing speed mock
+      // Disorderly Conduct (+20% innate attack speed, falls back to ranged template in catalog): 1.25 * 1.20 = 1.50
       const resDisorderly = calculateCombatFirepower({
         weaponId: "disorderly-conduct",
         equippedMods: [{ slug: "rapid" }],
         equippedPerks: [],
         playerStats: { agility: 10, luck: 10, strength: 10 },
       });
-      // 1.25 * 1.20 = 1.50 <= 2.0
       expect(resDisorderly.fireRate.fireRateMultiplier).toBe(1.5);
     });
   });
@@ -959,9 +957,9 @@ describe("sneak attack multiplies the whole hit (2026-10-12, Patch 70 card texts
   it("multiplies the buffed hit instead of joining the additive pool (Nathan's test shot: r3 ≈ 2.5× the buffed hit)", () => {
     const bloodied = run("handmade", [{ cardId: "covert-operative", rank: 3 }], { healthPct: 0.2 }, [{ slug: "bloodied" }]);
     const standing = run("handmade", [], { healthPct: 0.2, isCrouched: false }, [{ slug: "bloodied" }]);
-    // Within one point of rounding: 84 × (1 + Bloodied 1.095) × 2.5 = 440.0 (additive pool would give 302).
+    // Patch 72: Bloodied reaches full +130% at 20% HP: 84 × (1 + 1.30) × 2.5 = 483 (additive pool would give 319).
     expect(Math.abs(bloodied.damagePerShot.normal - standing.damagePerShot.normal * 2.5)).toBeLessThanOrEqual(1.5);
-    expect(bloodied.damagePerShot.normal).toBe(440);
+    expect(bloodied.damagePerShot.normal).toBe(483);
     // The crit bonus part is multiplied too: base crit +100% → 84 × 1.0 × 2.5.
     expect(run("handmade", [{ cardId: "covert-operative", rank: 3 }]).damagePerShot.critical).toBe(210 + Math.round(84 * 2.5));
   });
@@ -977,7 +975,7 @@ describe("sneak attack multiplies the whole hit (2026-10-12, Patch 70 card texts
   });
 });
 
-describe("perk curves read at the live value (perk-curves-p70.json, 2026-10-12)", () => {
+describe("perk curves read at the live value (perk-curves-p72.json, Patch 72)", () => {
   const run = (
     weaponId: string,
     perks: { cardId: string; rank: number }[],
@@ -991,11 +989,11 @@ describe("perk curves read at the live value (perk-curves-p70.json, 2026-10-12)"
       playerStats: { agility: 10, luck: 10, strength: 1, healthPct: 1, ...stats },
     });
 
-  it("Nerd Rage follows perks/nerdragedamagebonus: +40% at 20% HP, +80% at 5%, about +20% at 50%, 0 at full", () => {
+  it("Nerd Rage follows Patch 72 perks/nerdragedamagebonus: +60% at 20% HP, capped below 20%, ~30.5% at 50%, 0 at full", () => {
     const nr = [{ cardId: "nerd-rage", rank: 1 }];
-    expect(run("handmade", nr, { healthPct: 0.2 }).damagePerShot.normal).toBe(118); // 84 × 1.4
-    expect(run("handmade", nr, { healthPct: 0.05 }).damagePerShot.normal).toBe(151); // 84 × 1.8
-    expect(run("handmade", nr, { healthPct: 0.5 }).damagePerShot.normal).toBe(101); // 84 × 1.205
+    expect(run("handmade", nr, { healthPct: 0.2 }).damagePerShot.normal).toBe(134); // 84 × 1.60
+    expect(run("handmade", nr, { healthPct: 0.05 }).damagePerShot.normal).toBe(134); // no scaling below 20%
+    expect(run("handmade", nr, { healthPct: 0.5 }).damagePerShot.normal).toBe(110); // 84 × 1.305
     expect(run("handmade", nr, { healthPct: 1 }).damagePerShot.normal).toBe(84);
   });
 
@@ -1073,5 +1071,100 @@ describe("The Fixer and Handmade receivers rewrite the Pip-Boy card (SeventySix.
     expect(getWeaponInnateModOption("handmade", "receiver", "vigorous-receiver")?.label).toBe("Tuned Receiver");
     expect(getWeaponInnateModOption("the-fixer", "receiver", "vigorous-receiver")?.label).toBe("Vigorous Receiver");
     expect(getWeaponInnateModOption("handmade", "receiver", "38-receiver")).toBeUndefined();
+  });
+});
+
+describe("Patch 72 World Pets combat mechanics (1.7.28.16)", () => {
+  it("Bloodied caps at +130% at 20% HP and does not grow further at 5% HP", () => {
+    const at20 = calculateCombatFirepower({
+      weaponId: "handmade",
+      equippedMods: [{ slug: "bloodied" }],
+      equippedPerks: [],
+      targetDummyId: "raw-unarmored",
+      playerStats: { agility: 10, luck: 10, strength: 1, healthPct: 0.2 },
+    });
+    const at5 = calculateCombatFirepower({
+      weaponId: "handmade",
+      equippedMods: [{ slug: "bloodied" }],
+      equippedPerks: [],
+      targetDummyId: "raw-unarmored",
+      playerStats: { agility: 10, luck: 10, strength: 1, healthPct: 0.05 },
+    });
+    expect(at20.damagePerShot.normal).toBe(Math.round(84 * 2.3));
+    expect(at5.damagePerShot.normal).toBe(at20.damagePerShot.normal);
+  });
+
+  it("2★ Cryologist's and Pyro-Technician's add +30% to matching primary or secondary elemental damage", () => {
+    const baseCold = calculateCombatFirepower({
+      weaponId: "cold-shoulder",
+      equippedMods: [],
+      equippedPerks: [],
+      targetDummyId: "raw-unarmored",
+      playerStats: { agility: 10, luck: 10, strength: 1 },
+    });
+    const cryoCold = calculateCombatFirepower({
+      weaponId: "cold-shoulder",
+      equippedMods: [{ slug: "cryologists" }],
+      equippedPerks: [],
+      targetDummyId: "raw-unarmored",
+      playerStats: { agility: 10, luck: 10, strength: 1 },
+    });
+    expect(cryoCold.damagePerShot.normal).toBeGreaterThan(baseCold.damagePerShot.normal);
+    expect(cryoCold.damagePerShot.breakdown.some((b) => b.source.includes("Cryologist's 2★"))).toBe(true);
+
+    const baseCremator = calculateCombatFirepower({
+      weaponId: "cremator",
+      equippedMods: [],
+      equippedPerks: [],
+      targetDummyId: "raw-unarmored",
+      playerStats: { agility: 10, luck: 10, strength: 1 },
+    });
+    const pyroCremator = calculateCombatFirepower({
+      weaponId: "cremator",
+      equippedMods: [{ slug: "pyro-technicians" }],
+      equippedPerks: [],
+      targetDummyId: "raw-unarmored",
+      playerStats: { agility: 10, luck: 10, strength: 1 },
+    });
+    expect(pyroCremator.damagePerShot.normal).toBeGreaterThan(baseCremator.damagePerShot.normal);
+    expect(pyroCremator.damagePerShot.breakdown.some((b) => b.source.includes("Pyro-Technician's 2★"))).toBe(true);
+  });
+
+  it("4★ Icemen's adds +50% vs frozen targets on ranged and melee weapons", () => {
+    const unfrozen = calculateCombatFirepower({
+      weaponId: "handmade",
+      equippedMods: [{ slug: "icemens" }],
+      equippedPerks: [],
+      targetDummyId: "raw-unarmored",
+      playerStats: { agility: 10, luck: 10, strength: 1, targetFrozen: false },
+    });
+    const frozen = calculateCombatFirepower({
+      weaponId: "handmade",
+      equippedMods: [{ slug: "icemens" }],
+      equippedPerks: [],
+      targetDummyId: "raw-unarmored",
+      playerStats: { agility: 10, luck: 10, strength: 1, targetFrozen: true },
+    });
+    expect(unfrozen.damagePerShot.normal).toBe(84);
+    expect(frozen.damagePerShot.normal).toBe(Math.round(84 * 1.5));
+  });
+
+  it("4★ Retaliator's adds +50% on melee weapons when hit by melee recently", () => {
+    const idle = calculateCombatFirepower({
+      weaponId: "combat-knife",
+      equippedMods: [{ slug: "retaliators" }],
+      equippedPerks: [],
+      targetDummyId: "raw-unarmored",
+      playerStats: { agility: 10, luck: 10, strength: 1, wasHitByMeleeRecently: false },
+    });
+    const counter = calculateCombatFirepower({
+      weaponId: "combat-knife",
+      equippedMods: [{ slug: "retaliators" }],
+      equippedPerks: [],
+      targetDummyId: "raw-unarmored",
+      playerStats: { agility: 10, luck: 10, strength: 1, wasHitByMeleeRecently: true },
+    });
+    expect(counter.damagePerShot.normal).toBeGreaterThan(idle.damagePerShot.normal);
+    expect(counter.damagePerShot.breakdown.some((b) => b.source.includes("Retaliator's 4★"))).toBe(true);
   });
 });

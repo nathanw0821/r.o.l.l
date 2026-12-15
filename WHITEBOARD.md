@@ -4,14 +4,14 @@
 
 ## Current Live State & Deployment
 - **Live Deployment**: `5302cdad` live on Cloudflare Workers (CI green).
-- **Staged Local Commit**: `587f532c` (PTS test server archived & removed, `/pts` redirected to `/`). Quality gate `npm run release:check` passing green.
+- **Staged Local Commits**: `587f532c` (PTS test server archived & removed, `/pts` redirected to `/`) + Patch 72 `"World Pets"` (`1.7.28.16`) builder, legendaries, perks & World Pets sync. Quality gate `npm run release:check` (76/76 test files, 808/808 tests, build, typecheck) and `npm run patch:check` passing green.
 - **Verification Rule**: Verify test suite and CI before every live push (`npm run release:check`).
 
 ## Active & Upcoming Focus Areas
 1. **Weapon Attachments Cleanup**: 6-phase cleanup plan for receiver and attachment logic.
 2. **Pip-Boy In-Game Verification**: 3 readings pending in rifle receivers ESM.
 3. **Builder & Armor Refits**: Base card receiver integration, unique gear audit.
-4. **Patch 70 Truth Validation**: In-game validation for Bloodied, Junkie's, VATS curves, CE set bonuses.
+4. **Patch 72 ("World Pets", `1.7.28.16`) Sync**: Builder, 150 legendary effects (4★ `Retaliator's`, elemental weapon/armor renames & expansions), all 268 perk cards (Patch 72 `Nerd Rage!`), Hellcat PA set curve, Bolstering 1–5pc curves, and World Pets companion buffs verified against live Steam game binaries (2026-12-15).
 
 ## Scratchpad
 - (Scratch space for local experiments, formulas, or temporary notes)

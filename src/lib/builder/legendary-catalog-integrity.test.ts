@@ -8,8 +8,8 @@ import {
 import type { BuilderPayload, BuilderModDTO } from "./types";
 import { FALLBACK_LEGENDARY_EFFECTS } from "../static-fallback-catalog";
 
-// 148 Patch 69 effects + Severing (Patch 70, The Slasher). Bump this only when a new effect lands in the catalog.
-const CANONICAL_EFFECT_COUNT = 149;
+// 149 Patch 70 effects + Retaliator's (Patch 72, World Pets). Bump this only when a new effect lands in the catalog.
+const CANONICAL_EFFECT_COUNT = 150;
 
 describe("Legendary Catalog Integrity & V.A.T.S. Optimized / Lucky Hit Verification", () => {
   it(`should contain exactly ${CANONICAL_EFFECT_COUNT} canonical effects in FALLBACK_LEGENDARY_EFFECTS`, () => {
@@ -210,9 +210,9 @@ describe("Legendary Catalog Integrity & V.A.T.S. Optimized / Lucky Hit Verificat
     expect(star1.map(m => m.name)).not.toContain("Feral's");
     expect(star1.some(m => m.category === "Armor")).toBe(false);
 
-    // 2-star (Slot 1): 9 mods
+    // 2-star (Slot 1): 13 mods (9 + Cryologist's, Pyro-Technician's, Poisoner's, HazMat in Patch 72)
     const star2 = filterModsForSlot(dtos, eldersMark, 1);
-    expect(star2.length).toBe(9);
+    expect(star2.length).toBe(13);
     const star2Names = star2.map(m => m.name);
     expect(star2Names).toContain("Rapid");
     expect(star2Names).toContain("Vital");
@@ -223,15 +223,19 @@ describe("Legendary Catalog Integrity & V.A.T.S. Optimized / Lucky Hit Verificat
     expect(star2Names).toContain("Last Shot");
     expect(star2Names).toContain("V.A.T.S. Enhanced");
     expect(star2Names).toContain("Basher's");
+    expect(star2Names).toContain("Cryologist's");
+    expect(star2Names).toContain("Pyro-Technician's");
+    expect(star2Names).toContain("Poisoner's");
+    expect(star2Names).toContain("HazMat");
     // Melee-only effects must not appear
     expect(star2Names).not.toContain("Heavy Hitter's");
     expect(star2Names).not.toContain("Steady");
     expect(star2Names).not.toContain("Riposting");
     expect(star2Names).not.toContain("Pick Pocketer's");
 
-    // 3-star (Slot 2): 17 mods
+    // 3-star (Slot 2): 20 mods (17 + Burning, Frozen, Toxic in Patch 72)
     const star3 = filterModsForSlot(dtos, eldersMark, 2);
-    expect(star3.length).toBe(17);
+    expect(star3.length).toBe(20);
     const star3Names = star3.map(m => m.name);
     expect(star3Names).toContain("V.A.T.S. Optimized");
     expect(star3Names).toContain("Swift");
@@ -244,14 +248,17 @@ describe("Legendary Catalog Integrity & V.A.T.S. Optimized / Lucky Hit Verificat
     expect(star3Names).toContain("Resilient");
     expect(star3Names).toContain("Agility");
     expect(star3Names).toContain("Strength");
+    expect(star3Names).toContain("Burning");
+    expect(star3Names).toContain("Frozen");
+    expect(star3Names).toContain("Toxic");
     // Melee-only effects must not appear
     expect(star3Names).not.toContain("Defender's");
     expect(star3Names).not.toContain("Barbarian");
     expect(star3Names).not.toContain("Blocker");
 
-    // 4-star (Slot 3): 14 mods (13 Patch 69 + Severing from Patch 70)
+    // 4-star (Slot 3): 15 mods (14 Patch 70 + Icemen's expanded to ranged in Patch 72)
     const star4 = filterModsForSlot(dtos, eldersMark, 3);
-    expect(star4.length).toBe(14);
+    expect(star4.length).toBe(15);
     const star4Names = star4.map(m => m.name);
     expect(star4Names).toContain("Pin-Pointer's");
     expect(star4Names).toContain("Polished");
@@ -261,6 +268,7 @@ describe("Legendary Catalog Integrity & V.A.T.S. Optimized / Lucky Hit Verificat
     expect(star4Names).toContain("Electrician's");
     expect(star4Names).toContain("Encircler's");
     expect(star4Names).toContain("Fracturer's");
+    expect(star4Names).toContain("Icemen's");
     expect(star4Names).toContain("Pyromaniac's");
     expect(star4Names).toContain("Satiated");
     expect(star4Names).toContain("Severing");
@@ -270,8 +278,8 @@ describe("Legendary Catalog Integrity & V.A.T.S. Optimized / Lucky Hit Verificat
     // Melee-only effects must not appear
     expect(star4Names).not.toContain("Charged");
     expect(star4Names).not.toContain("Fencer's");
-    expect(star4Names).not.toContain("Icemen's");
     expect(star4Names).not.toContain("Pounder's");
+    expect(star4Names).not.toContain("Retaliator's");
   });
 
   it("filterModsForSlot for Melee weapon includes melee-only and excludes ranged-only effects", async () => {
@@ -315,12 +323,13 @@ describe("Legendary Catalog Integrity & V.A.T.S. Optimized / Lucky Hit Verificat
     expect(star3.map(m => m.name)).not.toContain("Nimble");
     expect(star3.map(m => m.name)).not.toContain("Steadfast");
 
-    // 4-star: includes Charged, Fencer's, Icemen's, Pounder's; excludes Pin-Pointer's, Stabilizer's
+    // 4-star: includes Charged, Fencer's, Icemen's, Pounder's, Retaliator's; excludes Pin-Pointer's, Stabilizer's
     const star4 = filterModsForSlot(dtos, meleePiece, 3);
     expect(star4.map(m => m.name)).toContain("Charged");
     expect(star4.map(m => m.name)).toContain("Fencer's");
     expect(star4.map(m => m.name)).toContain("Icemen's");
     expect(star4.map(m => m.name)).toContain("Pounder's");
+    expect(star4.map(m => m.name)).toContain("Retaliator's");
     expect(star4.map(m => m.name)).toContain("Severing");
     expect(star4.map(m => m.name)).not.toContain("Pin-Pointer's");
     expect(star4.map(m => m.name)).not.toContain("Stabilizer's");
@@ -407,5 +416,9 @@ describe("Legendary Catalog Integrity & V.A.T.S. Optimized / Lucky Hit Verificat
     expect(star1Names).not.toContain("Life Saving");
     expect(star1Names).not.toContain("Bloodied");
     expect(star1Names).not.toContain("Quad");
+
+    // Fierce 2-star is regular Armor only (PA version is disabled in live ESM)
+    const paStar2 = filterModsForSlot(dtos, paPiece, 1);
+    expect(paStar2.map(m => m.name)).not.toContain("Fierce");
   });
 });

@@ -26,6 +26,24 @@ import { DEFAULT_POWER_ARMOR_PIECES_EQUIPPED } from "@/lib/builder/types";
 const STAR_SLOTS = 4;
 const EMPTY_STAR_ROW: (string | null)[] = Array.from({ length: STAR_SLOTS }, () => null);
 
+/** Remaps retired Patch <=70 legendary mod ids to their Patch 72 canonical names so saved builds keep loading. */
+const LEGACY_MOD_ID_ALIASES: Record<string, string> = {
+  "warming": "cryologists",
+  "seed-warming": "seed-cryologists",
+  "effect-2star-warming": "effect-2star-cryologists",
+  "fireproof": "pyro-technicians",
+  "seed-fireproof": "seed-pyro-technicians",
+  "effect-2star-fireproof": "effect-2star-pyro-technicians",
+  "sawboness": "sawbones",
+  "seed-sawboness": "seed-sawbones",
+  "effect-4star-sawboness": "effect-4star-sawbones",
+};
+
+function canonicalizeModId(raw: string): string {
+  const cleaned = raw.replace(/^et-/, "");
+  return LEGACY_MOD_ID_ALIASES[cleaned] ?? cleaned;
+}
+
 export function emptyArmorLegendaryGrid(isPA?: boolean): (string | null)[][] {
   const count = isPA ? 6 : 5;
   return Array.from({ length: count }, () => [...EMPTY_STAR_ROW]);
@@ -36,7 +54,7 @@ function padLegendaryRow(row: unknown): (string | null)[] {
   const out = [...EMPTY_STAR_ROW];
   for (let i = 0; i < STAR_SLOTS; i++) {
     const v = arr[i];
-    out[i] = typeof v === "string" ? v.replace(/^et-/, "") : null;
+    out[i] = typeof v === "string" ? canonicalizeModId(v) : null;
   }
   return out;
 }

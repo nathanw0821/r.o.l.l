@@ -1,17 +1,17 @@
 {
   "category": "Armor, Power Armor, and Inherent Damage Reduction Formulas",
-  "patchVersion": "69.0.0 Live (Milepost Zero / Burning Springs)",
+  "patchVersion": "72.0.0 Live (World Pets — 1.7.28.16)",
   "powerArmorInherentBonuses": {
-    "flatDamageReduction": "42% flat damage reduction applied before all armor resistance calculations (7% per individual piece on a full chassis).",
-    "flatRadiationReduction": "90% flat incoming radiation reduction applied before all Rad Resistance calculations (15% per individual piece).",
+    "flatDamageReduction": "Unverified / retired since Season 24 overhaul (builder keeps 0% by default with an unverified toggle).",
+    "flatRadiationReduction": "Unverified / retired since Season 24 overhaul (individual PA piece Rad Resistance applies).",
     "fallDamageImmunity": "100% immunity to fall damage when inside any Power Armor chassis."
   },
   "powerArmorSets": [
     {
       "name": "Hellcat Power Armor",
-      "inherentSetBonus": "+12% additional flat Ballistic Damage Reduction (2% per piece, stacking with the baseline 42% PA reduction to 54% total ballistic reduction).",
+      "inherentSetBonus": "Full set grants 5% Damage Reduction to all damage types plus an additional 5% per teammate wearing Power Armor (up to 20% with 3 PA teammates).",
       "acquisition": "Steel Reign questline completion / Gold Bullion (Regs at Vault 79 / Mortimer).",
-      "idealBuilds": "Maximum Ballistic Survivability, Heavy Gunner Tanks"
+      "idealBuilds": "Team Power Armor Tanks, Raids, High-Damage Endgame"
     },
     {
       "name": "Union Power Armor",

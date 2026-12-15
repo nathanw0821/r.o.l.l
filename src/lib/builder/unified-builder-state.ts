@@ -50,7 +50,13 @@ export type BiometricsCharacterState = {
   targetBleeding?: boolean;
   targetBurning?: boolean;
   targetPoisoned?: boolean;
+  targetFrozen?: boolean;
   targetCrippledLimbs?: number; // 0 to 4 limbs
+  wasHitByMeleeRecently?: boolean;
+  paTeammatesCount?: number; // 0 to 3 teammates in Power Armor
+  worldPetSpecies?: "dog" | "cat" | "radhog" | "deathclaw" | null;
+  petCarrierRank?: 0 | 1 | 2 | 3;
+  worldPetBuffs?: string[];
   combatStance: {
     isSneaking: boolean;
     isSprinting: boolean;
@@ -126,7 +132,13 @@ export const DEFAULT_BIOMETRICS_CHARACTER_STATE: BiometricsCharacterState = {
   targetBleeding: false,
   targetBurning: false,
   targetPoisoned: false,
+  targetFrozen: false,
   targetCrippledLimbs: 0,
+  wasHitByMeleeRecently: false,
+  paTeammatesCount: 0,
+  worldPetSpecies: null,
+  petCarrierRank: 0,
+  worldPetBuffs: [],
   combatStance: {
     isSneaking: false,
     isSprinting: false,

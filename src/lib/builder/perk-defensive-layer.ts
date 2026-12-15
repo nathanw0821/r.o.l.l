@@ -104,6 +104,12 @@ export interface DefensiveProfileOptions {
   uniqueArmorIds?: string[];
   /** Sources of extra damage taken (Rage stacks); summed into `damageTakenIncreasePct`. */
   damageTakenIncreases?: DamageTakenIncrease[];
+  /** Power Armor frame key (e.g. "hellcat") for set bonuses. */
+  powerArmorFrameKey?: string | null;
+  /** Number of teammates wearing Power Armor (0..3) for Hellcat set scaling. */
+  paTeammatesCount?: number;
+  /** True when the Power Armor torso has Emergency Protocols installed. */
+  hasEmergencyProtocols?: boolean;
 }
 
 /** Legacy option shape kept for `calculatePerkDeckDefensiveLayer` callers. */
@@ -263,6 +269,9 @@ export function calculateDefensiveProfile(
     isDiseased = false,
     powerArmorInnatePct = TRUTH.powerArmorInnate.perPiecePct,
     armorPieceCount = isPowerArmor ? 6 : 5,
+    powerArmorFrameKey = null,
+    paTeammatesCount = 0,
+    hasEmergencyProtocols = false,
   } = options;
 
   const special: Record<SpecialKey, number> = {
@@ -478,11 +487,38 @@ export function calculateDefensiveProfile(
     if (pct > 0) reducers.push({ id: "vanguards", label: `Vanguard's${APPROX_SUFFIX}`, pct, condition: "always", approximate: true });
   }
 
-  if (hasSlug(slugs, "bolstering") && mods.bolstering) {
-    const full = mods.bolstering.fullAtHealthPct ?? 5;
-    const scale = clamp((100 - hp) / (100 - full), 0, 1);
-    const pct = round1((mods.bolstering.maxPct ?? 0) * scale);
-    if (pct > 0) reducers.push({ id: "bolstering", label: `Bolstering${APPROX_SUFFIX}`, pct, condition: "always", approximate: true });
+  const bolsteringPieces = Math.min(
+    5,
+    slugs.filter((s) => s === "bolstering" || s.startsWith("bolstering-") || s.endsWith("-bolstering")).length,
+  );
+  if (bolsteringPieces > 0) {
+    const curveName = `legendarymods/armor_bolstering_0${bolsteringPieces}` as PerkCurveName;
+    const mult = readPerkCurve(curveName, hp / 100);
+    const pct = round1((1 - mult) * 100);
+    if (pct > 0) reducers.push({ id: "bolstering", label: `Bolstering ×${bolsteringPieces}`, pct, condition: "always" });
+  }
+
+  if (isPowerArmor && matchingSet && powerArmorFrameKey === "hellcat") {
+    const paTeam = clamp(Math.round(paTeammatesCount), 0, 3);
+    const mult = readPerkCurve("armor/powerarmor/set/hellcat", paTeam);
+    const pct = round1((1 - mult) * 100);
+    if (pct > 0) {
+      reducers.push({
+        id: "hellcat-set",
+        label: `Hellcat PA set (${paTeam} PA teammate${paTeam === 1 ? "" : "s"})`,
+        pct,
+        condition: "always",
+      });
+    }
+  }
+
+  if (isPowerArmor && hasEmergencyProtocols && hp <= 20) {
+    reducers.push({
+      id: "emergency-protocols",
+      label: "Emergency Protocols (≤20% HP)",
+      pct: 50,
+      condition: "always",
+    });
   }
 
   if (slugs.some((s) => s.includes("mutant") && !s.includes("slayer")) && mods.mutants) {

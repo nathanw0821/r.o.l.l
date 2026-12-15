@@ -69,7 +69,7 @@ describe("unique armor data", () => {
       ["Bolstering", 1],
       ["Hardy", 2],
       ["Adamantium", 3],
-      ["Sawbones's", 4],
+      ["Sawbones", 4],
     ]);
   });
 
@@ -119,7 +119,7 @@ describe("per-slot unique choice and locked stars", () => {
   it("the Secret Settler set locks all five pieces at four stars and releases them on a set change", () => {
     const worn = applyChassisSelection(civilPayload(), settler);
     for (const row of worn.armorLegendaryModIds) {
-      expect(row).toEqual(["bolstering", "hardy", "adamantium", "sawboness"]);
+      expect(row).toEqual(["bolstering", "hardy", "adamantium", "sawbones"]);
     }
     expect(getArmorSetBonusTags(worn.armorPieceSetKeys)).toEqual([
       "Secret Settler set: 25% of damage received is returned to the attacker",

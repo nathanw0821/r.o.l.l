@@ -122,17 +122,18 @@ describe("applyFilters with acronym matching", () => {
 
 describe("isNewMod", () => {
   it("derives the NEW window from game-version.json (current patch and the one before)", () => {
-    expect(CURRENT_GAME_PATCH).toBe(70);
-    expect(NEW_MOD_PATCH_FLOOR).toBe(69);
+    expect(CURRENT_GAME_PATCH).toBe(72);
+    expect(NEW_MOD_PATCH_FLOOR).toBe(71);
   });
 
-  it("flags Severing (Patch 70, The Slasher) as new", () => {
-    expect(isNewMod("Severing")).toBe(true);
+  it("flags Retaliator's (Patch 72, World Pets) as new and retires Patch 70 Severing", () => {
+    expect(isNewMod("Retaliator's")).toBe(true);
+    expect(isNewMod("Severing")).toBe(false);
   });
 
   it("should return true regardless of casing or extra whitespace", () => {
-    expect(isNewMod("  severing  ")).toBe(true);
-    expect(isNewMod("SEVERING")).toBe(true);
+    expect(isNewMod("  retaliator's  ")).toBe(true);
+    expect(isNewMod("RETALIATOR'S")).toBe(true);
   });
 
   it("no longer flags the Patch 68 (Infestations) mods as new", () => {
@@ -154,7 +155,7 @@ describe("isNewMod", () => {
       (r) => typeof r.introducedIn === "number" && r.introducedIn >= NEW_MOD_PATCH_FLOOR
     ).map((r) => r.effectName.toLowerCase());
     expect(Array.from(NEW_MODS).sort()).toEqual([...expected].sort());
-    expect(expected).toContain("severing");
+    expect(expected).toContain("retaliator's");
   });
 });
 

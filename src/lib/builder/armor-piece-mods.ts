@@ -51,7 +51,7 @@ export const PA_MISC_MODS_HELMET: ArmorPieceModOption[] = [
 export const PA_MISC_MODS_TORSO: ArmorPieceModOption[] = [
   { id: "none", label: "None", effectMath: {} },
   { id: "jetpack", label: "Jet pack", effectMath: {} },
-  { id: "emergency-protocols", label: "Emergency protocols", effectMath: { dr: 15 } },
+  { id: "emergency-protocols", label: "Emergency protocols", effectMath: {} },
   { id: "core-assembly", label: "Core assembly", effectMath: { apRegen: 0.15 } },
   { id: "kinetic-dynamo", label: "Kinetic dynamo", effectMath: { apRegen: 0.05 } },
   { id: "blood-cleanser", label: "Blood cleanser", effectMath: {} },

@@ -1,7 +1,7 @@
 {
   "$comment": "Mechanics glossary rendered at /wiki/glossary and added to the entity link map (kind 'glossary', lowest priority). Every number here is copied from another truth-pack file, the calculator, PATCH70_WORKLOG.md or FO76_PATCH70_ACCURACY_REVIEW_AND_PLAN_2026-09-17.md; `source` names where. Do not add a term the pack has no facts for. `seeAlso` holds internal hrefs only (checked by src/lib/links/internal-routes.test.ts).",
-  "patch": 70,
-  "verifiedAt": "2026-09-18",
+  "patch": 72,
+  "verifiedAt": "2026-12-15",
   "terms": [
     {
       "term": "4th star on uniques",
@@ -102,9 +102,9 @@
     {
       "term": "Evade",
       "slug": "evade",
-      "definition": "Evade is a chance to avoid an attack, rolled before any damage is dealt. Sources include Evasive (2 to 14% from AGI, no Power Armor), Moving Target while sprinting and the Reflex armor mod (2% per piece).",
-      "verifiedPatch": 70,
-      "source": "defensive-perks.json perks.evasive, perks.moving-target, legendaryMods.reflex, orderOfOperations",
+      "definition": "Evade is a chance to avoid an attack, rolled before any damage is dealt and capped at 95%. Sources include Evasive (2 to 14% from AGI, no Power Armor), Moving Target while sprinting and the Reflex armor mod (2% per piece).",
+      "verifiedPatch": 72,
+      "source": "defensive-perks.json perks.evasive, perks.moving-target, legendaryMods.reflex, evadeDeflect.chanceCapPct 95",
       "seeAlso": ["/perks?q=Evasive", "/perks?q=Dodgy", "/all-effects?q=Reflex"]
     },
     {
@@ -182,10 +182,10 @@
     {
       "term": "Resistance mods",
       "slug": "resistance-mods",
-      "definition": "Since Patch 66 the Fireproof, Warming, HazMat and Poisoner's armor mods give +50 to their resistance; they used to give +25.",
-      "verifiedPatch": 70,
-      "source": "supersede-rules.json resist-mods-plus-50; legendary-effect-model.json (resist mods 50)",
-      "seeAlso": ["/all-effects?q=Fireproof", "/1-star"]
+      "definition": "Cryologist's (formerly Warming), Pyro-Technician's (formerly Fireproof), HazMat and Poisoner's give +50 resistance on armor or Power Armor. Since Patch 72 they also roll on weapons for +30% damage of their matching element.",
+      "verifiedPatch": 72,
+      "source": "legendary-effect-model.json cryologists, pyro-technicians, poisoners, hazmat; Bethesda Patch 72 release notes (2026-12-01)",
+      "seeAlso": ["/all-effects?q=Cryologist's", "/2-star"]
     },
     {
       "term": "SPECIAL-scaled perk",

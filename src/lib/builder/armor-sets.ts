@@ -73,7 +73,7 @@ export const ARMOR_SET_ROWS: ArmorSetRow[] = [
     // resistances are the Secret Service row's; no Settler-specific resistance table is sourced.
     stats: SECRET_SERVICE_STATS,
     unique: {
-      legendaryModSlugs: ["bolstering", "hardy", "adamantium", "sawboness"],
+      legendaryModSlugs: ["bolstering", "hardy", "adamantium", "sawbones"],
       setBonus: "25% of damage received is returned to the attacker",
       source:
         "Patch 70 client data (SeventySix.esm, 2026-09-16 build): P62_Mod_Custom_SecretServiceDrifter_* 007FFF18-007FFF20; every body piece Bolstering / Hardy / Adamantium / Sawbones, Buttressed, untradeable; the chest carries the set bonus"

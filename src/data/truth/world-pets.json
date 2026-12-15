@@ -1,0 +1,101 @@
+{
+  "patch": 72,
+  "build": "1.7.28.16",
+  "verifiedAt": "2026-12-15",
+  "source": "SeventySix.esm + SeventySix - Localization.ba2 + Bethesda World Pets release notes (2026-12-01)",
+  "maxLevel": 200,
+  "maxActiveBuffs": 2,
+  "species": [
+    { "id": "dog", "name": "Dog", "description": "Free Black German Shepherd claimable in Atomic Shop; levels shared across all Dog variants." },
+    { "id": "cat", "name": "Cat", "description": "All Cat variants share one species level track up to 200." },
+    { "id": "radhog", "name": "Radhog", "description": "All Radhog variants share one species level track up to 200." },
+    { "id": "deathclaw", "name": "Deathclaw", "description": "All Deathclaw variants share one species level track up to 200." }
+  ],
+  "petCarrier": [
+    { "rank": 1, "unlockLevel": 30, "carryWeight": 10 },
+    { "rank": 2, "unlockLevel": 70, "carryWeight": 20 },
+    { "rank": 3, "unlockLevel": 170, "carryWeight": 30 }
+  ],
+  "buffs": [
+    {
+      "id": "stimpak-fetcher",
+      "name": "Stimpak Fetcher",
+      "species": "dog",
+      "ranks": [
+        "Find 2 Diluted Stimpaks every 30 minutes.",
+        "Find 2 Stimpaks every 30 minutes.",
+        "Find 2 Super Stimpaks every 30 minutes."
+      ]
+    },
+    {
+      "id": "bounty-sniffer",
+      "name": "Bounty Sniffer",
+      "species": "dog",
+      "ranks": [
+        "Collect 1 additional 1-star Legendary item when completing a Grunt Hunt.",
+        "Collect 1 additional 2-star Legendary item when completing a Grunt Hunt.",
+        "Collect 1 additional 3-star Legendary item when completing a Grunt Hunt."
+      ]
+    },
+    {
+      "id": "baits-finder",
+      "name": "Baits Finder",
+      "species": "cat",
+      "ranks": [
+        "Find 2 Improved Baits every 30 minutes.",
+        "Find 3 Improved Baits every 30 minutes.",
+        "Find 4 Improved Baits every 30 minutes."
+      ]
+    },
+    {
+      "id": "mega-bits",
+      "name": "Mega Bits",
+      "species": "cat",
+      "ranks": [
+        "Collect 1 Fish Bits when catching a fish.",
+        "Collect 2 Fish Bits when catching a fish.",
+        "Collect 3 Fish Bits when catching a fish."
+      ]
+    },
+    {
+      "id": "goo-getter",
+      "name": "Goo-Getter",
+      "species": "radhog",
+      "ranks": [
+        "Find 1 Toxic-Goo every 30 minutes.",
+        "Find 2 Toxic-Goo every 30 minutes.",
+        "Find 3 Toxic-Goo every 30 minutes."
+      ]
+    },
+    {
+      "id": "rad-dration",
+      "name": "Rad-Dration",
+      "species": "radhog",
+      "ranks": [
+        "Collect 1 High-Radiation Fluid every 30 minutes in a Nuke Zone.",
+        "Collect 2 High-Radiation Fluid every 30 minutes in a Nuke Zone.",
+        "Collect 3 High-Radiation Fluid every 30 minutes in a Nuke Zone."
+      ]
+    },
+    {
+      "id": "dark-titan",
+      "name": "Dark Titan",
+      "species": "deathclaw",
+      "ranks": [
+        "Find 1 Black Titanium every 30 minutes.",
+        "Find 2 Black Titanium every 30 minutes.",
+        "Find 3 Black Titanium every 30 minutes."
+      ]
+    },
+    {
+      "id": "fun-festation",
+      "name": "Fun-Festation",
+      "species": "deathclaw",
+      "ranks": [
+        "Collect 2 additional 1-star Legendary items when completing an Infestation.",
+        "Collect 2 additional 2-star Legendary items when completing an Infestation.",
+        "Collect 2 additional 3-star Legendary items when completing an Infestation."
+      ]
+    }
+  ]
+}

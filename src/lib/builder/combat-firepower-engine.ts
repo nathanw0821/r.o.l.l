@@ -54,6 +54,8 @@ const LEG = {
   twoShot: requireEffectNumber("two-shot", "value"),
   quadMagMultiplier: requireEffectNumber("quad", "value"),
   rapidFireRateMultiplier: requireEffectNumber("rapid", "value"),
+  rapidMeleeSpeedMultiplier: requireEffectNumber("rapid", "meleeValue"),
+  rapidChargeTimeMultiplier: requireEffectNumber("rapid", "chargeTimeMultiplier"),
   explosiveBaseFraction: requireEffectNumber("explosive", "value"),
   vitalCrit: requireEffectNumber("vital", "value"),
   vatsOptimizedApMultiplier: requireEffectNumber("vats-optimized", "value"),
@@ -81,6 +83,12 @@ const LEG = {
   severing: requireEffectNumber("severing", "value"),
   pyromaniacs: requireEffectNumber("pyromaniacs", "value"),
   vipers: requireEffectNumber("vipers", "value"),
+  icemens: requireEffectNumber("icemens", "value"),
+  retaliators: requireEffectNumber("retaliators", "value"),
+  cryologistsWeaponPct: requireEffectNumber("cryologists", "weaponDamagePct"),
+  pyroTechniciansWeaponPct: requireEffectNumber("pyro-technicians", "weaponDamagePct"),
+  poisonersWeaponPct: requireEffectNumber("poisoners", "weaponDamagePct"),
+  hazmatWeaponPct: requireEffectNumber("hazmat", "weaponDamagePct"),
   bullysPerLimb: requireEffectNumber("bullys", "perUnit"),
   bullysCap: requireEffectNumber("bullys", "cap"),
 } as const;
@@ -400,7 +408,9 @@ export type CombatFirepowerCalculationInput = {
     targetBleeding?: boolean;
     targetBurning?: boolean;
     targetPoisoned?: boolean;
+    targetFrozen?: boolean;
     targetCrippledLimbs?: number;
+    wasHitByMeleeRecently?: boolean;
     feralPct?: number;
     /** Live Intelligence; Pyro-Technician / Cryologist scale fire / cryo weapon damage by it (combat-conditions.json). */
     intelligence?: number;
@@ -913,9 +923,9 @@ export function calculateCombatFirepower(
     breakdown.push({ source: `Bloody Mess (Rank ${bloodyMessRank})`, value: "Bleed Corpse Explosion (LCK Scaled)" });
   }
 
-  // Nerd Rage! (single rank since the Patch 62 rework): perk-curves-p70.json
-  // perks/nerdragedamagebonus read at the health fraction: +80 % at 5 % HP, +40 % at 20 %,
-  // +1 % at 80 %, 0 at full health (linear between the points).
+  // Nerd Rage! (single rank, Patch 72 curve): perk-curves-p72.json
+  // perks/nerdragedamagebonus read at the health fraction: +60% at <=20% HP (no scaling below 20%),
+  // +1% at 80%, 0 at full health (linear between points).
   const nerdRageRank = perkRanks.get("nerd-rage") || 0;
   if (nerdRageRank > 0) {
     const nr = readPerkCurve("perks/nerdragedamagebonus", healthPct) / 100;
@@ -954,8 +964,8 @@ export function calculateCombatFirepower(
 
   for (const slug of modSlugs) {
     if (slug === "bloodied") {
-      // Bloodied: up to +130% as health decreases (cap reached at 5% HP; verified in game 2026-09-18,
-      // Patch 60 rebalance). Linear in missing health, scaled so 5% HP hits the cap.
+      // Bloodied: up to +130% as health decreases (cap reached at 20% HP since Patch 72 / 1.7.28.16).
+      // Linear in missing health, scaled so 20% HP (0.80 missing) hits the cap.
       const bloodiedBonus = Math.min(
         LEG.bloodiedCap,
         Math.max(0, (1 - healthPct) * (LEG.bloodiedCap / LEG.bloodiedCapAtMissingHealth))
@@ -1191,7 +1201,9 @@ export function calculateCombatFirepower(
   const targetBleeding = Boolean(input.playerStats.targetBleeding);
   const targetBurning = Boolean(input.playerStats.targetBurning);
   const targetPoisoned = Boolean(input.playerStats.targetPoisoned);
+  const targetFrozen = Boolean(input.playerStats.targetFrozen);
   const targetCrippledLimbs = input.playerStats.targetCrippledLimbs ?? 0;
+  const wasHitByMeleeRecently = Boolean(input.playerStats.wasHitByMeleeRecently);
 
   // Severing 4★: +50% damage against bleeding targets
   if (targetBleeding && modSlugs.includes("severing")) {
@@ -1220,6 +1232,29 @@ export function calculateCombatFirepower(
   if (targetPoisoned && (modSlugs.includes("vipers") || modSlugs.includes("viper-s"))) {
     additiveDamagePct += LEG.vipers;
     breakdown.push({ source: "Viper's 4★ (vs Poisoned)", value: `+${Math.round(LEG.vipers * 100)}%` });
+  }
+
+  // Icemen's 4★: +50% damage against frozen targets (expanded to all weapons in Patch 72)
+  if (targetFrozen && (modSlugs.includes("icemens") || modSlugs.includes("icemen-s"))) {
+    additiveDamagePct += LEG.icemens;
+    breakdown.push({ source: "Icemen's 4★ (vs Frozen)", value: `+${Math.round(LEG.icemens * 100)}%` });
+  }
+
+  // Retaliator's 4★ (Patch 72 melee): +50% damage on next attack within 5s after being hit by melee
+  if (wasHitByMeleeRecently && modSlugs.includes("retaliators")) {
+    additiveDamagePct += LEG.retaliators;
+    breakdown.push({ source: "Retaliator's 4★ (Melee Counter)", value: `+${Math.round(LEG.retaliators * 100)}%` });
+  }
+
+  // 3★ Elemental weapon mods (Patch 72): 30% proc DoT scaling with equipped matching armor pieces
+  for (const [slug, label, elem] of [
+    ["burning", "Burning 3★", "Fire DoT (19-115/s, 3s)"],
+    ["frozen", "Frozen 3★", "Cryo DoT (12-72/s, 4s)"],
+    ["toxic", "Toxic 3★", "Poison DoT (12-70/s, 7s)"],
+  ] as const) {
+    if (modSlugs.includes(slug)) {
+      breakdown.push({ source: `${label} (30% proc)`, value: `${elem} — scales 1–6 pcs w/ armor` });
+    }
   }
 
   // Bully's 4★: +25% damage per crippled limb the target has (max 4 limbs = +100%)
@@ -1251,6 +1286,7 @@ export function calculateCombatFirepower(
       targetBleeding,
       targetBurning,
       targetPoisoned,
+      targetFrozen,
       targetCrippledLimbs > 0,
     ].filter(Boolean).length;
     if (impairmentsCount > 0) {
@@ -1431,6 +1467,31 @@ export function calculateCombatFirepower(
     if (onSecondary) {
       secondaryIntTypeBonus += v;
       breakdown.push({ source: `${label} (INT ${int}, approx., secondary)`, value: `+${Math.round(v * 1000) / 10}% ${model.damageType}` });
+    }
+  }
+
+  // 2★ Elemental Weapon Mods (Patch 72: Cryologist's, Pyro-Technician's, Poisoner's, HazMat = +30% matching element)
+  for (const [slug, label, elemType, bonus] of [
+    ["cryologists", "Cryologist's 2★", "cryo", LEG.cryologistsWeaponPct],
+    ["pyro-technicians", "Pyro-Technician's 2★", "fire", LEG.pyroTechniciansWeaponPct],
+    ["poisoners", "Poisoner's 2★", "poison", LEG.poisonersWeaponPct],
+    ["hazmat", "HazMat 2★", "radiation", LEG.hazmatWeaponPct],
+  ] as const) {
+    if (!modSlugs.includes(slug)) continue;
+    const onPrimary = base.damageType === elemType;
+    const onSecondary = hasSecondary && base.secondaryDamageType === elemType;
+    if (!onPrimary && !onSecondary) {
+      breakdown.push({ source: label, value: `${elemType} weapons only` });
+      continue;
+    }
+    if (onPrimary) {
+      primaryIntTypeBonus += bonus;
+      additiveDamagePct += bonus;
+      breakdown.push({ source: label, value: `+${Math.round(bonus * 100)}% ${elemType}` });
+    }
+    if (onSecondary) {
+      secondaryIntTypeBonus += bonus;
+      breakdown.push({ source: `${label} (secondary)`, value: `+${Math.round(bonus * 100)}% ${elemType}` });
     }
   }
 
@@ -1704,8 +1765,10 @@ export function calculateCombatFirepower(
     normalDamage + Math.round(base.baseDamage * critBonusPct * weakSpotMultiplier * hitMultiplierProduct) + explosiveDamage;
 
   // 5. Fire Rate & DPS
+  const isMeleeOrUnarmed = base.weaponClass === "melee" || base.weaponClass === "unarmed";
+  const rapidSpeedMultiplier = isMeleeOrUnarmed ? LEG.rapidMeleeSpeedMultiplier : LEG.rapidFireRateMultiplier;
   const innateFireRateFactor = 1.0 + innateMods.fireRatePct;
-  let fireRateMultiplier = (hasRapid ? LEG.rapidFireRateMultiplier : 1.0) * Math.max(0.2, innateFireRateFactor);
+  let fireRateMultiplier = (hasRapid ? rapidSpeedMultiplier : 1.0) * Math.max(0.2, innateFireRateFactor);
 
   // Unique innate: flat attack-speed multiplier (Disorderly Conduct, ×1.20).
   const attackSpeedModel = uniqueModelOfKind(uniqueItem, "attack-speed-multiplier");
@@ -1756,7 +1819,13 @@ export function calculateCombatFirepower(
   const effectiveRPM = Math.round(effectiveRPS * 60);
 
   if (hasRapid) {
-    dpsBreakdown.push({ source: "Rapid 2★ Weapon Speed", value: `+${Math.round((LEG.rapidFireRateMultiplier - 1) * 100)}% Fire Rate` });
+    const pct = Math.round((rapidSpeedMultiplier - 1) * 100);
+    dpsBreakdown.push({
+      source: isMeleeOrUnarmed ? "Rapid 2★ Swing Speed" : "Rapid 2★ Weapon Speed",
+      value: isMeleeOrUnarmed
+        ? `+${pct}% Swing Speed`
+        : `+${pct}% Fire Rate (-${Math.round((1 - LEG.rapidChargeTimeMultiplier) * 100)}% Charge Time)`,
+    });
   }
   if (innateMods.fireRatePct !== 0) {
     dpsBreakdown.push({

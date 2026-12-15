@@ -12,6 +12,7 @@ import {
 } from "@/lib/builder/compatibility";
 import {
   getPowerArmorEquippedFlatStats,
+  powerArmorFrameFromPieceId,
   powerArmorFrameIntrinsicEffectMath,
 } from "@/lib/builder/power-armor-stats";
 import { isStrangeInNumbersActive, sandboxMutationMathLayer } from "@/lib/builder/sandbox-mutations";
@@ -322,6 +323,12 @@ export function useBuilderTotals({
       killStreak: switchboardState?.killStreak ?? switchboardState?.adrenalineStacks ?? 0,
       // Unverified innate PA reduction: 0 unless the switchboard toggle sets it.
       powerArmorInnatePct: switchboardState?.powerArmorInnatePct ?? 0,
+      powerArmorFrameKey: inPowerArmor ? powerArmorFrameFromPieceId(activeChassisPiece.id) : null,
+      paTeammatesCount: isOnTeam ? (switchboardState?.paTeammatesCount ?? 0) : 0,
+      hasEmergencyProtocols:
+        inPowerArmor &&
+        (payload.powerArmorPiecesEquipped[1] ?? true) &&
+        payload.armorPieceCrafting[1]?.miscModId === "emergency-protocols",
       // Worn unique pieces (Last Stand converts Evade) and Rage's extra damage taken.
       uniqueArmorIds: wornUniqueArmor.map((p) => p.id),
       damageTakenIncreases: rageTakenPct > 0 ? [{ id: "rage", label: `Rage (${rageStacks} stacks)`, pct: rageTakenPct }] : [],
@@ -334,8 +341,10 @@ export function useBuilderTotals({
     switchboardState,
     isFiringHeavyGun,
     payload.powerArmorPiecesEquipped,
+    payload.armorPieceCrafting,
     payload.mutationIds.length,
     matchingSet,
+    activeChassisPiece.id,
     activeChassisPiece.kind,
     intrinsicBenchTotals.dr,
     intrinsicBenchTotals.er,

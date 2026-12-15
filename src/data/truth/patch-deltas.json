@@ -1,6 +1,21 @@
 {
-  "source": "Bethesda 'The Slasher' release notes (2026-09-15) and Nuka Knights Patch 70 notes",
+  "source": "Bethesda 'World Pets' release notes (2026-12-01, build 1.7.28.16) & 'The Slasher' release notes (2026-09-15) verified against live client data",
   "patches": [
+    {
+      "patch": 72,
+      "name": "World Pets",
+      "released": "2026-12-01",
+      "changes": [
+        { "area": "World Pets", "text": "C.A.M.P. pets (Dog, Cat, Radhog, Deathclaw) now travel Appalachia up to level 200, unlocking Pet Carrier (+10/+20/+30 carry weight) and 8 mix-and-match passive buffs (2 active at once).", "href": "/build" },
+        { "area": "Legendary mods", "text": "New 4-star melee mod Retaliator's: +50% damage on your next attack within 5s after being hit by a melee attack (unlocked via Brains in a Jar).", "href": "/4-star" },
+        { "area": "Elemental 2-star", "text": "Warming and Fireproof are renamed Cryologist's and Pyro-Technician's. Together with Poisoner's and HazMat, all four now also roll on weapons for +30% elemental damage (+50 resist on armor/PA).", "href": "/2-star" },
+        { "area": "Elemental 3-star", "text": "Burning, Frozen, and Toxic now roll on weapons as well as armor/PA and share the 1-6 piece scaling count; proc chance for Burning, Frozen, Toxic, and Electrified increased from 5% to 30%.", "href": "/3-star" },
+        { "area": "Weapon 4-star & Rapid", "text": "Icemen's now applies to all weapons (+50% damage vs frozen targets), Stabilizer's improves cone of fire/recoil/stability by 40%, and Rapid reduces charge time by 25% on charging weapons (+40% melee swing speed).", "href": "/4-star" },
+        { "area": "Low-health lock", "text": "Bloodied (+130%), Nerd Rage! (+60% damage, +25% AP regen), and Bolstering (10% per piece, multiplicative up to 41% across 5 pieces) now reach full power at 20% HP and stop scaling lower.", "href": "/build?tab=combat" },
+        { "area": "Armor & Evade", "text": "Hellcat Power Armor set bonus reworked to 5% Damage Reduction plus 5% per teammate in Power Armor (up to 20%); Evade chance is capped at 95%.", "href": "/build?tab=gear" },
+        { "area": "Season 27", "text": "Season 27 'You're S.P.E.C.I.A.L.' and Legacy Season 10 'City of Steel' are live alongside the Skyline Valley refresh and Bounty Hunting.", "href": "/calendar" }
+      ]
+    },
     {
       "patch": 70,
       "name": "The Slasher",

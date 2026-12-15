@@ -151,7 +151,7 @@ export const POWER_ARMOR_FRAME_COMPARISON_ROWS: PowerArmorFrameComparisonRow[] =
   {
     key: "hellcat",
     label: "Hellcat Power Armor",
-    setBonus: "+12% Flat Ballistic Damage Reduction (Stacks to 54% total Ballistic DR)",
+    setBonus: "5% Damage Reduction + 5% per teammate in Power Armor (up to 20%)",
     notes: "Steel Reign questline reward. Best-in-slot for raw physical tanking.",
     stats: {
       dr: 6 + 7 + 10 + 7*2 + 7*2, // 51

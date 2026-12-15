@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import craftingEconomy from "@/data/truth/crafting-economy.json";
 import defensivePerks from "@/data/truth/defensive-perks.json";
 import legendaryPerkCosts from "@/data/truth/legendary-perk-costs.json";
-import perkCurves from "@/data/truth/perk-curves-p70.json";
+import perkCurves from "@/data/truth/perk-curves-p72.json";
 
 const curves = perkCurves.curves as unknown as Record<string, [number, number][]>;
 
@@ -15,10 +15,10 @@ function at(name: string, x: number): number {
   return hit[1];
 }
 
-describe("perk and player curves (Patch 70 client data)", () => {
+describe("perk and player curves (Patch 72 client data)", () => {
   it("is stamped with the build it was read from", () => {
-    expect(perkCurves.source.patch).toBe(70);
-    expect(perkCurves.source.build).toBe("1.7.26.13");
+    expect(perkCurves.source.patch).toBe(72);
+    expect(perkCurves.source.build).toBe("1.7.28.16");
   });
 
   it("stores well-formed curves: two or more points, x strictly ascending", () => {
@@ -83,5 +83,14 @@ describe("perk and player curves (Patch 70 client data)", () => {
     expect(at("vendors/chr_bartersellcurve", 100)).toBe(0.3);
     expect(at("quests/chr_questcapscurve", 25)).toBe(2.2);
     expect(at("special/perkcardsharecost", 5)).toBe(15);
+  });
+
+  it("pins Patch 72 Nerd Rage, Hellcat PA set, and Bolstering curves", () => {
+    expect(at("perks/nerdragedamagebonus", 0.2)).toBe(60);
+    expect(at("perks/nerdrageapbonus", 0.2)).toBe(25);
+    expect(at("armor/powerarmor/set/hellcat", 0)).toBe(0.95);
+    expect(at("armor/powerarmor/set/hellcat", 3)).toBe(0.8);
+    expect(at("legendarymods/armor_bolstering_01", 0.2)).toBe(0.9);
+    expect(at("legendarymods/armor_bolstering_05", 0.2)).toBe(0.59);
   });
 });
