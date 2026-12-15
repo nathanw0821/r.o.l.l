@@ -1,4 +1,5 @@
 import events from "@/data/truth/events.json";
+import preview2027 from "@/data/truth/events-2027-preview.json";
 import { easternToUtc } from "@/lib/discord/vault-intel";
 
 /**
@@ -38,6 +39,25 @@ export const CALENDAR_SEASONS: CalendarSeason[] = events.seasons;
 export const CALENDAR_ENTRIES: CalendarEntry[] = (events.entries as CalendarEntry[])
   .slice()
   .sort((a, b) => (a.start === b.start ? a.end.localeCompare(b.end) : a.start.localeCompare(b.start)));
+
+export type RoadmapMilestone = {
+  id: string;
+  window: string;
+  title: string;
+  summary: string;
+  status: string;
+};
+
+export const PREVIEW_2027_YEAR: number = preview2027.year;
+export const PREVIEW_2027_TITLE: string = preview2027.title;
+export const PREVIEW_2027_SOURCE: { label: string; note: string } = preview2027.source;
+export const PREVIEW_2027_SEASONS: CalendarSeason[] = preview2027.seasons;
+export const PREVIEW_2027_ENTRIES: CalendarEntry[] = (preview2027.entries as CalendarEntry[])
+  .slice()
+  .sort((a, b) => (a.start === b.start ? a.end.localeCompare(b.end) : a.start.localeCompare(b.start)));
+export const PREVIEW_2027_ROADMAP: RoadmapMilestone[] = preview2027.roadmap as RoadmapMilestone[];
+
+export const ALL_CALENDAR_ENTRIES: CalendarEntry[] = [...CALENDAR_ENTRIES, ...PREVIEW_2027_ENTRIES];
 
 const RESET_HOUR_ET = Number.parseInt(events.resetEastern.split(":")[0] ?? "12", 10);
 

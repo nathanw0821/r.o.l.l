@@ -14,7 +14,7 @@ import { RenameMainCharacterPrompt } from "@/components/rename-main-character-pr
 import ServiceWorkerRegister from "@/components/service-worker-register";
 
 import localFont from "next/font/local";
-import { resolveSeasonAttribute } from "@/lib/season";
+import { SEASONAL_FLARES, resolveSeasonAttribute } from "@/lib/season";
 
 // The four faces are checked in under src/app/fonts (latin subsets, OFL licences alongside).
 // Until 2026-10-11 they came through next/font/google, which downloads the font CSS from Google
@@ -85,7 +85,8 @@ export const viewport: Viewport = {
 type ThemeMode = "light" | "dark" | "system";
 type ColorBlindMode = "none" | "deuteranopia" | "protanopia" | "tritanopia" | "high-contrast";
 
-function buildUiBootstrapScript() {
+function buildUiBootstrapScript(initialSeason: string) {
+  const flareIds = JSON.stringify(SEASONAL_FLARES.map((f) => f.id));
   return `(() => {
     try {
       const root = document.documentElement;
@@ -100,9 +101,12 @@ function buildUiBootstrapScript() {
       const uiMode = read("roll-ui-mode", "tactical");
       const sidebarCollapsed = read("roll-sidebar-collapsed", "0");
       const seasonPref = read("roll-season", "auto");
-      const seasonNow = Date.now();
-      const seasonOpen = seasonNow >= Date.parse("2026-09-15T00:00:00Z") && seasonNow < Date.parse("2026-11-10T00:00:00Z") + 86400000;
-      const seasonAttr = seasonPref === "on" ? "blood-moon" : seasonPref === "off" ? "" : (seasonOpen ? "blood-moon" : "");
+      const seasonBgPref = read("roll-season-bg", "auto");
+      const validFlares = ${flareIds};
+      let seasonAttr = ${JSON.stringify(initialSeason)};
+      if (seasonPref === "on") seasonAttr = "blood-moon";
+      else if (seasonPref === "off") seasonAttr = "";
+      else if (validFlares.includes(seasonPref)) seasonAttr = seasonPref;
       const resolvedTheme =
         theme === "light" || theme === "dark"
           ? theme
@@ -121,6 +125,7 @@ function buildUiBootstrapScript() {
       const menuTouched = window.sessionStorage.getItem("roll.mobile.sidebar.touched") === "1";
       root.setAttribute("data-mobile-menu", !menuTouched || sidebarCollapsed === "1" ? "collapsed" : "open");
       root.setAttribute("data-season", seasonAttr);
+      root.setAttribute("data-season-bg", seasonBgPref);
       if (read("roll-dismissed-signup-banner-perm", "") === "true" || window.sessionStorage.getItem("roll-dismissed-signup-banner-session") === "true") {
         root.setAttribute("data-guest-banner-dismissed", "1");
       }
@@ -174,6 +179,7 @@ function ShellLoading() {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const nonce = (await headers()).get(CSP_NONCE_HEADER) ?? undefined;
   const resolvedTheme: "light" | "dark" = "dark";
+  const initialSeason = resolveSeasonAttribute("auto");
 
   return (
     <html
@@ -187,7 +193,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       data-ui-tone="neutral"
       data-ui-mode="tactical"
       data-sidebar-collapsed="0"
-      data-season={resolveSeasonAttribute("auto")}
+      data-season={initialSeason}
+      data-season-bg="auto"
       className={`${fontVT323.variable} ${fontShareTechMono.variable} ${fontOswald.variable} ${fontRobotoCondensed.variable}`}
     >
       <head>
@@ -195,7 +202,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           id="ui-bootstrap"
           strategy="beforeInteractive"
           nonce={nonce}
-          dangerouslySetInnerHTML={{ __html: buildUiBootstrapScript() }}
+          dangerouslySetInnerHTML={{ __html: buildUiBootstrapScript(initialSeason) }}
         />
       </head>
       <body>

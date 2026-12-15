@@ -1,0 +1,76 @@
+{
+  "year": 2027,
+  "preview": true,
+  "title": "2027 Preview calendar",
+  "seasons": [
+    {
+      "number": 27,
+      "title": "You're S.P.E.C.I.A.L. (World Pets)",
+      "start": "2026-12-01",
+      "end": "2027-03-02"
+    },
+    {
+      "number": 28,
+      "title": "Hideouts (Preview)",
+      "start": "2027-03-03",
+      "end": null
+    }
+  ],
+  "source": {
+    "label": "Bethesda Season 27 Q1 2027 Community Calendar & 2027 Roadmap Preview (via Nuka Knights & community trackers)",
+    "note": "Preview data compiled from Bethesda's Season 27 roadmap and Q1 2027 community calendar announcements. Dates and milestones are subject to change until officially confirmed in-game."
+  },
+  "resetEastern": "12:00",
+  "entries": [
+    {
+      "id": "mothman-equinox-2027-jan",
+      "season": 27,
+      "start": "2027-01-26",
+      "end": "2027-02-09",
+      "kind": "seasonal",
+      "name": "Mothman Equinox",
+      "note": "Hourly cultist ritual at Point Pleasant: defend the pyres and commune with the Wise Mothman."
+    },
+    {
+      "id": "fasnacht-2027-feb",
+      "season": 27,
+      "start": "2027-02-16",
+      "end": "2027-03-02",
+      "kind": "seasonal",
+      "name": "Fasnacht Parade",
+      "note": "Hourly Helvetia parade celebrating Fasnacht Day with rare masks and festive C.A.M.P. plans."
+    },
+    {
+      "id": "big-bloom-2027-mar",
+      "season": 28,
+      "start": "2027-03-09",
+      "end": "2027-03-23",
+      "kind": "seasonal",
+      "name": "The Big Bloom",
+      "note": "Spring flora event alongside seasonal spring fishing challenges and rewards."
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "roadmap-hideouts-s28",
+      "window": "Q1 / Spring 2027",
+      "title": "Hideouts & Season 28",
+      "summary": "Repeatable endgame faction hideout hunts, Hideout Leads, and Marked tier boss encounters.",
+      "status": "TBA"
+    },
+    {
+      "id": "roadmap-the-drifter",
+      "window": "2027",
+      "title": "The Drifter",
+      "summary": "Upcoming narrative update and new endgame wasteland challenges.",
+      "status": "TBA"
+    },
+    {
+      "id": "roadmap-raven-rock",
+      "window": "Summer 2027",
+      "title": "Raven Rock",
+      "summary": "Expanded Enclave narrative arc and Capital Wasteland-border content drop.",
+      "status": "TBA"
+    }
+  ]
+}

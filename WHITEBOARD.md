@@ -4,7 +4,7 @@
 
 ## Current Live State & Deployment
 - **Live Deployment**: `5302cdad` live on Cloudflare Workers (CI green).
-- **Staged Local Commits**: `587f532c` + Patch 72 `"World Pets"` (`1.7.28.16`) builder/legendaries/perks/card-ribbon fixes + security remediation (**0** `npm audit` vulnerabilities: `next@16.5.2`, `@opennextjs/cloudflare@1.21.0`, `wrangler@4.173.1`, `fflate` xlsx codec replacing `exceljs`). Quality gates `npm run release:check`, `npm run patch:check`, and `npm run build:cf` passing green.
+- **Staged Local Commits**: `587f532c` + Patch 72 `"World Pets"` (`1.7.28.16`) builder/legendaries/perks/card-ribbon fixes + security remediation (`69b31734`, **0** `npm audit` vulnerabilities: `next@16.5.2`, `@opennextjs/cloudflare@1.21.0`, `wrangler@4.173.1`, `fflate` xlsx codec) + ultrawide FO76 season & event backgrounds (`s27-world-pets-holiday` Christmas-hat art + 14 official Steam assets), 10 calendar-driven festive flares, on-element backdrop toggle, and 2027 Preview calendar/roadmap. Quality gates `npm run release:check`, `npm run patch:check`, and `npm run build:cf` passing green.
 - **Verification Rule**: Verify test suite and CI before every live push (`npm run release:check`).
 
 ## Active & Upcoming Focus Areas

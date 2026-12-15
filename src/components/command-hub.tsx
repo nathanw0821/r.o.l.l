@@ -75,9 +75,13 @@ export default function CommandHub({ summary, tierProgress, isAdmin = false, dat
     accent,
     density,
     uiMode,
+    season,
+    seasonBg,
     setAccent,
     setDensity,
-    setUiMode
+    setUiMode,
+    setSeason,
+    setSeasonBg
   } = useThemeSettings();
   const categoryOptions = ["Armor", "Power Armor", "Weapon: Ranged", "Weapon: Melee"];
   const isSignedIn = hydrated && Boolean(session);
@@ -676,14 +680,48 @@ export default function CommandHub({ summary, tierProgress, isAdmin = false, dat
                 </div>
               </div>
 
+              {/* Seasonal Backdrop & Event Flare */}
+              <div className="space-y-1.5">
+                <span className="text-2xs uppercase font-bold text-foreground/50 tracking-wider">Season Backdrop &amp; Flare</span>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSeasonBg(seasonBg === "off" ? "auto" : "off")}
+                    className={cn(
+                      "py-2 px-3 rounded-lg text-xs font-bold transition-all border cursor-pointer",
+                      seasonBg !== "off"
+                        ? "bg-accent/20 border-accent text-accent shadow-sm"
+                        : "border-border/60 bg-panel/60 text-foreground/60 hover:text-foreground"
+                    )}
+                  >
+                    Backdrop: {seasonBg === "off" ? "Off" : "On"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSeason(season === "off" ? "auto" : "off")}
+                    className={cn(
+                      "py-2 px-3 rounded-lg text-xs font-bold transition-all border cursor-pointer",
+                      season !== "off"
+                        ? "bg-accent/20 border-accent text-accent shadow-sm"
+                        : "border-border/60 bg-panel/60 text-foreground/60 hover:text-foreground"
+                    )}
+                  >
+                    Event Flare: {season === "off" ? "Off" : "On"}
+                  </button>
+                </div>
+              </div>
+
               {/* Quick Navigation Links */}
               <div className="pt-3 border-t border-border/40 space-y-2">
                 <span className="text-2xs uppercase font-bold text-foreground/50 tracking-wider">Quick Navigation</span>
                 <div className="grid grid-cols-2 gap-2">
                   <Button type="button" variant="outline" size="sm" asChild className="font-mono text-xs border-accent/40 text-accent hover:bg-accent/10">
+                    <Link href="/overview/appearance" onClick={() => setExpanded(false)}>Appearance</Link>
+                  </Button>
+                  <Button type="button" variant="outline" size="sm" asChild className="font-mono text-xs border-accent/40 text-accent hover:bg-accent/10">
                     <Link href="/overview/achievements" onClick={() => setExpanded(false)}>Achievements</Link>
                   </Button>
-                  <Button type="button" variant="outline" size="sm" asChild className="font-mono text-xs border-border text-foreground/80 hover:text-foreground">
+                  <Button type="button" variant="outline" size="sm" asChild className="col-span-2 font-mono text-xs border-border text-foreground/80 hover:text-foreground">
                     <Link href="/settings" onClick={() => setExpanded(false)}>Settings</Link>
                   </Button>
                   {isUserAdmin && (

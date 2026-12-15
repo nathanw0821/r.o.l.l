@@ -1,14 +1,21 @@
 "use client";
 
 import * as React from "react";
-import { resolveSeasonAttribute } from "@/lib/season";
+import {
+  SEASON_BG_KEY,
+  SEASON_KEY,
+  isValidBackgroundPreference,
+  isValidSeasonPreference,
+  resolveSeasonAttribute,
+  type BackgroundPreference,
+  type SeasonPreference,
+} from "@/lib/season";
 
 type ThemeMode = "light" | "dark" | "system";
 type ColorBlindMode = "none" | "deuteranopia" | "protanopia" | "tritanopia" | "high-contrast";
 type ScanlineMode = "off" | "soft" | "balanced" | "strong";
 type UiTone = "neutral" | "vault" | "copper" | "olive" | "rose";
 type UiMode = "tactical" | "retro";
-type SeasonPreference = "auto" | "on" | "off";
 
 type ThemeContextValue = {
   theme: ThemeMode;
@@ -20,8 +27,10 @@ type ThemeContextValue = {
   uiTone: UiTone;
   fontScale: number;
   season: SeasonPreference;
+  seasonBg: BackgroundPreference;
   setTheme: (theme: ThemeMode) => void;
   setSeason: (season: SeasonPreference) => void;
+  setSeasonBg: (bg: BackgroundPreference) => void;
   setAccent: (accent: string) => void;
   setColorBlind: (mode: ColorBlindMode) => void;
   setDensity: (density: "comfortable" | "compact") => void;
@@ -41,7 +50,6 @@ const UI_MODE_KEY = "roll-ui-mode";
 const SCANLINE_KEY = "roll-scanline-mode";
 const UI_TONE_KEY = "roll-ui-tone";
 const FONT_SCALE_KEY = "roll-font-scale";
-const SEASON_KEY = "roll-season";
 
 function readStoredValue(key: string) {
   if (typeof window === "undefined") return null;
@@ -151,7 +159,11 @@ export function ThemeProvider({
   const [uiTone, setUiToneState] = React.useState<UiTone>(() => readStoredUiTone());
   const [season, setSeasonState] = React.useState<SeasonPreference>(() => {
     const stored = readStoredValue(SEASON_KEY);
-    return stored === "on" || stored === "off" || stored === "auto" ? stored : "auto";
+    return isValidSeasonPreference(stored) ? stored : "auto";
+  });
+  const [seasonBg, setSeasonBgState] = React.useState<BackgroundPreference>(() => {
+    const stored = readStoredValue(SEASON_BG_KEY);
+    return isValidBackgroundPreference(stored) ? stored : "auto";
   });
   const [fontScale, setFontScaleState] = React.useState<number>(() => {
     const stored = readStoredValue(FONT_SCALE_KEY);
@@ -184,6 +196,12 @@ export function ThemeProvider({
 
     const storedUiTone = readStoredUiTone();
     if (storedUiTone !== uiTone) setUiToneState(storedUiTone);
+
+    const storedSeason = readStoredValue(SEASON_KEY);
+    if (isValidSeasonPreference(storedSeason) && storedSeason !== season) setSeasonState(storedSeason);
+
+    const storedSeasonBg = readStoredValue(SEASON_BG_KEY);
+    if (isValidBackgroundPreference(storedSeasonBg) && storedSeasonBg !== seasonBg) setSeasonBgState(storedSeasonBg);
 
     isMounted.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -231,6 +249,14 @@ export function ThemeProvider({
         const nextScale = parseFloat(e.newValue) || 1.0;
         setFontScaleState(nextScale);
         document.documentElement.style.setProperty("--base-font-scale", String(nextScale));
+      }
+      if (e.key === SEASON_KEY && isValidSeasonPreference(e.newValue)) {
+        setSeasonState(e.newValue);
+        document.documentElement.setAttribute("data-season", resolveSeasonAttribute(e.newValue));
+      }
+      if (e.key === SEASON_BG_KEY && isValidBackgroundPreference(e.newValue)) {
+        setSeasonBgState(e.newValue);
+        document.documentElement.setAttribute("data-season-bg", e.newValue);
       }
     };
 
@@ -304,6 +330,13 @@ export function ThemeProvider({
   }, [season]);
 
   React.useEffect(() => {
+    document.documentElement.setAttribute("data-season-bg", seasonBg);
+    if (isMounted.current) {
+      window.localStorage.setItem(SEASON_BG_KEY, seasonBg);
+    }
+  }, [seasonBg]);
+
+  React.useEffect(() => {
     document.documentElement.style.setProperty("--base-font-scale", String(fontScale));
     if (isMounted.current) {
       window.localStorage.setItem(FONT_SCALE_KEY, String(fontScale));
@@ -321,8 +354,10 @@ export function ThemeProvider({
       uiTone,
       fontScale,
       season,
+      seasonBg,
       setTheme: setThemeState,
       setSeason: setSeasonState,
+      setSeasonBg: setSeasonBgState,
       setAccent: setAccentState,
       setColorBlind: setColorBlindState,
       setDensity: setDensityState,
@@ -331,7 +366,7 @@ export function ThemeProvider({
       setUiTone: setUiToneState,
       setFontScale: setFontScaleState
     }),
-    [theme, accent, colorBlind, density, uiMode, scanlineMode, uiTone, fontScale, season]
+    [theme, accent, colorBlind, density, uiMode, scanlineMode, uiTone, fontScale, season, seasonBg]
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

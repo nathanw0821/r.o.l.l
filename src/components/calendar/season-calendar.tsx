@@ -10,6 +10,12 @@ import {
   CALENDAR_TITLE,
   EVENT_KIND_LABEL,
   CALENDAR_YEAR,
+  PREVIEW_2027_ENTRIES,
+  PREVIEW_2027_ROADMAP,
+  PREVIEW_2027_SEASONS,
+  PREVIEW_2027_SOURCE,
+  PREVIEW_2027_TITLE,
+  PREVIEW_2027_YEAR,
   entryDays,
   entryStatus,
   entryWindowUtc,
@@ -278,14 +284,29 @@ export default function SeasonCalendar() {
   const [requestNow] = React.useState(() => new Date());
   const now = useNow();
   const zone = useViewerZone();
+  const [viewYear, setViewYear] = React.useState<"2026" | "2027">("2026");
   const currentKey = monthKeyFor(now ?? requestNow);
 
-  const grids = React.useMemo(() => yearMonthKeys(CALENDAR_YEAR).map((key) => monthGrid(key, CALENDAR_ENTRIES)), []);
-  const current = grids.filter((g) => g.key >= currentKey);
-  const earlier = grids.filter((g) => g.key < currentKey);
+  const isPreview = viewYear === "2027";
+  const activeEntriesList = isPreview ? PREVIEW_2027_ENTRIES : CALENDAR_ENTRIES;
+  const activeSeasons = isPreview ? PREVIEW_2027_SEASONS : CALENDAR_SEASONS;
+  const activeTitle = isPreview ? PREVIEW_2027_TITLE : CALENDAR_TITLE;
+  const activeSource = isPreview ? PREVIEW_2027_SOURCE : CALENDAR_SOURCE;
+  const activeYear = isPreview ? PREVIEW_2027_YEAR : CALENDAR_YEAR;
+
+  const grids = React.useMemo(
+    () => yearMonthKeys(activeYear).map((key) => monthGrid(key, activeEntriesList)),
+    [activeYear, activeEntriesList],
+  );
+  const visibleGrids = React.useMemo(
+    () => (isPreview ? grids.filter((g) => g.entries.length > 0 || g.key <= "2027-04") : grids),
+    [isPreview, grids],
+  );
+  const current = isPreview ? visibleGrids : visibleGrids.filter((g) => g.key >= currentKey);
+  const earlier = isPreview ? [] : visibleGrids.filter((g) => g.key < currentKey);
 
   const [card, setCard] = React.useState<ActiveCard | null>(null);
-  const activeEntry = card ? CALENDAR_ENTRIES.find((e) => e.id === card.id) ?? null : null;
+  const activeEntry = card ? activeEntriesList.find((e) => e.id === card.id) ?? null : null;
   const activeDays = React.useMemo(() => new Set(activeEntry ? entryDays(activeEntry) : []), [activeEntry]);
 
   const place = React.useCallback((id: string, el: HTMLElement): ActiveCard => {
@@ -317,17 +338,19 @@ export default function SeasonCalendar() {
     };
   }, [card]);
 
-  const liveCount = now ? CALENDAR_ENTRIES.filter((e) => entryStatus(e, now) === "active").length : 0;
+  const liveCount = now ? activeEntriesList.filter((e) => entryStatus(e, now) === "active").length : 0;
 
   return (
     <div className="space-y-6 font-mono">
       <header className="rounded-[var(--radius)] border border-border/40 bg-panel p-5 space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-3xs uppercase tracking-widest text-accent font-bold">Fallout 76 · community calendar</p>
+            <p className="text-3xs uppercase tracking-widest text-accent font-bold">
+              Fallout 76 · {isPreview ? "2027 roadmap preview" : "community calendar"}
+            </p>
             <h1 className="text-xl font-black text-foreground flex items-center gap-2">
               <CalendarDays className="h-5 w-5 text-accent" aria-hidden="true" />
-              {CALENDAR_TITLE}
+              {activeTitle}
             </h1>
             <p className="text-prose text-foreground/70 mt-1 max-w-3xl">
               Hover or tap an event bar for its exact start and end. Every event day runs from daily reset to daily reset, noon
@@ -335,21 +358,59 @@ export default function SeasonCalendar() {
               {now && liveCount > 0 ? ` ${liveCount} event${liveCount === 1 ? " is" : "s are"} live now.` : ""}
             </p>
             <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-2xs text-dim" aria-label="Seasons on this calendar">
-              {CALENDAR_SEASONS.map((s) => (
+              {activeSeasons.map((s) => (
                 <li key={s.number}>
                   <span className="font-bold text-foreground/80">Season {s.number}</span> {s.title} · {seasonSpan(s)}
                 </li>
               ))}
             </ul>
           </div>
-          <a
-            href="/calendar.ics"
-            className="inline-flex min-h-9 touch:min-h-11 items-center gap-1.5 rounded border border-accent/50 bg-accent/10 px-3 text-xs font-bold uppercase tracking-wider text-accent hover:bg-accent/20"
-          >
-            <CalendarPlus className="h-4 w-4" aria-hidden="true" />
-            Subscribe (.ics)
-          </a>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded border border-border/60 bg-background/40 p-0.5" role="group" aria-label="Calendar year">
+              <button
+                type="button"
+                onClick={() => {
+                  setCard(null);
+                  setViewYear("2026");
+                }}
+                aria-pressed={viewYear === "2026"}
+                className={cn(
+                  "px-2.5 py-1 rounded-sm text-xs font-bold transition-colors cursor-pointer",
+                  viewYear === "2026" ? "bg-accent text-accent-foreground" : "text-foreground/70 hover:text-foreground",
+                )}
+              >
+                2026
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCard(null);
+                  setViewYear("2027");
+                }}
+                aria-pressed={viewYear === "2027"}
+                className={cn(
+                  "px-2.5 py-1 rounded-sm text-xs font-bold transition-colors cursor-pointer",
+                  viewYear === "2027" ? "bg-accent text-accent-foreground" : "text-foreground/70 hover:text-foreground",
+                )}
+              >
+                2027 Preview
+              </button>
+            </div>
+            <a
+              href="/calendar.ics"
+              className="inline-flex min-h-9 touch:min-h-11 items-center gap-1.5 rounded border border-accent/50 bg-accent/10 px-3 text-xs font-bold uppercase tracking-wider text-accent hover:bg-accent/20"
+            >
+              <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+              Subscribe (.ics)
+            </a>
+          </div>
         </div>
+        {isPreview ? (
+          <div className="rounded border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-2xs text-amber-200">
+            <span className="font-black uppercase tracking-wider text-amber-300 mr-1.5">2027 Preview</span>
+            Confirmed Q1 2027 community calendar windows are plotted below; upcoming 2027 expansions marked TBA reflect Bethesda&apos;s roadmap preview and community trackers (subject to change).
+          </div>
+        ) : null}
         <ul className="flex flex-wrap gap-1.5 text-3xs uppercase tracking-wider" aria-label="Event types">
           {(Object.keys(EVENT_KIND_LABEL) as EventKind[]).map((k) => (
             <li key={k} className={cn("px-2 py-0.5 rounded border", KIND_CLASS[k])}>
@@ -358,6 +419,31 @@ export default function SeasonCalendar() {
           ))}
         </ul>
       </header>
+
+      {isPreview ? (
+        <section aria-labelledby="roadmap-2027-heading" className="rounded-[var(--radius)] border border-border/40 bg-panel p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="roadmap-2027-heading" className="text-base font-bold text-foreground">
+              2027 Roadmap Preview
+            </h2>
+            <span className="text-2xs text-dim">Dates TBA · subject to official patch notes</span>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            {PREVIEW_2027_ROADMAP.map((item) => (
+              <div key={item.id} className="rounded-[var(--radius)] border border-border/50 bg-background/30 p-3.5 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-3xs uppercase tracking-wider font-bold text-accent">{item.window}</span>
+                  <span className="text-3xs uppercase tracking-wider px-1.5 py-0.5 rounded border border-amber-500/40 bg-amber-500/10 text-amber-300 font-bold">
+                    {item.status}
+                  </span>
+                </div>
+                <h3 className="text-sm font-bold text-foreground">{item.title}</h3>
+                <p className="text-2xs text-foreground/70 leading-relaxed">{item.summary}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {current.map((grid) => (
         <section key={grid.key} aria-labelledby={`month-${grid.key}`} className="rounded-[var(--radius)] border border-border/40 bg-panel p-4 sm:p-5 space-y-3">
@@ -421,7 +507,7 @@ export default function SeasonCalendar() {
       ) : null}
 
       <footer className="text-2xs text-dim leading-relaxed">
-        Source: {CALENDAR_SOURCE.label}. {CALENDAR_SOURCE.note} Dates can change; Bethesda&apos;s announcements win over this page.
+        Source: {activeSource.label}. {activeSource.note} Dates can change; Bethesda&apos;s announcements win over this page.
       </footer>
     </div>
   );

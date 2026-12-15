@@ -13,6 +13,10 @@ import {
   monthKeyFor,
   yearMonthKeys,
   CALENDAR_YEAR,
+  PREVIEW_2027_YEAR,
+  PREVIEW_2027_ENTRIES,
+  PREVIEW_2027_ROADMAP,
+  ALL_CALENDAR_ENTRIES,
 } from "./calendar";
 
 describe("season calendar", () => {
@@ -134,5 +138,24 @@ describe("month grid", () => {
     expect([inOct.startCol, inOct.continuesBefore, inOct.endCol, inOct.continuesAfter]).toEqual([2, false, 6, true]);
     expect(oct.entries.some((e) => e.id === "mutated-public-events-oct")).toBe(true);
     expect(entryDays({ start: "2026-09-29", end: "2026-10-02" })).toEqual(["2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02"]);
+  });
+});
+
+describe("2027 preview calendar", () => {
+  it("exposes dated Q1 2027 preview events and TBA roadmap milestones without altering 2026 entries", () => {
+    expect(PREVIEW_2027_YEAR).toBe(2027);
+    expect(PREVIEW_2027_ENTRIES.map((e) => e.id)).toEqual([
+      "mothman-equinox-2027-jan",
+      "fasnacht-2027-feb",
+      "big-bloom-2027-mar",
+    ]);
+    expect(PREVIEW_2027_ROADMAP.map((r) => r.title)).toEqual([
+      "Hideouts & Season 28",
+      "The Drifter",
+      "Raven Rock",
+    ]);
+    expect(ALL_CALENDAR_ENTRIES.length).toBe(CALENDAR_ENTRIES.length + PREVIEW_2027_ENTRIES.length);
+    const feb = activeEntries(new Date("2027-02-20T18:00:00Z"), ALL_CALENDAR_ENTRIES).map((e) => e.name);
+    expect(feb).toContain("Fasnacht Parade");
   });
 });

@@ -892,6 +892,8 @@ a {
 }
 
 .app-layout {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 13.75rem minmax(0, 1fr);
   min-height: 100vh;
@@ -2336,6 +2338,191 @@ html[data-season="blood-moon"][data-theme="light"] .pip-shell::after {
 }
 html[data-season="blood-moon"] .app-sidebar {
   border-right-color: color-mix(in srgb, #7f1d1d 35%, var(--sidebar-border));
+}
+
+/* Ultrawide full-bleed seasonal / event backdrop + adaptive readability scrim (zero pillarboxing). */
+.seasonal-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.seasonal-backdrop__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.24;
+  transition: opacity 0.35s ease;
+}
+html[data-theme="light"] .seasonal-backdrop__img {
+  opacity: 0.14;
+}
+.seasonal-backdrop__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 80% at 50% 42%, color-mix(in srgb, var(--color-bg) 52%, transparent) 0%, color-mix(in srgb, var(--color-bg) 82%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 35%, transparent) 0%, color-mix(in srgb, var(--color-bg) 72%, transparent) 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-backdrop__img {
+    transition: none;
+  }
+}
+
+/* Festive & Event Flares (subtle atmosphere accents; core contrast & layout remain intact). */
+html[data-season="holiday-scorched"] {
+  --shell-glow-a: color-mix(in srgb, #38bdf8 18%, transparent);
+  --shell-glow-b: color-mix(in srgb, #dc2626 16%, transparent);
+  --shell-vignette: rgba(12, 34, 58, 0.24);
+}
+html[data-season="holiday-scorched"] .pip-shell::after {
+  background:
+    radial-gradient(circle at 88% 8%, rgba(186, 230, 253, 0.32) 0, rgba(56, 189, 248, 0.14) 160px, transparent 320px),
+    radial-gradient(circle at 14% 94%, rgba(220, 38, 38, 0.22) 0, rgba(22, 163, 74, 0.14) 160px, transparent 340px),
+    linear-gradient(180deg, rgba(186, 230, 253, 0.06) 0%, transparent 32%, rgba(20, 83, 45, 0.12) 100%);
+  opacity: 0.85;
+}
+html[data-season="holiday-scorched"] .app-sidebar {
+  border-right-color: color-mix(in srgb, #38bdf8 30%, var(--sidebar-border));
+}
+
+html[data-season="fasnacht"] {
+  --shell-glow-a: color-mix(in srgb, #f59e0b 18%, transparent);
+  --shell-glow-b: color-mix(in srgb, #8b5cf6 16%, transparent);
+  --shell-vignette: rgba(45, 22, 12, 0.22);
+}
+html[data-season="fasnacht"] .pip-shell::after {
+  background:
+    radial-gradient(circle at 86% 10%, rgba(251, 191, 36, 0.3) 0, rgba(245, 158, 11, 0.12) 170px, transparent 320px),
+    radial-gradient(circle at 12% 88%, rgba(167, 139, 250, 0.22) 0, rgba(236, 72, 153, 0.1) 170px, transparent 330px);
+  opacity: 0.85;
+}
+html[data-season="fasnacht"] .app-sidebar {
+  border-right-color: color-mix(in srgb, #f59e0b 30%, var(--sidebar-border));
+}
+
+html[data-season="meat-week"] {
+  --shell-glow-a: color-mix(in srgb, #ea580c 20%, transparent);
+  --shell-glow-b: color-mix(in srgb, #ca8a04 14%, transparent);
+  --shell-vignette: rgba(52, 20, 8, 0.24);
+}
+html[data-season="meat-week"] .pip-shell::after {
+  background:
+    radial-gradient(circle at 85% 92%, rgba(249, 115, 22, 0.34) 0, rgba(234, 88, 12, 0.16) 170px, transparent 340px),
+    linear-gradient(180deg, transparent 62%, rgba(124, 45, 18, 0.2) 100%);
+  opacity: 0.85;
+}
+html[data-season="meat-week"] .app-sidebar {
+  border-right-color: color-mix(in srgb, #ea580c 32%, var(--sidebar-border));
+}
+
+html[data-season="mothman-equinox"] {
+  --shell-glow-a: color-mix(in srgb, #6366f1 20%, transparent);
+  --shell-glow-b: color-mix(in srgb, #9333ea 16%, transparent);
+  --shell-vignette: rgba(24, 16, 48, 0.26);
+}
+html[data-season="mothman-equinox"] .pip-shell::after {
+  background:
+    radial-gradient(circle at 86% 12%, rgba(129, 140, 248, 0.28) 0, rgba(99, 102, 241, 0.12) 170px, transparent 320px),
+    radial-gradient(circle at 18% 88%, rgba(239, 68, 68, 0.18) 0, rgba(147, 51, 234, 0.14) 170px, transparent 320px);
+  opacity: 0.85;
+}
+html[data-season="mothman-equinox"] .app-sidebar {
+  border-right-color: color-mix(in srgb, #6366f1 34%, var(--sidebar-border));
+}
+
+html[data-season="invaders"] {
+  --shell-glow-a: color-mix(in srgb, #06b6d4 20%, transparent);
+  --shell-glow-b: color-mix(in srgb, #10b981 16%, transparent);
+  --shell-vignette: rgba(6, 36, 44, 0.24);
+}
+html[data-season="invaders"] .pip-shell::after {
+  background:
+    radial-gradient(circle at 84% 10%, rgba(34, 211, 238, 0.34) 0, rgba(16, 185, 129, 0.14) 170px, transparent 330px),
+    linear-gradient(180deg, rgba(6, 182, 212, 0.08) 0%, transparent 45%, rgba(16, 185, 129, 0.1) 100%);
+  opacity: 0.85;
+}
+html[data-season="invaders"] .app-sidebar {
+  border-right-color: color-mix(in srgb, #06b6d4 32%, var(--sidebar-border));
+}
+
+html[data-season="spooky-scorched"] {
+  --shell-glow-a: color-mix(in srgb, #f97316 20%, transparent);
+  --shell-glow-b: color-mix(in srgb, #7e22ce 18%, transparent);
+  --shell-vignette: rgba(40, 14, 10, 0.25);
+}
+html[data-season="spooky-scorched"] .pip-shell::after {
+  background:
+    radial-gradient(circle at 86% 10%, rgba(251, 146, 60, 0.36) 0, rgba(234, 88, 12, 0.16) 160px, transparent 320px),
+    radial-gradient(circle at 14% 90%, rgba(147, 51, 234, 0.24) 0, transparent 300px);
+  opacity: 0.85;
+}
+html[data-season="spooky-scorched"] .app-sidebar {
+  border-right-color: color-mix(in srgb, #f97316 32%, var(--sidebar-border));
+}
+
+html[data-season="big-bloom"] {
+  --shell-glow-a: color-mix(in srgb, #22c55e 18%, transparent);
+  --shell-glow-b: color-mix(in srgb, #f472b6 14%, transparent);
+  --shell-vignette: rgba(12, 38, 22, 0.2);
+}
+html[data-season="big-bloom"] .pip-shell::after {
+  background:
+    radial-gradient(circle at 84% 12%, rgba(244, 114, 182, 0.24) 0, rgba(251, 191, 36, 0.12) 160px, transparent 320px),
+    radial-gradient(circle at 16% 88%, rgba(34, 197, 94, 0.22) 0, transparent 320px);
+  opacity: 0.82;
+}
+html[data-season="big-bloom"] .app-sidebar {
+  border-right-color: color-mix(in srgb, #22c55e 30%, var(--sidebar-border));
+}
+
+html[data-season="love-hurts"] {
+  --shell-glow-a: color-mix(in srgb, #f43f5e 20%, transparent);
+  --shell-glow-b: color-mix(in srgb, #a855f7 14%, transparent);
+  --shell-vignette: rgba(54, 12, 30, 0.22);
+}
+html[data-season="love-hurts"] .pip-shell::after {
+  background:
+    radial-gradient(circle at 86% 10%, rgba(251, 113, 133, 0.34) 0, rgba(244, 63, 94, 0.14) 170px, transparent 320px),
+    radial-gradient(circle at 14% 90%, rgba(192, 132, 252, 0.2) 0, transparent 300px);
+  opacity: 0.85;
+}
+html[data-season="love-hurts"] .app-sidebar {
+  border-right-color: color-mix(in srgb, #f43f5e 32%, var(--sidebar-border));
+}
+
+html[data-season="reclamation-day"] {
+  --shell-glow-a: color-mix(in srgb, #2563eb 20%, transparent);
+  --shell-glow-b: color-mix(in srgb, #eab308 16%, transparent);
+  --shell-vignette: rgba(12, 24, 54, 0.22);
+}
+html[data-season="reclamation-day"] .pip-shell::after {
+  background:
+    radial-gradient(circle at 86% 10%, rgba(250, 204, 21, 0.3) 0, rgba(234, 179, 8, 0.12) 160px, transparent 320px),
+    radial-gradient(circle at 14% 90%, rgba(59, 130, 246, 0.26) 0, transparent 320px);
+  opacity: 0.85;
+}
+html[data-season="reclamation-day"] .app-sidebar {
+  border-right-color: color-mix(in srgb, #2563eb 32%, var(--sidebar-border));
+}
+
+html[data-theme="light"][data-season="holiday-scorched"] .pip-shell::after,
+html[data-theme="light"][data-season="fasnacht"] .pip-shell::after,
+html[data-theme="light"][data-season="meat-week"] .pip-shell::after,
+html[data-theme="light"][data-season="mothman-equinox"] .pip-shell::after,
+html[data-theme="light"][data-season="invaders"] .pip-shell::after,
+html[data-theme="light"][data-season="spooky-scorched"] .pip-shell::after,
+html[data-theme="light"][data-season="big-bloom"] .pip-shell::after,
+html[data-theme="light"][data-season="love-hurts"] .pip-shell::after,
+html[data-theme="light"][data-season="reclamation-day"] .pip-shell::after {
+  opacity: 0.52;
 }
 
 /* ---------------------------------------------------------------------------

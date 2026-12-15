@@ -29,6 +29,7 @@ import { useBuilderBetaAccess } from "@/components/builder/builder-beta-gate";
 import { CharacterSelector } from "@/components/character-selector";
 import MigrationNotice from "@/components/migration-notice";
 import GuestSignupBanner from "@/components/guest-signup-banner";
+import SeasonalBackdrop from "@/components/seasonal-backdrop";
 import { useVisitorTracking } from "@/lib/hooks/use-visitor-tracking";
 
 interface AppSubLink {
@@ -401,6 +402,7 @@ interface AccountLinksResponse {
 
   return (
     <div className="min-h-screen bg-background text-foreground pip-shell">
+      <SeasonalBackdrop />
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
