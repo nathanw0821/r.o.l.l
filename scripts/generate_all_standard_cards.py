@@ -478,6 +478,14 @@ def clean_card_canvas(base_im, max_rank=None, title_override=None, inpaint_title
     # 1. Parchment text mask
     # Slanted bounding polygon that covers all description lines while safely avoiding
     # the SPECIAL badge on the bottom-left and the star ribbon on the bottom-right.
+    def standard_ribbon_safe_y(px: int) -> int:
+        # Actual star ribbon top edge slopes at ~ -0.105 (h-137 at x=385), with an
+        # upturned right tab at x >= w - 34 starting around y ≈ h - 164.
+        # Keep >= 3 px clearance above the black outline across all card sizes.
+        if px >= min(w - 34, 474):
+            return max(440, h - 170)
+        return int((h - 141) - 0.105 * (px - 385))
+
     for x in range(75, 485):
         if x >= w: break
         if is_ghoul:
@@ -494,10 +502,10 @@ def clean_card_canvas(base_im, max_rank=None, title_override=None, inpaint_title
             yt = int(434 - 0.0619 * (x - 65))
             if x < 135:
                 yb = int(530 - 0.0619 * (x - 65))
-            elif x < ribbon_x:
+            elif x < ribbon_x - 6:
                 yb = int(542 - 0.0619 * (x - 65))
             else:
-                yb = int(509 - 0.0619 * (x - ribbon_x))
+                yb = standard_ribbon_safe_y(x)
 
         for y in range(max(0, yt), min(h, yb)):
             if arr[y, x, 0] < 185 and arr[y, x, 1] < 185 and arr[y, x, 2] < 185 and arr[y, x, 3] > 200:
@@ -536,6 +544,15 @@ def clean_card_canvas(base_im, max_rank=None, title_override=None, inpaint_title
             if x < w:
                 b_y = int(435 - 0.08055 * (x - 90))
                 mask_arr[:b_y + 2, x] = 0
+    else:
+        # Post-dilation clamp: MaxFilter(3) must never bleed into the star ribbon top outline or right tab
+        for x in range(max(75, ribbon_x - 6), min(w, 498)):
+            safe_yb = standard_ribbon_safe_y(x)
+            mask_arr[safe_yb:, x] = 0
+        # Also protect the parchment top black border line (y ≈ 431 - 0.0619 * (x - 65))
+        for x in range(75, min(w, 485)):
+            yt_guard = max(0, int(433 - 0.0619 * (x - 65)))
+            mask_arr[380:yt_guard, x] = 0
 
     # Ensure banner inpaint strictly protects top ribbon bevel (y <= 31), bottom shadow (y >= 89),
     # cost badge zone (x <= 120), and right card frame (x >= 445)
@@ -888,14 +905,27 @@ def process_card(card_info, force=False):
     print(f"✅ [{special}] {card_info["name"]} ({card_id}) -> {len(ranks)} rank(s)")
     return True
 
+REBALANCED_2026_CARDS = {
+    "good-with-salt", "tormentor", "thru-hiker", "starched-genes",
+    "white-knight", "bullet-shield", "bloodsucker", "field-surgeon",
+    "portable-power", "rad-sponge", "revenant", "curator",
+    "fortune-finder", "dry-nurse", "strong-arm", "wrecking-ball",
+}
+
 def main():
     args = sys.argv[1:]
     force = ("--force" in args)
+    skip_rebalanced = ("--skip-rebalanced" in args)
+    skip_ghoul = ("--skip-ghoul" in args)
     filter_ids = [a for a in args if not a.startswith("--")]
 
     standard_cards = [c for c in cards_data if c.get("special") != "LEGENDARY"] + FEMALE_CARDS
     if filter_ids:
         standard_cards = [c for c in standard_cards if c["id"] in filter_ids]
+    if skip_rebalanced:
+        standard_cards = [c for c in standard_cards if c["id"] not in REBALANCED_2026_CARDS]
+    if skip_ghoul:
+        standard_cards = [c for c in standard_cards if not (is_ghoul_card(c["id"]) or c.get("ghoulOnly", False))]
 
     print(f"🚀 Processing {len(standard_cards)} Standard Perk Cards from SeventySix.esm...")
 
