@@ -31,7 +31,6 @@ DATA_JSON = os.path.join(PROJECT_ROOT, "src", "data", "perk-cards.json")
 SPRITE_PATH = os.path.join(PROJECT_ROOT, "data", "sprites", "legendary_white_star.png")
 
 os.makedirs(OUT_PROJECT, exist_ok=True)
-os.makedirs(OUT_DESKTOP, exist_ok=True)
 
 with open(DATA_JSON, "r", encoding="utf-8") as f:
     all_cards = json.load(f)
@@ -58,10 +57,11 @@ def process_legendary_card(card_info, force=False):
 
     if not force:
         all_exist = True
+        has_desktop = os.path.isdir(OUT_DESKTOP)
         for r_data in card_info.get("ranks", []):
             rn = r_data["rank"]
             if not (os.path.exists(os.path.join(OUT_PROJECT, f"{snake}_r{rn}.png")) and
-                    os.path.exists(os.path.join(OUT_DESKTOP, f"{snake}_r{rn}.png"))):
+                    (not has_desktop or os.path.exists(os.path.join(OUT_DESKTOP, f"{snake}_r{rn}.png")))):
                 all_exist = False
                 break
         if all_exist:
@@ -233,18 +233,23 @@ def process_legendary_card(card_info, force=False):
         desk_out = os.path.join(OUT_DESKTOP, out_name)
 
         card.save(proj_out, format="PNG", optimize=True)
-        shutil.copyfile(proj_out, desk_out)
+        if os.path.isdir(OUT_DESKTOP):
+            shutil.copyfile(proj_out, desk_out)
 
         if rank_num == 1:
             base_out = os.path.join(OUT_PROJECT, f"{snake}.png")
             desk_base_out = os.path.join(OUT_DESKTOP, f"{snake}.png")
             shutil.copyfile(proj_out, base_out)
-            shutil.copyfile(proj_out, desk_base_out)
+            if os.path.isdir(OUT_DESKTOP):
+                shutil.copyfile(proj_out, desk_base_out)
 
     print(f"✅ Generated {card_info['name']} (all 4 ranks)")
 
 if __name__ == "__main__":
-    force_flag = "--force" in sys.argv
-    for c in legendary_cards:
+    args = sys.argv[1:]
+    force_flag = "--force" in args
+    filter_ids = {a for a in args if not a.startswith("--")}
+    target_cards = [c for c in legendary_cards if not filter_ids or c["id"] in filter_ids]
+    for c in target_cards:
         process_legendary_card(c, force=force_flag)
-    print(f"\n🎉 Successfully rendered all 29 Legendary Perk Cards across all ranks!")
+    print(f"\n🎉 Successfully rendered {len(target_cards)} Legendary Perk Cards across all ranks!")

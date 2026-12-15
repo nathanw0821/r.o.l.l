@@ -31,7 +31,6 @@ OUT_DESKTOP = "/home/nathanw/Desktop/Agent_Exchange/clean_perk_assets/in_game_ca
 DATA_JSON = os.path.join(PROJECT_ROOT, "src", "data", "perk-cards.json")
 
 os.makedirs(OUT_PROJECT, exist_ok=True)
-os.makedirs(OUT_DESKTOP, exist_ok=True)
 
 with open(DATA_JSON, "r", encoding="utf-8") as f:
     cards_data = json.load(f)
@@ -772,11 +771,12 @@ def process_card(card_info, force=False):
 
     if not force:
         all_exist = True
+        has_desktop = os.path.isdir(OUT_DESKTOP)
         for r_entry in ranks:
             r = r_entry.get("rank", 1)
             f_proj = os.path.join(OUT_PROJECT, f"{snake}_r{r}.png")
             f_desk = os.path.join(OUT_DESKTOP, f"{snake}_r{r}.png")
-            if not (os.path.exists(f_proj) and os.path.exists(f_desk)):
+            if not (os.path.exists(f_proj) and (not has_desktop or os.path.exists(f_desk))):
                 all_exist = False
                 break
         if all_exist:
@@ -874,14 +874,16 @@ def process_card(card_info, force=False):
             desk_path = os.path.join(OUT_DESKTOP, rank_filename)
 
             card.save(proj_path, format="PNG", optimize=True)
-            shutil.copyfile(proj_path, desk_path)
+            if os.path.isdir(OUT_DESKTOP):
+                shutil.copyfile(proj_path, desk_path)
 
             if rank_num == 1:
                 base_filename = f"{name}.png"
                 proj_base = os.path.join(OUT_PROJECT, base_filename)
                 desk_base = os.path.join(OUT_DESKTOP, base_filename)
                 shutil.copyfile(proj_path, proj_base)
-                shutil.copyfile(proj_path, desk_base)
+                if os.path.isdir(OUT_DESKTOP):
+                    shutil.copyfile(proj_path, desk_base)
 
     print(f"✅ [{special}] {card_info["name"]} ({card_id}) -> {len(ranks)} rank(s)")
     return True

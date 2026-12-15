@@ -11,7 +11,7 @@
 1. **Weapon Attachments Cleanup**: 6-phase cleanup plan for receiver and attachment logic.
 2. **Pip-Boy In-Game Verification**: 3 readings pending in rifle receivers ESM.
 3. **Builder & Armor Refits**: Base card receiver integration, unique gear audit.
-4. **Patch 72 ("World Pets", `1.7.28.16`) Sync**: Builder, 150 legendary effects (4★ `Retaliator's`, elemental weapon/armor renames & expansions), all 268 perk cards (Patch 72 `Nerd Rage!`), Hellcat PA set curve, Bolstering 1–5pc curves, and World Pets companion buffs verified against live Steam game binaries (2026-12-15).
+4. **Patch 72 ("World Pets", `1.7.28.16`) Sync**: Builder, 150 legendary effects (4★ `Retaliator's`, elemental weapon/armor renames & expansions), all 268 perk cards + 32 regenerated card PNGs/WebPs (Patch 72 `Nerd Rage!` & Patch 70 rebalances), Hellcat PA set curve, Bolstering 1–5pc curves, and World Pets companion buffs verified against live Steam game binaries (2026-12-15).
 
 ## Scratchpad
 - (Scratch space for local experiments, formulas, or temporary notes)
