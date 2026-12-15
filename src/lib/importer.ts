@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
-import type ExcelJS from "exceljs";
 import { safeRevalidateTag } from "@/lib/revalidate";
+import { readXlsxSheets } from "@/lib/xlsx-codec";
 import { z } from "zod";
 import {
   GUEST_PROGRESS_SUMMARY_TAG,
@@ -47,10 +47,6 @@ type ImportedSourceRow = {
   notes: string | undefined;
   effectTierId: string | undefined;
 };
-
-function toArrayBuffer(buffer: Uint8Array) {
-  return buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
-}
 
 const canonicalRowSchema = z.object({
   tier: z.string().min(1),
@@ -306,62 +302,13 @@ async function cleanupDatasetVersion(datasetVersionId: string) {
   });
 }
 
-function normalizeCellValue(value: ExcelJS.CellValue): string | number | boolean | null {
-  if (value === null || value === undefined) return null;
-  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") return value;
-  if (value instanceof Date) return value.toISOString();
-  if (typeof value === "object") {
-    const typed = value as {
-      text?: string;
-      richText?: { text?: string }[];
-      result?: string | number | boolean | null;
-      hyperlink?: string;
-    };
-    if (typeof typed.text === "string") return typed.text;
-    if (Array.isArray(typed.richText)) {
-      return typed.richText.map((part) => part.text ?? "").join("");
-    }
-    if (typeof typed.result === "string" || typeof typed.result === "number" || typeof typed.result === "boolean") {
-      return typed.result;
-    }
-    if (typeof typed.hyperlink === "string") return typed.hyperlink;
-  }
-  return String(value);
-}
-
 async function parseWorkbook(buffer: Uint8Array): Promise<ParsedSheet[]> {
-  let ExcelJS;
-  try {
-    const libParts = ["ex", "ce", "lj", "s"];
-    const libName = libParts.join("");
-    ExcelJS = typeof require !== "undefined"
-      ? eval("require")(libName)
-      : (await import(libName)).default;
-  } catch {
-    throw new Error("Excel import is not supported in this environment.");
-  }
-  const workbook = new ExcelJS.Workbook();
-  const workbookSource = Buffer.from(toArrayBuffer(buffer)) as unknown as Parameters<typeof workbook.xlsx.load>[0];
-  await workbook.xlsx.load(workbookSource);
-
-  return workbook.worksheets.map((worksheet: ExcelJS.Worksheet) => {
-    const rows: (string | number | boolean | null)[][] = [];
-    let header: string[] = [];
-
-    worksheet.eachRow({ includeEmpty: true }, (row, rowNumber) => {
-      const values = Array.isArray(row.values) ? row.values.slice(1) : [];
-      const normalized = Array.from({ length: values.length }, (_, index) =>
-        normalizeCellValue(values[index] as ExcelJS.CellValue)
-      );
-      if (rowNumber === 1) {
-        header = normalizeHeader(normalized);
-      } else {
-        rows.push(normalized);
-      }
-    });
-
-    return { name: worksheet.name, header, rows };
-  });
+  const sheets = readXlsxSheets(buffer);
+  return sheets.map((sheet) => ({
+    name: sheet.name,
+    header: normalizeHeader(sheet.rows[0] ?? []),
+    rows: sheet.rows.slice(1)
+  }));
 }
 
 function findParsedMatch(expected: ExpectedSheet, parsedSheets: ParsedSheet[], usedSheets: Set<string>) {

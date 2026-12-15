@@ -4,7 +4,7 @@
 
 ## Current Live State & Deployment
 - **Live Deployment**: `5302cdad` live on Cloudflare Workers (CI green).
-- **Staged Local Commits**: `587f532c` (PTS test server archived & removed, `/pts` redirected to `/`) + Patch 72 `"World Pets"` (`1.7.28.16`) builder, legendaries, perks & World Pets sync. Quality gate `npm run release:check` (76/76 test files, 808/808 tests, build, typecheck) and `npm run patch:check` passing green.
+- **Staged Local Commits**: `587f532c` + Patch 72 `"World Pets"` (`1.7.28.16`) builder/legendaries/perks/card-ribbon fixes + security remediation (**0** `npm audit` vulnerabilities: `next@16.5.2`, `@opennextjs/cloudflare@1.21.0`, `wrangler@4.173.1`, `fflate` xlsx codec replacing `exceljs`). Quality gates `npm run release:check`, `npm run patch:check`, and `npm run build:cf` passing green.
 - **Verification Rule**: Verify test suite and CI before every live push (`npm run release:check`).
 
 ## Active & Upcoming Focus Areas

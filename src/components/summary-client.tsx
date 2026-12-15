@@ -55,16 +55,11 @@ function downloadBlob(blob: Blob, filename: string) {
 }
 
 async function exportXlsx(rows: SummaryRow[], filename: string) {
-  const ExcelJS = (await import("exceljs")).default;
+  const { buildXlsxBuffer } = await import("@/lib/xlsx-codec");
   const data = shapeExportRows(rows);
-  const workbook = new ExcelJS.Workbook();
-  const worksheet = workbook.addWorksheet("Effects");
   const headers = data.length > 0 ? Object.keys(data[0]) : [];
-  if (headers.length > 0) {
-    worksheet.columns = headers.map((header) => ({ header, key: header }));
-    worksheet.addRows(data);
-  }
-  const buffer = await workbook.xlsx.writeBuffer();
+  const bytes = buildXlsxBuffer("Effects", headers, data);
+  const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
   downloadBlob(
     new Blob([buffer], {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
