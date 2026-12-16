@@ -5354,7 +5354,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
         }
       }
     ],
-    "introducedIn": 68
+    "introducedIn": 68,
+    "updatedIn": 72
   },
   {
     "id": "effect-4star-stalwarts",
@@ -5385,8 +5386,7 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Power Armor"
         }
       }
-    ],
-    "updatedIn": 72
+    ]
   },
   {
     "id": "effect-4star-tankys",
