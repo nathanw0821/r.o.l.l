@@ -1,9 +1,9 @@
 "use client";
 
-import { Shield, Sparkles, Sliders, Crosshair, Brain } from "lucide-react";
+import { Shield, Sparkles, Sliders, Crosshair, Brain, PawPrint } from "lucide-react";
 import type { CombatFirepowerResult } from "@/lib/builder/combat-firepower-engine";
 
-export type BuilderMasterTab = "gear" | "perks" | "biometrics" | "combat" | "iris";
+export type BuilderMasterTab = "gear" | "perks" | "biometrics" | "combat" | "pets" | "iris";
 
 /** The master workspace tab buttons plus live firepower telemetry and Iris audit trigger. */
 export type BuilderMasterTabNavProps = {
@@ -66,6 +66,18 @@ export default function BuilderMasterTabNav({ masterTab, switchTab, weaponFirepo
     </button>
     <button
       type="button"
+      onClick={() => switchTab("pets")}
+      className={`px-3 py-1.5 rounded-lg font-black uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
+        masterTab === "pets"
+          ? "bg-amber-500 text-slate-950 shadow-[0_0_12px_rgba(245,158,11,0.4)]"
+          : "bg-slate-900/80 text-amber-300/90 hover:text-white border border-amber-500/30 hover:border-amber-400/60"
+      }`}
+    >
+      <PawPrint className="h-3.5 w-3.5" />
+      <span>[ 5. PET PROGRESSION ]</span>
+    </button>
+    <button
+      type="button"
       onClick={() => switchTab("iris")}
       className={`px-3 py-1.5 rounded-lg font-black uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
         masterTab === "iris"
@@ -74,7 +86,7 @@ export default function BuilderMasterTabNav({ masterTab, switchTab, weaponFirepo
       }`}
     >
       <Brain className="h-3.5 w-3.5 text-purple-400" />
-      <span>[ 5. IRIS AUDITOR ]</span>
+      <span>[ 6. IRIS AUDITOR ]</span>
     </button>
   </div>
 

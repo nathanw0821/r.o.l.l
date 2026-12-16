@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
   Sliders,
   Utensils,
@@ -150,6 +151,90 @@ export type CombatSwitchboardState = {
   activeCampBuffs: string[];
   targetEnemy: string;
 };
+
+/** Default CombatSwitchboardState seeded for either a human or ghoul build. */
+export function createDefaultCombatSwitchboardState(opts?: {
+  isGhoul?: boolean;
+  isHerbivore?: boolean;
+  isCarnivore?: boolean;
+}): CombatSwitchboardState {
+  const isGhoul = Boolean(opts?.isGhoul);
+  const isHerbivore = Boolean(opts?.isHerbivore);
+  const isCarnivore = Boolean(opts?.isCarnivore);
+  const initialFoods: Record<string, string> = {};
+  if (isHerbivore) {
+    initialFoods["ap_regen"] = "plant-company-tea";
+    initialFoods["crit_damage"] = "plant-blight-soup";
+    initialFoods["int"] = "plant-brain-bombs";
+    initialFoods["xp"] = "plant-cranberry-relish";
+  } else if (isCarnivore) {
+    initialFoods["int"] = "meat-scorchbeast-brain";
+    initialFoods["melee_damage"] = "meat-glowing-steak";
+    initialFoods["str"] = "meat-deathclaw-steak";
+    initialFoods["xp"] = "meat-tasty-squirrel";
+  }
+  return {
+    isGhoul,
+    healthPct: 100,
+    radsPct: 0,
+    glowPct: 0,
+    feralPct: 100,
+    foodState: "fully_fed",
+    thirstState: "fully_hydrated",
+    teamState: "casual",
+    hasMutatedTeammate: true,
+    isDiseased: false,
+    isOverEncumbered: false,
+    timeOfDay: "day",
+    addictionsCount: 0,
+    adrenalineStacks: 0,
+    furiousStacks: 0,
+    bulletStormStacks: 0,
+    onslaughtStacks: 0,
+    killStreak: 0,
+    tenderizerStacks: 0,
+    targetBleeding: false,
+    targetBurning: false,
+    targetPoisoned: false,
+    targetFrozen: false,
+    targetCrippledLimbs: 0,
+    wasHitByMeleeRecently: false,
+    paTeammatesCount: 0,
+    worldPetSpecies: null,
+    petCarrierRank: 0,
+    worldPetBuffs: [],
+    targetIsGlowing: false,
+    targetIsInsect: false,
+    combatStance: {
+      isSneaking: false,
+      isCrouched: false,
+      isSprinting: false,
+      isAiming: false,
+      isPowerAttacking: false,
+      isStationary: false,
+      isInVats: false,
+      vatsCritEveryOtherShot: false,
+      isTargetingWeakSpot: false,
+      hitLocation: "body",
+      targetRange: "mid",
+    },
+    caps: 30000,
+    incomingDamage: 100,
+    incomingDamageType: "ballistic",
+    powerArmorInnatePct: 0,
+    inPowerArmor: false,
+    activeFood: isHerbivore ? "plant-company-tea" : isCarnivore ? "meat-scorchbeast-brain" : null,
+    activeFoods: initialFoods,
+    activeDrug: "chem-psychotats",
+    activeBobblehead: "bobble-small-guns",
+    activeMagazine: "mag-gb3",
+    activeAlcohol: "brew-ballistic-bock",
+    activeNukaCola: "nuka-cranberry",
+    activeCompanion: "comp-adelaide",
+    activeCampBuffs: ["camp-phoropter", "camp-love-seat", "camp-mothman-tome", "camp-instrument"],
+    targetEnemy: "superMutant",
+  };
+}
 
 type CombatStanceState = NonNullable<CombatSwitchboardState["combatStance"]>;
 
@@ -489,80 +574,11 @@ export default function BuilderCombatSwitchboard({
   }, [showMathInspector]);
 
   const [switchboard, setSwitchboard] = React.useState<CombatSwitchboardState>(() => {
-    const initialFoods: Record<string, string> = {};
-    if (isHerbivore) {
-      initialFoods["ap_regen"] = "plant-company-tea";
-      initialFoods["crit_damage"] = "plant-blight-soup";
-      initialFoods["int"] = "plant-brain-bombs";
-      initialFoods["xp"] = "plant-cranberry-relish";
-    } else if (isCarnivore) {
-      initialFoods["int"] = "meat-scorchbeast-brain";
-      initialFoods["melee_damage"] = "meat-glowing-steak";
-      initialFoods["str"] = "meat-deathclaw-steak";
-      initialFoods["xp"] = "meat-tasty-squirrel";
-    }
-    const defaults: CombatSwitchboardState = {
+    const defaults = createDefaultCombatSwitchboardState({
       isGhoul,
-      healthPct: 100,
-      radsPct: 0,
-      glowPct: 0,
-      feralPct: 100,
-      foodState: "fully_fed",
-      thirstState: "fully_hydrated",
-      teamState: "casual",
-      hasMutatedTeammate: true,
-      isDiseased: false,
-      isOverEncumbered: false,
-      timeOfDay: "day",
-      addictionsCount: 0,
-      adrenalineStacks: 0,
-      furiousStacks: 0,
-      bulletStormStacks: 0,
-      onslaughtStacks: 0,
-      killStreak: 0,
-      tenderizerStacks: 0,
-      targetBleeding: false,
-      targetBurning: false,
-      targetPoisoned: false,
-      targetFrozen: false,
-      targetCrippledLimbs: 0,
-      wasHitByMeleeRecently: false,
-      paTeammatesCount: 0,
-      worldPetSpecies: null,
-      petCarrierRank: 0,
-      worldPetBuffs: [],
-      targetIsGlowing: false,
-      targetIsInsect: false,
-      combatStance: {
-        isSneaking: false,
-        isCrouched: false,
-        isSprinting: false,
-        isAiming: false,
-        isPowerAttacking: false,
-        isStationary: false,
-        isInVats: false,
-        vatsCritEveryOtherShot: false,
-        isTargetingWeakSpot: false,
-        hitLocation: "body",
-        targetRange: "mid",
-      },
-      caps: 30000,
-      incomingDamage: 100,
-      incomingDamageType: "ballistic",
-      powerArmorInnatePct: 0,
-
-      inPowerArmor: false,
-      activeFood: isHerbivore ? "plant-company-tea" : isCarnivore ? "meat-scorchbeast-brain" : null,
-      activeFoods: initialFoods,
-      activeDrug: "chem-psychotats",
-      activeBobblehead: "bobble-small-guns",
-      activeMagazine: "mag-gb3",
-      activeAlcohol: "brew-ballistic-bock",
-      activeNukaCola: "nuka-cranberry",
-      activeCompanion: "comp-adelaide",
-      activeCampBuffs: ["camp-phoropter", "camp-love-seat", "camp-mothman-tome", "camp-instrument"],
-      targetEnemy: "superMutant",
-    };
+      isHerbivore,
+      isCarnivore,
+    });
 
     return {
       ...defaults,
@@ -2681,8 +2697,16 @@ export default function BuilderCombatSwitchboard({
           >
             <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-3 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-xs font-bold uppercase text-emerald-300">
-                  [ WORLD PET COMPANION ]
+                <div className="flex items-center gap-2">
+                  <div className="text-xs font-bold uppercase text-emerald-300">
+                    [ WORLD PET COMPANION ]
+                  </div>
+                  <Link
+                    href="/build?tab=pets"
+                    className="text-xs font-bold text-amber-300 hover:text-amber-200 underline underline-offset-2"
+                  >
+                    Open 1:1 Progression Track &rarr;
+                  </Link>
                 </div>
                 <span className="text-2xs text-dim font-mono">
                   Patch 72 · Level cap {worldPetsTruth.maxLevel} · Mix any {worldPetsTruth.maxActiveBuffs} passive buffs

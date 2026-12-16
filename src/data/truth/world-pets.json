@@ -6,95 +6,185 @@
   "maxLevel": 200,
   "maxActiveBuffs": 2,
   "species": [
-    { "id": "dog", "name": "Dog", "description": "Free Black German Shepherd claimable in Atomic Shop; levels shared across all Dog variants." },
-    { "id": "cat", "name": "Cat", "description": "All Cat variants share one species level track up to 200." },
-    { "id": "radhog", "name": "Radhog", "description": "All Radhog variants share one species level track up to 200." },
-    { "id": "deathclaw", "name": "Deathclaw", "description": "All Deathclaw variants share one species level track up to 200." }
+    {
+      "id": "dog",
+      "name": "Dog",
+      "description": "Free Black German Shepherd claimable in Atomic Shop; levels shared across all Dog variants."
+    },
+    {
+      "id": "cat",
+      "name": "Cat",
+      "description": "All Cat variants share one species level track up to 200."
+    },
+    {
+      "id": "radhog",
+      "name": "Radhog",
+      "description": "All Radhog variants share one species level track up to 200."
+    },
+    {
+      "id": "deathclaw",
+      "name": "Deathclaw",
+      "description": "All Deathclaw variants share one species level track up to 200."
+    }
   ],
   "petCarrier": [
-    { "rank": 1, "unlockLevel": 30, "carryWeight": 10 },
-    { "rank": 2, "unlockLevel": 70, "carryWeight": 20 },
-    { "rank": 3, "unlockLevel": 170, "carryWeight": 30 }
+    {
+      "rank": 1,
+      "unlockLevel": 30,
+      "carryWeight": 10
+    },
+    {
+      "rank": 2,
+      "unlockLevel": 70,
+      "carryWeight": 20
+    },
+    {
+      "rank": 3,
+      "unlockLevel": 170,
+      "carryWeight": 30
+    }
+  ],
+  "petProwess": [
+    {
+      "rank": 1,
+      "unlockLevel": 50,
+      "damageMultiplier": 2.0
+    },
+    {
+      "rank": 2,
+      "unlockLevel": 100,
+      "damageMultiplier": 3.5
+    },
+    {
+      "rank": 3,
+      "unlockLevel": 150,
+      "damageMultiplier": 5.5
+    },
+    {
+      "rank": 4,
+      "unlockLevel": 200,
+      "damageMultiplier": 8.0
+    }
   ],
   "buffs": [
     {
       "id": "stimpak-fetcher",
       "name": "Stimpak Fetcher",
       "species": "dog",
+      "unlockLevels": [
+        5,
+        40,
+        85
+      ],
       "ranks": [
-        "Find 2 Diluted Stimpaks every 30 minutes.",
-        "Find 2 Stimpaks every 30 minutes.",
-        "Find 2 Super Stimpaks every 30 minutes."
+        "Equip Stimpak Fetcher (Rank 1) for your Pet to find 2 Diluted Stimpaks every 30 minutes.",
+        "Equip Stimpak Fetcher (Rank 2) for your Pet to find 2 Stimpaks every 30 minutes.",
+        "Equip Stimpak Fetcher (Rank 3) for your Pet to find 2 Super Stimpaks every 30 minutes."
       ]
     },
     {
       "id": "bounty-sniffer",
       "name": "Bounty Sniffer",
       "species": "dog",
+      "unlockLevels": [
+        20,
+        60,
+        120
+      ],
       "ranks": [
-        "Collect 1 additional 1-star Legendary item when completing a Grunt Hunt.",
-        "Collect 1 additional 2-star Legendary item when completing a Grunt Hunt.",
-        "Collect 1 additional 3-star Legendary item when completing a Grunt Hunt."
+        "Equip Bounty Sniffer (Rank 1) to collect 1 additional 1-star Legendary item when completing a Grunt Hunt with a Pet.",
+        "Equip Bounty Sniffer (Rank 2) to collect 1 additional 2-star Legendary item when completing a Grunt Hunt with a Pet.",
+        "Equip Bounty Sniffer (Rank 3) to collect 1 additional 3-star Legendary item when completing a Grunt Hunt with a Pet."
       ]
     },
     {
       "id": "baits-finder",
       "name": "Baits Finder",
       "species": "cat",
+      "unlockLevels": [
+        5,
+        40,
+        85
+      ],
       "ranks": [
-        "Find 2 Improved Baits every 30 minutes.",
-        "Find 3 Improved Baits every 30 minutes.",
-        "Find 4 Improved Baits every 30 minutes."
+        "Equip Baits Finder (Rank 1) for your Pet to find 2 Improved Baits every 30 minutes.",
+        "Equip Baits Finder (Rank 2) for your Pet to find 3 Improved Baits every 30 minutes.",
+        "Equip Baits Finder (Rank 3) for your Pet to find 4 Improved Baits every 30 minutes."
       ]
     },
     {
       "id": "mega-bits",
       "name": "Mega Bits",
       "species": "cat",
+      "unlockLevels": [
+        20,
+        60,
+        120
+      ],
       "ranks": [
-        "Collect 1 Fish Bits when catching a fish.",
-        "Collect 2 Fish Bits when catching a fish.",
-        "Collect 3 Fish Bits when catching a fish."
+        "Equip Mega Bits (Rank 1) to collect 1 Fish Bits when catching a fish with a Pet.",
+        "Equip Mega Bits (Rank 2) to collect 2 Fish Bits when catching a fish with a Pet.",
+        "Equip Mega Bits (Rank 3) to collect 3 Fish Bits when catching a fish with a Pet."
       ]
     },
     {
       "id": "goo-getter",
       "name": "Goo-Getter",
       "species": "radhog",
+      "unlockLevels": [
+        5,
+        40,
+        85
+      ],
       "ranks": [
-        "Find 1 Toxic-Goo every 30 minutes.",
-        "Find 2 Toxic-Goo every 30 minutes.",
-        "Find 3 Toxic-Goo every 30 minutes."
+        "Equip Goo-Getter (Rank 1) for your Pet to find 1 Toxic-Goo every 30 minutes.",
+        "Equip Goo-Getter (Rank 2) for your Pet to find 2 Toxic-Goo every 30 minutes.",
+        "Equip Goo-Getter (Rank 3) for your Pet to find 3 Toxic-Goo every 30 minutes."
       ]
     },
     {
       "id": "rad-dration",
       "name": "Rad-Dration",
       "species": "radhog",
+      "unlockLevels": [
+        20,
+        60,
+        120
+      ],
       "ranks": [
-        "Collect 1 High-Radiation Fluid every 30 minutes in a Nuke Zone.",
-        "Collect 2 High-Radiation Fluid every 30 minutes in a Nuke Zone.",
-        "Collect 3 High-Radiation Fluid every 30 minutes in a Nuke Zone."
+        "Equip Rad-Dration (Rank 1) to collect 1 High-Radiation Fluid every 30 minutes in a Nuke Zone with a Pet.",
+        "Equip Rad-Dration (Rank 2) to collect 2 High-Radiation Fluid every 30 minutes in a Nuke Zone with a Pet.",
+        "Equip Rad-Dration (Rank 3) to collect 3 High-Radiation Fluid every 30 minutes in a Nuke Zone with a Pet."
       ]
     },
     {
       "id": "dark-titan",
       "name": "Dark Titan",
       "species": "deathclaw",
+      "unlockLevels": [
+        5,
+        40,
+        85
+      ],
       "ranks": [
-        "Find 1 Black Titanium every 30 minutes.",
-        "Find 2 Black Titanium every 30 minutes.",
-        "Find 3 Black Titanium every 30 minutes."
+        "Equip Dark Titan (Rank 1) for your Pet to find 1 Black Titanium every 30 minutes.",
+        "Equip Dark Titan (Rank 2) for your Pet to find 2 Black Titanium every 30 minutes.",
+        "Equip Dark Titan (Rank 3) for your Pet to find 3 Black Titanium every 30 minutes."
       ]
     },
     {
       "id": "fun-festation",
       "name": "Fun-Festation",
       "species": "deathclaw",
+      "unlockLevels": [
+        20,
+        60,
+        120
+      ],
       "ranks": [
-        "Collect 2 additional 1-star Legendary items when completing an Infestation.",
-        "Collect 2 additional 2-star Legendary items when completing an Infestation.",
-        "Collect 2 additional 3-star Legendary items when completing an Infestation."
+        "Equip Fun-Festation (Rank 1) to collect 2 additional 1-star Legendary item when completing an Infestation with a Pet.",
+        "Equip Fun-Festation (Rank 2) to collect 2 additional 2-star Legendary item when completing an Infestation with a Pet.",
+        "Equip Fun-Festation (Rank 3) to collect 2 additional 3-star Legendary item when completing an Infestation with a Pet."
       ]
     }
   ]

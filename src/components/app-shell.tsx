@@ -81,7 +81,8 @@ const trackingLinks: AppNavLink[] = [
       { href: "/build?tab=gear", label: "Gear" },
       { href: "/build?tab=perks", label: "Perks and SPECIAL" },
       { href: "/build?tab=biometrics", label: "Biometrics and stances" },
-      { href: "/build?tab=combat", label: "Damage and V.A.T.S." }
+      { href: "/build?tab=combat", label: "Damage and V.A.T.S." },
+      { href: "/build?tab=pets", label: "World Pets progression" }
     ]
   },
   { href: "/calendar", label: "Season calendar", icon: CalendarDays, activePrefixes: ["/calendar"] },

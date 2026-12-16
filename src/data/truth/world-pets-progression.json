@@ -1,0 +1,1122 @@
+{
+  "patch": 72,
+  "build": "1.7.28.16",
+  "verifiedAt": "2026-12-15",
+  "source": "SeventySix.esm (PGTR WorldPets_ProgressionTrack_*_NEW) + SeventySix - Localization.ba2 + SeventySix - 01UpdateTextures.ba2",
+  "maxLevel": 200,
+  "backgroundPaper": "/images/pet-progression/background_paper.webp",
+  "tracks": [
+    {
+      "id": "dog",
+      "name": "Dog",
+      "icon": "/images/pet-progression/wpimgdogfaceicon.webp",
+      "pawIcon": "/images/pet-progression/wpimgdogpawicon.webp",
+      "milestones": [
+        {
+          "index": 1,
+          "level": 5,
+          "tier": "major",
+          "title": "Stimpak Fetcher 1",
+          "category": "Pet Buff",
+          "description": "Equip Stimpak Fetcher (Rank 1) for your Pet to find 2 Diluted Stimpaks every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgdogstimpakfetcher01.webp"
+        },
+        {
+          "index": 2,
+          "level": 10,
+          "tier": "minor",
+          "title": "Title Prefix \"Canine\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Prefix \"Canine\".",
+          "icon": "/images/pet-progression/wpimgdogtitlecanine.webp"
+        },
+        {
+          "index": 3,
+          "level": 15,
+          "tier": "minor",
+          "title": "+350 Caps",
+          "category": "Currency",
+          "description": "350 free Caps!",
+          "icon": "/images/pet-progression/wpimgallcaps.webp"
+        },
+        {
+          "index": 4,
+          "level": 20,
+          "tier": "major",
+          "title": "Bounty Sniffer 1",
+          "category": "Pet Buff",
+          "description": "Equip Bounty Sniffer (Rank 1) to collect 1 additional 1-star Legendary item when completing a Grunt Hunt with a Pet.",
+          "icon": "/images/pet-progression/wpimgdogbountysniffer01.webp"
+        },
+        {
+          "index": 5,
+          "level": 25,
+          "tier": "minor",
+          "title": "Adept Dog Print Icon",
+          "category": "Player Icon",
+          "description": "Unlocks the Adept Dog Print Icon.",
+          "icon": "/images/pet-progression/wpimgdogpawicon.webp"
+        },
+        {
+          "index": 6,
+          "level": 30,
+          "tier": "minor",
+          "title": "Pet Carrier 1",
+          "category": "Carry Capacity",
+          "description": "Having your Dog Pet increases your carrying capacity by 10 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier01.webp"
+        },
+        {
+          "index": 7,
+          "level": 35,
+          "tier": "minor",
+          "title": "+50 Atoms",
+          "category": "Currency",
+          "description": "50 free Atoms!",
+          "icon": "/images/pet-progression/wpimgallatoms.webp"
+        },
+        {
+          "index": 8,
+          "level": 40,
+          "tier": "minor",
+          "title": "Stimpak Fetcher 2",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Stimpak Fetcher (Rank 2) for your Pet to find 2 Stimpaks every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgdogstimpakfetcher01.webp"
+        },
+        {
+          "index": 9,
+          "level": 45,
+          "tier": "minor",
+          "title": "Adept Dog Plaid Bandana",
+          "category": "Pet Apparel",
+          "description": "Craft and equip your Dog with a plaid pattern neck bandana.",
+          "icon": "/images/pet-progression/wpimgdogplaidbandana.webp"
+        },
+        {
+          "index": 10,
+          "level": 50,
+          "tier": "minor",
+          "title": "Pet Prowess 1",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 1) makes your Dog Pet deal 2x more damage and now has 25% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess01.webp"
+        },
+        {
+          "index": 11,
+          "level": 55,
+          "tier": "minor",
+          "title": "Title Suffix \"Hound\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Suffix \"Hound\".",
+          "icon": "/images/pet-progression/wpimgdogtitlehound.webp"
+        },
+        {
+          "index": 12,
+          "level": 60,
+          "tier": "minor",
+          "title": "Bounty Sniffer 2",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Bounty Sniffer (Rank 2) to collect 1 additional 2-star Legendary item when completing a Grunt Hunt with a Pet.",
+          "icon": "/images/pet-progression/wpimgdogbountysniffer01.webp"
+        },
+        {
+          "index": 13,
+          "level": 65,
+          "tier": "minor",
+          "title": "Adept Dog Backpack Flair",
+          "category": "Player Apparel",
+          "description": "Craft and equip the Dog medallion for your backpack.",
+          "icon": "/images/pet-progression/wpimgdogmedallion.webp"
+        },
+        {
+          "index": 14,
+          "level": 70,
+          "tier": "minor",
+          "title": "Pet Carrier 2",
+          "category": "Carry Capacity (upgrade)",
+          "description": "Having your Dog Pet increases your carrying capacity by 20 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier02.webp"
+        },
+        {
+          "index": 15,
+          "level": 75,
+          "tier": "minor",
+          "title": "+10 Lunchboxes",
+          "category": "Items",
+          "description": "10 free Lunchboxes!",
+          "icon": "/images/pet-progression/wpimgalllunchboxes.webp"
+        },
+        {
+          "index": 16,
+          "level": 80,
+          "tier": "minor",
+          "title": "Adept Dog Face Icon",
+          "category": "Player Icon",
+          "description": "Unlocks the Adept Dog Face Player Icon.",
+          "icon": "/images/pet-progression/wpimgdogfaceicon.webp"
+        },
+        {
+          "index": 17,
+          "level": 85,
+          "tier": "minor",
+          "title": "Stimpak Fetcher 3",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Stimpak Fetcher (Rank 3) for your Pet to find 2 Super Stimpaks every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgdogstimpakfetcher01.webp"
+        },
+        {
+          "index": 18,
+          "level": 90,
+          "tier": "minor",
+          "title": "Title Prefix \"Pup\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Prefix \"Pup\".",
+          "icon": "/images/pet-progression/wpimgdogtitlepup.webp"
+        },
+        {
+          "index": 19,
+          "level": 95,
+          "tier": "minor",
+          "title": "Adept Dog Vault-Tec Bandana",
+          "category": "Pet Apparel",
+          "description": "Craft and equip your Dog with a Vault-Tec embroidery patch neck bandana.",
+          "icon": "/images/pet-progression/wpimgdogvaulttecbandana.webp"
+        },
+        {
+          "index": 20,
+          "level": 100,
+          "tier": "minor",
+          "title": "Pet Prowess 2",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 2) makes your Dog Pet deal 3.5x more damage and now has 50% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess02.webp"
+        },
+        {
+          "index": 21,
+          "level": 110,
+          "tier": "minor",
+          "title": "+150 Perk Coins",
+          "category": "Currency",
+          "description": "150 free Perk Coins!",
+          "icon": "/images/pet-progression/wpimgallperkcoins.webp"
+        },
+        {
+          "index": 22,
+          "level": 120,
+          "tier": "minor",
+          "title": "Bounty Sniffer 3",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Bounty Sniffer (Rank 3) to collect 1 additional 3-star Legendary item when completing a Grunt Hunt with a Pet.",
+          "icon": "/images/pet-progression/wpimgdogbountysniffer01.webp"
+        },
+        {
+          "index": 23,
+          "level": 130,
+          "tier": "minor",
+          "title": "Title Suffix \"Loyal\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Suffix \"Loyal\".",
+          "icon": "/images/pet-progression/wpimgdogtitleloyal.webp"
+        },
+        {
+          "index": 24,
+          "level": 140,
+          "tier": "minor",
+          "title": "+100 Legendary Modules",
+          "category": "Currency",
+          "description": "100 free Legendary Modules!",
+          "icon": "/images/pet-progression/wpimgalllegendarymodules.webp"
+        },
+        {
+          "index": 25,
+          "level": 150,
+          "tier": "minor",
+          "title": "Pet Prowess 3",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 3) makes your Dog Pet deal 5.5x more damage and now has 75% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess03.webp"
+        },
+        {
+          "index": 26,
+          "level": 160,
+          "tier": "minor",
+          "title": "Adept Dog Backpack",
+          "category": "Player Apparel",
+          "description": "Craft and equip a blue and yellow backpack fitted with a Dog embroidery.",
+          "icon": "/images/pet-progression/wpimgdogbackpack.webp"
+        },
+        {
+          "index": 27,
+          "level": 170,
+          "tier": "minor",
+          "title": "Pet Carrier 3",
+          "category": "Carry Capacity (upgrade)",
+          "description": "Having your Dog Pet increases your carrying capacity by 30 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier03.webp"
+        },
+        {
+          "index": 28,
+          "level": 180,
+          "tier": "minor",
+          "title": "+500 Atoms",
+          "category": "Currency",
+          "description": "500 free Atoms!",
+          "icon": "/images/pet-progression/wpimgallatoms.webp"
+        },
+        {
+          "index": 29,
+          "level": 190,
+          "tier": "minor",
+          "title": "Adept Dog Handler Outfit",
+          "category": "Player Apparel",
+          "description": "Craft and equip a rugged Dog themed outfit for the most dedicated Dog owners.",
+          "icon": "/images/pet-progression/wpimgdogtameroutfit.webp"
+        },
+        {
+          "index": 30,
+          "level": 200,
+          "tier": "minor",
+          "title": "Pet Prowess 4",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 4) makes your Dog Pet deal 8x more damage and now has 100% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess04.webp"
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "Cat",
+      "icon": "/images/pet-progression/wpimgcatfaceicon.webp",
+      "pawIcon": "/images/pet-progression/wpimgcatpawicon.webp",
+      "milestones": [
+        {
+          "index": 1,
+          "level": 5,
+          "tier": "major",
+          "title": "Baits Finder 1",
+          "category": "Pet Buff",
+          "description": "Equip Baits Finder (Rank 1) for your Pet to find 2 Improved Baits every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgbaitsfinder01.webp"
+        },
+        {
+          "index": 2,
+          "level": 10,
+          "tier": "minor",
+          "title": "Title Prefix \"Feline\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Prefix \"Feline\".",
+          "icon": "/images/pet-progression/wpimgcattitlefeline.webp"
+        },
+        {
+          "index": 3,
+          "level": 15,
+          "tier": "minor",
+          "title": "+350 Caps",
+          "category": "Currency",
+          "description": "350 free Caps!",
+          "icon": "/images/pet-progression/wpimgallcaps.webp"
+        },
+        {
+          "index": 4,
+          "level": 20,
+          "tier": "major",
+          "title": "Mega Bits 1",
+          "category": "Pet Buff",
+          "description": "Equip Mega Bits (Rank 1) to collect 1 Fish Bits when catching a fish with a Pet.",
+          "icon": "/images/pet-progression/wpimgcatmegabits01.webp"
+        },
+        {
+          "index": 5,
+          "level": 25,
+          "tier": "minor",
+          "title": "Adept Cat Print Icon",
+          "category": "Player Icon",
+          "description": "Unlocks the Adept Cat Print Player Icon.",
+          "icon": "/images/pet-progression/wpimgcatpawicon.webp"
+        },
+        {
+          "index": 6,
+          "level": 30,
+          "tier": "minor",
+          "title": "Pet Carrier 1",
+          "category": "Carry Capacity",
+          "description": "Having your Cat Pet increases your carrying capacity by 10 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier01.webp"
+        },
+        {
+          "index": 7,
+          "level": 35,
+          "tier": "minor",
+          "title": "+50 Atoms",
+          "category": "Currency",
+          "description": "50 free Atoms!",
+          "icon": "/images/pet-progression/wpimgallatoms.webp"
+        },
+        {
+          "index": 8,
+          "level": 40,
+          "tier": "minor",
+          "title": "Baits Finder 2",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Baits Finder (Rank 2) for your Pet to find 3 Improved Baits every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgbaitsfinder01.webp"
+        },
+        {
+          "index": 9,
+          "level": 45,
+          "tier": "minor",
+          "title": "Adept Cat Tan Collar",
+          "category": "Pet Apparel",
+          "description": "Craft and equip your Cat with a tan leather collar with studs.",
+          "icon": "/images/pet-progression/wpimgcattancollar.webp"
+        },
+        {
+          "index": 10,
+          "level": 50,
+          "tier": "minor",
+          "title": "Pet Prowess 1",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 1) makes your Cat Pet deal 2x more damage and now has 25% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess01.webp"
+        },
+        {
+          "index": 11,
+          "level": 55,
+          "tier": "minor",
+          "title": "Title Suffix \"Whiskers\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Suffix \"Whiskers\".",
+          "icon": "/images/pet-progression/wpimgcattitlewhiskers.webp"
+        },
+        {
+          "index": 12,
+          "level": 60,
+          "tier": "minor",
+          "title": "Mega Bits 2",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Mega Bits (Rank 2) to collect 2 Fish Bits when catching a fish with a Pet.",
+          "icon": "/images/pet-progression/wpimgcatmegabits01.webp"
+        },
+        {
+          "index": 13,
+          "level": 65,
+          "tier": "minor",
+          "title": "Adept Cat Backpack Flair",
+          "category": "Player Apparel",
+          "description": "Craft and equip the Cat medallion for your backpack.",
+          "icon": "/images/pet-progression/wpimgcatmedallion.webp"
+        },
+        {
+          "index": 14,
+          "level": 70,
+          "tier": "minor",
+          "title": "Pet Carrier 2",
+          "category": "Carry Capacity (upgrade)",
+          "description": "Having your Cat Pet increases your carrying capacity by 20 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier02.webp"
+        },
+        {
+          "index": 15,
+          "level": 75,
+          "tier": "minor",
+          "title": "+10 Lunchboxes",
+          "category": "Items",
+          "description": "10 free Lunchboxes!",
+          "icon": "/images/pet-progression/wpimgalllunchboxes.webp"
+        },
+        {
+          "index": 16,
+          "level": 80,
+          "tier": "minor",
+          "title": "Adept Cat Face Icon",
+          "category": "Player Icon",
+          "description": "Unlocks the Adept Cat Face Player Icon.",
+          "icon": "/images/pet-progression/wpimgcatfaceicon.webp"
+        },
+        {
+          "index": 17,
+          "level": 85,
+          "tier": "minor",
+          "title": "Baits Finder 3",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Baits Finder (Rank 3) for your Pet to find 4 Improved Baits every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgbaitsfinder01.webp"
+        },
+        {
+          "index": 18,
+          "level": 90,
+          "tier": "minor",
+          "title": "Title Prefix \"Prowling\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Prefix \"Prowling\".",
+          "icon": "/images/pet-progression/wpimgcattitleprowling.webp"
+        },
+        {
+          "index": 19,
+          "level": 95,
+          "tier": "minor",
+          "title": "Adept Cat Red-Ruby Collar",
+          "category": "Pet Apparel",
+          "description": "Craft and equip your Cat with a red leather collar with ruby.",
+          "icon": "/images/pet-progression/wpimgcatredrubycollar.webp"
+        },
+        {
+          "index": 20,
+          "level": 100,
+          "tier": "minor",
+          "title": "Pet Prowess 2",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 2) makes your Cat Pet deal 3.5x more damage and now has 50% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess02.webp"
+        },
+        {
+          "index": 21,
+          "level": 110,
+          "tier": "minor",
+          "title": "+150 Perk Coins",
+          "category": "Currency",
+          "description": "150 free Perk Coins!",
+          "icon": "/images/pet-progression/wpimgallperkcoins.webp"
+        },
+        {
+          "index": 22,
+          "level": 120,
+          "tier": "minor",
+          "title": "Mega Bits 3",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Mega Bits (Rank 3) to collect 3 Fish Bits when catching a fish with a Pet.",
+          "icon": "/images/pet-progression/wpimgcatmegabits01.webp"
+        },
+        {
+          "index": 23,
+          "level": 130,
+          "tier": "minor",
+          "title": "Title Suffix \"Meow\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Suffix \"Meow\".",
+          "icon": "/images/pet-progression/wpimgcattitlemeow.webp"
+        },
+        {
+          "index": 24,
+          "level": 140,
+          "tier": "minor",
+          "title": "+100 Legendary Modules",
+          "category": "Currency",
+          "description": "100 free Legendary Modules!",
+          "icon": "/images/pet-progression/wpimgalllegendarymodules.webp"
+        },
+        {
+          "index": 25,
+          "level": 150,
+          "tier": "minor",
+          "title": "Pet Prowess 3",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 3) makes your Cat Pet deal 5.5x more damage and now has 75% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess03.webp"
+        },
+        {
+          "index": 26,
+          "level": 160,
+          "tier": "minor",
+          "title": "Adept Cat Backpack",
+          "category": "Player Apparel",
+          "description": "Craft and equip a red backpack fitted with a Cat embroidery.",
+          "icon": "/images/pet-progression/wpimgcatbackpack.webp"
+        },
+        {
+          "index": 27,
+          "level": 170,
+          "tier": "minor",
+          "title": "Pet Carrier 3",
+          "category": "Carry Capacity (upgrade)",
+          "description": "Having your Cat Pet increases your carrying capacity by 30 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier03.webp"
+        },
+        {
+          "index": 28,
+          "level": 180,
+          "tier": "minor",
+          "title": "+500 Atoms",
+          "category": "Currency",
+          "description": "500 free Atoms!",
+          "icon": "/images/pet-progression/wpimgallatoms.webp"
+        },
+        {
+          "index": 29,
+          "level": 190,
+          "tier": "minor",
+          "title": "Adept Cat Handler Outfit",
+          "category": "Player Apparel",
+          "description": "Craft and equip a rugged Cat themed outfit for the most dedicated Cat owners.",
+          "icon": "/images/pet-progression/wpimgcattameroutfit.webp"
+        },
+        {
+          "index": 30,
+          "level": 200,
+          "tier": "minor",
+          "title": "Pet Prowess 4",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 4) makes your Cat Pet deal 8x more damage and now has 100% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess04.webp"
+        }
+      ]
+    },
+    {
+      "id": "radhog",
+      "name": "Radhog",
+      "icon": "/images/pet-progression/wpimgradhogfaceicon.webp",
+      "pawIcon": "/images/pet-progression/wpimgradhogpawicon.webp",
+      "milestones": [
+        {
+          "index": 1,
+          "level": 5,
+          "tier": "major",
+          "title": "Goo-Getter 1",
+          "category": "Pet Buff",
+          "description": "Equip Goo-Getter (Rank 1) for your Pet to find 1 Toxic-Goo every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgradhogradmagnet01.webp"
+        },
+        {
+          "index": 2,
+          "level": 10,
+          "tier": "minor",
+          "title": "Title Prefix \"Boarish\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Prefix \"Boarish\".",
+          "icon": "/images/pet-progression/wpimgradhogtitleboarish.webp"
+        },
+        {
+          "index": 3,
+          "level": 15,
+          "tier": "minor",
+          "title": "+350 Caps",
+          "category": "Currency",
+          "description": "350 free Caps!",
+          "icon": "/images/pet-progression/wpimgallcaps.webp"
+        },
+        {
+          "index": 4,
+          "level": 20,
+          "tier": "major",
+          "title": "Rad-Dration 1",
+          "category": "Pet Buff",
+          "description": "Equip Rad-Dration (Rank 1) to collect 1 High-Radiation Fluid every 30 minutes in a Nuke Zone with a Pet.",
+          "icon": "/images/pet-progression/wpimgradhognukeharvest01.webp"
+        },
+        {
+          "index": 5,
+          "level": 25,
+          "tier": "minor",
+          "title": "Adept Radhog Print Icon",
+          "category": "Player Icon",
+          "description": "Unlocks the Adept Radhog Print Player Icon.",
+          "icon": "/images/pet-progression/wpimgradhogpawicon.webp"
+        },
+        {
+          "index": 6,
+          "level": 30,
+          "tier": "minor",
+          "title": "Pet Carrier 1",
+          "category": "Carry Capacity",
+          "description": "Having your Radhog Pet increases your carrying capacity by 10 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier01.webp"
+        },
+        {
+          "index": 7,
+          "level": 35,
+          "tier": "minor",
+          "title": "+50 Atoms",
+          "category": "Currency",
+          "description": "50 free Atoms!",
+          "icon": "/images/pet-progression/wpimgallatoms.webp"
+        },
+        {
+          "index": 8,
+          "level": 40,
+          "tier": "minor",
+          "title": "Goo-Getter 2",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Goo-Getter (Rank 2) for your Pet to find 2 Toxic-Goo every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgradhogradmagnet01.webp"
+        },
+        {
+          "index": 9,
+          "level": 45,
+          "tier": "minor",
+          "title": "Adept Radhog Gold Nose Ring",
+          "category": "Pet Apparel",
+          "description": "Craft and equip your Radhog with a gold finished nose ring.",
+          "icon": "/images/pet-progression/wpimgradhoggoldnosering.webp"
+        },
+        {
+          "index": 10,
+          "level": 50,
+          "tier": "minor",
+          "title": "Pet Prowess 1",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 1) makes your Radhog Pet deal 2x more damage and now has 25% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess01.webp"
+        },
+        {
+          "index": 11,
+          "level": 55,
+          "tier": "minor",
+          "title": "Title Suffix \"Glutton\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Suffix \"Glutton\".",
+          "icon": "/images/pet-progression/wpimgradhogtitleglutton.webp"
+        },
+        {
+          "index": 12,
+          "level": 60,
+          "tier": "minor",
+          "title": "Rad-Dration 2",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Rad-Dration (Rank 2) to collect 2 High-Radiation Fluid every 30 minutes in a Nuke Zone with a Pet.",
+          "icon": "/images/pet-progression/wpimgradhognukeharvest01.webp"
+        },
+        {
+          "index": 13,
+          "level": 65,
+          "tier": "minor",
+          "title": "Adept Radhog Backpack Flair",
+          "category": "Player Apparel",
+          "description": "Craft and equip the Radhog medallion for your backpack.",
+          "icon": "/images/pet-progression/wpimgradhogmedallion.webp"
+        },
+        {
+          "index": 14,
+          "level": 70,
+          "tier": "minor",
+          "title": "Pet Carrier 2",
+          "category": "Carry Capacity (upgrade)",
+          "description": "Having your Radhog Pet increases your carrying capacity by 20 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier02.webp"
+        },
+        {
+          "index": 15,
+          "level": 75,
+          "tier": "minor",
+          "title": "+10 Lunchboxes",
+          "category": "Items",
+          "description": "10 free Lunchboxes!",
+          "icon": "/images/pet-progression/wpimgalllunchboxes.webp"
+        },
+        {
+          "index": 16,
+          "level": 80,
+          "tier": "minor",
+          "title": "Adept Radhog Face Icon",
+          "category": "Player Icon",
+          "description": "Unlocks the Adept Radhog Face Player Icon.",
+          "icon": "/images/pet-progression/wpimgradhogfaceicon.webp"
+        },
+        {
+          "index": 17,
+          "level": 85,
+          "tier": "minor",
+          "title": "Goo-Getter 3",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Goo-Getter (Rank 3) for your Pet to find 3 Toxic-Goo every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgradhogradmagnet01.webp"
+        },
+        {
+          "index": 18,
+          "level": 90,
+          "tier": "minor",
+          "title": "Title Prefix \"Porcine\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Prefix \"Porcine\".",
+          "icon": "/images/pet-progression/wpimgradhogtitleporcine.webp"
+        },
+        {
+          "index": 19,
+          "level": 95,
+          "tier": "minor",
+          "title": "Adept Radhog Patina Nose Ring",
+          "category": "Pet Apparel",
+          "description": "Craft and equip your Radhog with a patina surfaced nose ring.",
+          "icon": "/images/pet-progression/wpimgradhogpatinanosering.webp"
+        },
+        {
+          "index": 20,
+          "level": 100,
+          "tier": "minor",
+          "title": "Pet Prowess 2",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 2) makes your Radhog Pet deal 3.5x more damage and now has 50% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess02.webp"
+        },
+        {
+          "index": 21,
+          "level": 110,
+          "tier": "minor",
+          "title": "+150 Perk Coins",
+          "category": "Currency",
+          "description": "150 free Perk Coins!",
+          "icon": "/images/pet-progression/wpimgallperkcoins.webp"
+        },
+        {
+          "index": 22,
+          "level": 120,
+          "tier": "minor",
+          "title": "Rad-Dration 3",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Rad-Dration (Rank 3) to collect 3 High-Radiation Fluid every 30 minutes in a Nuke Zone with a Pet.",
+          "icon": "/images/pet-progression/wpimgradhognukeharvest01.webp"
+        },
+        {
+          "index": 23,
+          "level": 130,
+          "tier": "minor",
+          "title": "Title Suffix \"Swine\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Suffix \"Swine\".",
+          "icon": "/images/pet-progression/wpimgradhogtitleswine.webp"
+        },
+        {
+          "index": 24,
+          "level": 140,
+          "tier": "minor",
+          "title": "+100 Legendary Modules",
+          "category": "Currency",
+          "description": "100 free Legendary Modules!",
+          "icon": "/images/pet-progression/wpimgalllegendarymodules.webp"
+        },
+        {
+          "index": 25,
+          "level": 150,
+          "tier": "minor",
+          "title": "Pet Prowess 3",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 3) makes your Radhog Pet deal 5.5x more damage and now has 75% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess03.webp"
+        },
+        {
+          "index": 26,
+          "level": 160,
+          "tier": "minor",
+          "title": "Adept Radhog Backpack",
+          "category": "Player Apparel",
+          "description": "Craft and equip a green backpack fitted with a Radhog embroidery.",
+          "icon": "/images/pet-progression/wpimgradhogbackpack.webp"
+        },
+        {
+          "index": 27,
+          "level": 170,
+          "tier": "minor",
+          "title": "Pet Carrier 3",
+          "category": "Carry Capacity (upgrade)",
+          "description": "Having your Radhog Pet increases your carrying capacity by 30 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier03.webp"
+        },
+        {
+          "index": 28,
+          "level": 180,
+          "tier": "minor",
+          "title": "+500 Atoms",
+          "category": "Currency",
+          "description": "500 free Atoms!",
+          "icon": "/images/pet-progression/wpimgallatoms.webp"
+        },
+        {
+          "index": 29,
+          "level": 190,
+          "tier": "minor",
+          "title": "Adept Radhog Handler Outfit",
+          "category": "Player Apparel",
+          "description": "Craft and equip a rugged Radhog themed outfit for the most dedicated Radhog owners.",
+          "icon": "/images/pet-progression/wpimgradhogtameroutfit.webp"
+        },
+        {
+          "index": 30,
+          "level": 200,
+          "tier": "minor",
+          "title": "Pet Prowess 4",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 4) makes your Radhog Pet deal 8x more damage and now has 100% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess04.webp"
+        }
+      ]
+    },
+    {
+      "id": "deathclaw",
+      "name": "Deathclaw",
+      "icon": "/images/pet-progression/wpimgdcfaceicon.webp",
+      "pawIcon": "/images/pet-progression/wpimgdcpawicon.webp",
+      "milestones": [
+        {
+          "index": 1,
+          "level": 5,
+          "tier": "major",
+          "title": "Dark Titan 1",
+          "category": "Pet Buff",
+          "description": "Equip Dark Titan (Rank 1) for your Pet to find 1 Black Titanium every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgdcmeatlover01.webp"
+        },
+        {
+          "index": 2,
+          "level": 10,
+          "tier": "minor",
+          "title": "Title Prefix \"Fearsome\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Prefix \"Fearsome\".",
+          "icon": "/images/pet-progression/wpimgdctitlefearsome.webp"
+        },
+        {
+          "index": 3,
+          "level": 15,
+          "tier": "minor",
+          "title": "+350 Caps",
+          "category": "Currency",
+          "description": "350 free Caps!",
+          "icon": "/images/pet-progression/wpimgallcaps.webp"
+        },
+        {
+          "index": 4,
+          "level": 20,
+          "tier": "major",
+          "title": "Fun-Festation 1",
+          "category": "Pet Buff",
+          "description": "Equip Fun-Festation (Rank 1) to collect 2 additional 1-star Legendary item when completing an Infestation with a Pet.",
+          "icon": "/images/pet-progression/wpimgdcfunfestation01.webp"
+        },
+        {
+          "index": 5,
+          "level": 25,
+          "tier": "minor",
+          "title": "Adept Deathclaw Print Icon",
+          "category": "Player Icon",
+          "description": "Unlocks the Adept Deathclaw Print Player Icon.",
+          "icon": "/images/pet-progression/wpimgdcpawicon.webp"
+        },
+        {
+          "index": 6,
+          "level": 30,
+          "tier": "minor",
+          "title": "Pet Carrier 1",
+          "category": "Carry Capacity",
+          "description": "Having your Deathclaw Pet increases your carrying capacity by 10 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier01.webp"
+        },
+        {
+          "index": 7,
+          "level": 35,
+          "tier": "minor",
+          "title": "+50 Atoms",
+          "category": "Currency",
+          "description": "50 free Atoms!",
+          "icon": "/images/pet-progression/wpimgallatoms.webp"
+        },
+        {
+          "index": 8,
+          "level": 40,
+          "tier": "minor",
+          "title": "Dark Titan 2",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Dark Titan (Rank 2) for your Pet to find 2 Black Titanium every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgdcmeatlover01.webp"
+        },
+        {
+          "index": 9,
+          "level": 45,
+          "tier": "minor",
+          "title": "Adept Deathclaw Rusty Armor",
+          "category": "Pet Apparel",
+          "description": "Craft and equip your Deathclaw with a metallic silver rusty armor set.",
+          "icon": "/images/pet-progression/wpimgdcrustyarmor.webp"
+        },
+        {
+          "index": 10,
+          "level": 50,
+          "tier": "minor",
+          "title": "Pet Prowess 1",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 1) makes your Deathclaw Pet deal 2x more damage and now has 25% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess01.webp"
+        },
+        {
+          "index": 11,
+          "level": 55,
+          "tier": "minor",
+          "title": "Title Suffix \"Reptilian\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Suffix \"Reptilian\".",
+          "icon": "/images/pet-progression/wpimgdctitlereptilian.webp"
+        },
+        {
+          "index": 12,
+          "level": 60,
+          "tier": "minor",
+          "title": "Fun-Festation 2",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Fun-Festation (Rank 2) to collect 2 additional 2-star Legendary item when completing an Infestation with a Pet.",
+          "icon": "/images/pet-progression/wpimgdcfunfestation01.webp"
+        },
+        {
+          "index": 13,
+          "level": 65,
+          "tier": "minor",
+          "title": "Adept Deathclaw Backpack Flair",
+          "category": "Player Apparel",
+          "description": "Craft and equip the Deathclaw medallion for your backpack.",
+          "icon": "/images/pet-progression/wpimgdcmedallion.webp"
+        },
+        {
+          "index": 14,
+          "level": 70,
+          "tier": "minor",
+          "title": "Pet Carrier 2",
+          "category": "Carry Capacity (upgrade)",
+          "description": "Having your Deathclaw Pet increases your carrying capacity by 20 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier02.webp"
+        },
+        {
+          "index": 15,
+          "level": 75,
+          "tier": "minor",
+          "title": "+10 Lunchboxes",
+          "category": "Items",
+          "description": "10 free Lunchboxes!",
+          "icon": "/images/pet-progression/wpimgalllunchboxes.webp"
+        },
+        {
+          "index": 16,
+          "level": 80,
+          "tier": "minor",
+          "title": "Adept Deathclaw Face Icon",
+          "category": "Player Icon",
+          "description": "Unlocks the Adept Deathclaw Face Player Icon.",
+          "icon": "/images/pet-progression/wpimgdcfaceicon.webp"
+        },
+        {
+          "index": 17,
+          "level": 85,
+          "tier": "minor",
+          "title": "Dark Titan 3",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Dark Titan (Rank 3) for your Pet to find 3 Black Titanium every 30 minutes.",
+          "icon": "/images/pet-progression/wpimgdcmeatlover01.webp"
+        },
+        {
+          "index": 18,
+          "level": 90,
+          "tier": "minor",
+          "title": "Title Prefix \"Cold-Blooded\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Prefix \"Cold-Blooded\".",
+          "icon": "/images/pet-progression/wpimgdctitlecoldblooded.webp"
+        },
+        {
+          "index": 19,
+          "level": 95,
+          "tier": "minor",
+          "title": "Adept Deathclaw Flame Armor",
+          "category": "Pet Apparel",
+          "description": "Craft and equip your Deathclaw with a flame painted armor set.",
+          "icon": "/images/pet-progression/wpimgdcflamearmor.webp"
+        },
+        {
+          "index": 20,
+          "level": 100,
+          "tier": "minor",
+          "title": "Pet Prowess 2",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 2) makes your Deathclaw Pet deal 3.5x more damage and now has 50% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess02.webp"
+        },
+        {
+          "index": 21,
+          "level": 110,
+          "tier": "minor",
+          "title": "+150 Perk Coins",
+          "category": "Currency",
+          "description": "150 free Perk Coins!",
+          "icon": "/images/pet-progression/wpimgallperkcoins.webp"
+        },
+        {
+          "index": 22,
+          "level": 120,
+          "tier": "minor",
+          "title": "Fun-Festation 3",
+          "category": "Pet Buff (upgrade)",
+          "description": "Equip Fun-Festation (Rank 3) to collect 2 additional 3-star Legendary item when completing an Infestation with a Pet.",
+          "icon": "/images/pet-progression/wpimgdcfunfestation01.webp"
+        },
+        {
+          "index": 23,
+          "level": 130,
+          "tier": "minor",
+          "title": "Title Suffix \"Brute\"",
+          "category": "Player Title",
+          "description": "Unlocks the Player Title Suffix \"Brute\".",
+          "icon": "/images/pet-progression/wpimgdctitlebrute.webp"
+        },
+        {
+          "index": 24,
+          "level": 140,
+          "tier": "minor",
+          "title": "+100 Legendary Modules",
+          "category": "Currency",
+          "description": "100 free Legendary Modules!",
+          "icon": "/images/pet-progression/wpimgalllegendarymodules.webp"
+        },
+        {
+          "index": 25,
+          "level": 150,
+          "tier": "minor",
+          "title": "Pet Prowess 3",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 3) makes your Deathclaw Pet deal 5.5x more damage and now has 75% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess03.webp"
+        },
+        {
+          "index": 26,
+          "level": 160,
+          "tier": "minor",
+          "title": "Adept Deathclaw Backpack",
+          "category": "Player Apparel",
+          "description": "Craft and equip a gray backpack fitted with a Deathclaw embroidery.",
+          "icon": "/images/pet-progression/wpimgdcbackpack.webp"
+        },
+        {
+          "index": 27,
+          "level": 170,
+          "tier": "minor",
+          "title": "Pet Carrier 3",
+          "category": "Carry Capacity (upgrade)",
+          "description": "Having your Deathclaw Pet increases your carrying capacity by 30 additional weight!",
+          "icon": "/images/pet-progression/wpimgpetcarrier03.webp"
+        },
+        {
+          "index": 28,
+          "level": 180,
+          "tier": "minor",
+          "title": "+500 Atoms",
+          "category": "Currency",
+          "description": "500 free Atoms!",
+          "icon": "/images/pet-progression/wpimgallatoms.webp"
+        },
+        {
+          "index": 29,
+          "level": 190,
+          "tier": "minor",
+          "title": "Adept Deathclaw Handler Outfit",
+          "category": "Player Apparel",
+          "description": "Craft and equip a rugged Deathclaw themed outfit for the most dedicated Deathclaw owners.",
+          "icon": "/images/pet-progression/wpimgdctameroutfit.webp"
+        },
+        {
+          "index": 30,
+          "level": 200,
+          "tier": "minor",
+          "title": "Pet Prowess 4",
+          "category": "Combat Upgrade",
+          "description": "Pet Prowess (Rank 4) makes your Deathclaw Pet deal 8x more damage and now has 100% more HP.",
+          "icon": "/images/pet-progression/wpimgallpetprowess04.webp"
+        }
+      ]
+    }
+  ]
+}

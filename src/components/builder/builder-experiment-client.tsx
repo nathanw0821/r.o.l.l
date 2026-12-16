@@ -27,6 +27,9 @@ import { modDeepLinkPick, resolveModParam } from "@/lib/links/cross-links";
 import PerkDeckTab from "@/components/builder/tabs/perk-deck-tab";
 import BiometricsTab from "@/components/builder/tabs/biometrics-tab";
 import CombatDpsTab from "@/components/builder/tabs/combat-dps-tab";
+import PetsProgressionTab from "@/components/builder/tabs/pets-progression-tab";
+import worldPetsTruth from "@/data/truth/world-pets.json";
+import { PET_TRACKS, type PetSpeciesId } from "@/lib/builder/pet-progression";
 import DiagnosticsHudColumn from "@/components/builder/tabs/gear/diagnostics-hud-column";
 import ChassisBayColumn from "@/components/builder/tabs/gear/chassis-bay-column";
 import AuxLogisticsColumn from "@/components/builder/tabs/gear/aux-logistics-column";
@@ -48,7 +51,12 @@ import { useBuilderBootstrap } from "@/components/builder/hooks/use-builder-boot
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { calculateCombatFirepower } from "@/lib/builder/combat-firepower-engine";
-import { resolveHitLocation, resolveTargetRange } from "@/components/builder/builder-combat-switchboard";
+import {
+  type CombatSwitchboardState,
+  createDefaultCombatSwitchboardState,
+  resolveHitLocation,
+  resolveTargetRange,
+} from "@/components/builder/builder-combat-switchboard";
 import { BASE_GEAR_PIECES } from "@/lib/builder/base-gear";
 import BuilderGearComparisonModal from "@/components/builder/builder-gear-comparison-modal";
 import {
@@ -102,13 +110,13 @@ export default function BuilderExperimentClient({
   const targetTransmissionSlug = editSlug || loadSlug;
 
   const [masterTab, setMasterTab] = React.useState<BuilderMasterTab>(
-    (tabParam === "gear" || tabParam === "perks" || tabParam === "biometrics" || tabParam === "combat" || tabParam === "iris")
+    (tabParam === "gear" || tabParam === "perks" || tabParam === "biometrics" || tabParam === "combat" || tabParam === "pets" || tabParam === "iris")
       ? (tabParam as BuilderMasterTab)
       : initialTab
   );
 
   React.useEffect(() => {
-    if (tabParam === "gear" || tabParam === "perks" || tabParam === "biometrics" || tabParam === "combat" || tabParam === "iris") {
+    if (tabParam === "gear" || tabParam === "perks" || tabParam === "biometrics" || tabParam === "combat" || tabParam === "pets" || tabParam === "iris") {
       setMasterTab(tabParam as BuilderMasterTab);
     }
   }, [tabParam]);
@@ -181,6 +189,21 @@ export default function BuilderExperimentClient({
   });
 
   const { map: localProgress } = useLocalProgress(true);
+  const updatePetSwitchboard = React.useCallback(
+    (
+      updater:
+        | Partial<CombatSwitchboardState>
+        | ((base: CombatSwitchboardState) => Partial<CombatSwitchboardState>),
+    ) => {
+      setSwitchboardState((prev) => {
+        const base: CombatSwitchboardState =
+          prev ?? createDefaultCombatSwitchboardState({ isGhoul: Boolean(payload.ghoul) });
+        const patch = typeof updater === "function" ? updater(base) : updater;
+        return { ...base, ...patch };
+      });
+    },
+    [payload.ghoul, setSwitchboardState],
+  );
   const [weaponSubMenu, setWeaponSubMenu] = React.useState<"attachments" | "stars" | "matrix">("attachments");
   // One target dummy for the whole firepower call: weak-spot multiplier, Exterminator penetration
   // and the landed numbers all read it (the matrix's selector used to re-run only the mitigation).
@@ -985,7 +1008,33 @@ export default function BuilderExperimentClient({
         onTargetDummyChange={setTargetDummyId}
       />
 
-      {/* VIEWPORT: IRIS BUILD AUDITOR (TAB 5) */}
+      {/* VIEWPORT: PET PROGRESSION (TAB 5) */}
+      <PetsProgressionTab
+        active={masterTab === "pets"}
+        readOnly={readOnly}
+        activeSpecies={(switchboardState?.worldPetSpecies ?? null) as PetSpeciesId | null}
+        activeCarrierRank={(switchboardState?.petCarrierRank ?? 0) as 0 | 1 | 2 | 3}
+        activeBuffs={switchboardState?.worldPetBuffs ?? []}
+        onApplyToBuilder={(species, carrierRank, unlockedBuffIds) => {
+          updatePetSwitchboard((base) => ({
+            worldPetSpecies: species,
+            petCarrierRank: carrierRank,
+            worldPetBuffs:
+              (base.worldPetBuffs?.length ?? 0) > 0
+                ? base.worldPetBuffs
+                : unlockedBuffIds.slice(0, worldPetsTruth.maxActiveBuffs),
+          }));
+        }}
+        onClearBuilderPet={() => {
+          updatePetSwitchboard({
+            worldPetSpecies: null,
+            petCarrierRank: 0,
+            worldPetBuffs: [],
+          });
+        }}
+      />
+
+      {/* VIEWPORT: IRIS BUILD AUDITOR (TAB 6) */}
       <div className={cn("space-y-4 animate-in fade-in duration-200", masterTab === "iris" ? "block" : "hidden")}>
         <IrisBuildAuditor
           activeSpecial={{
@@ -1081,7 +1130,7 @@ export default function BuilderExperimentClient({
         </div>
 
         {/* COLUMN 3: AUX LOGISTICS & PRESETS */}
-        <div className="min-w-0 lg:[grid-area:aux]">
+        <div className="min-w-0 lg:[grid-area:aux] space-y-4">
         <AuxLogisticsColumn
           readOnly={readOnly}
           activeLoadoutIndex={activeLoadoutIndex}
@@ -1093,6 +1142,109 @@ export default function BuilderExperimentClient({
           undoClear={undoClear}
           shopping={shopping}
         />
+
+        {/* MAIN BUILDER WORLD PET QUICK SELECTOR */}
+        <div className="pip-terminal-panel p-3.5 rounded-xl space-y-2.5 font-mono">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/20 pb-1.5">
+            <div className="text-xs font-black uppercase tracking-widest text-emerald-300">
+              [ WORLD PET ]
+            </div>
+            <button
+              type="button"
+              onClick={() => switchTab("pets")}
+              className="text-xs font-bold text-amber-300 hover:text-amber-200 underline underline-offset-2 cursor-pointer"
+            >
+              1:1 Progression Track &rarr;
+            </button>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              disabled={readOnly}
+              aria-pressed={!switchboardState?.worldPetSpecies}
+              onClick={() =>
+                updatePetSwitchboard({
+                  worldPetSpecies: null,
+                  petCarrierRank: 0,
+                })
+              }
+              className={cn(
+                "min-h-8 px-2.5 rounded border text-xs font-bold uppercase cursor-pointer transition-colors",
+                !switchboardState?.worldPetSpecies
+                  ? "border-emerald-400 bg-emerald-500/20 text-emerald-200"
+                  : "border-slate-800 bg-slate-950/60 text-slate-300 hover:text-white",
+              )}
+            >
+              None
+            </button>
+            {PET_TRACKS.map((sp) => {
+              const selected = switchboardState?.worldPetSpecies === sp.id;
+              return (
+                <button
+                  key={sp.id}
+                  type="button"
+                  disabled={readOnly}
+                  aria-pressed={selected}
+                  onClick={() =>
+                    updatePetSwitchboard({
+                      worldPetSpecies: sp.id,
+                    })
+                  }
+                  className={cn(
+                    "min-h-8 inline-flex items-center gap-1.5 px-2.5 rounded border text-xs font-bold uppercase cursor-pointer transition-colors",
+                    selected
+                      ? "border-emerald-400 bg-emerald-500/20 text-emerald-200"
+                      : "border-slate-800 bg-slate-950/60 text-slate-300 hover:text-white",
+                  )}
+                >
+                  <img src={sp.icon} alt="" className="h-4 w-4 rounded-sm object-cover" />
+                  <span>{sp.name}</span>
+                </button>
+              );
+            })}
+          </div>
+          {switchboardState?.worldPetSpecies ? (
+            <div className="space-y-1.5 pt-1 border-t border-border/20">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className="text-xs font-bold text-slate-300">Pet Carrier:</span>
+                <div className="flex flex-wrap gap-1">
+                  {([0, 1, 2, 3] as const).map((rank) => {
+                    const activeRank = (switchboardState.petCarrierRank ?? 0) === rank;
+                    return (
+                      <button
+                        key={rank}
+                        type="button"
+                        disabled={readOnly}
+                        aria-pressed={activeRank}
+                        onClick={() =>
+                          updatePetSwitchboard({ petCarrierRank: rank })
+                        }
+                        className={cn(
+                          "min-h-7 px-2 rounded border text-xs font-bold cursor-pointer",
+                          activeRank
+                            ? "border-amber-400 bg-amber-500/20 text-amber-200"
+                            : "border-slate-800 bg-slate-950/60 text-slate-300 hover:text-white",
+                        )}
+                      >
+                        {rank === 0 ? "Off" : `+${rank * 10} CW`}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              {(switchboardState.worldPetBuffs?.length ?? 0) > 0 && (
+                <div className="text-xs text-slate-300">
+                  Buffs:{" "}
+                  <span className="text-emerald-300 font-bold">
+                    {switchboardState.worldPetBuffs!
+                      .map((id) => worldPetsTruth.buffs.find((b) => b.id === id)?.name ?? id)
+                      .join(" · ")}
+                  </span>
+                </div>
+              )}
+            </div>
+          ) : null}
+        </div>
         </div>
 
       </div>

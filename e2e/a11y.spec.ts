@@ -30,6 +30,7 @@ const ROUTES = [
   "/build?tab=perks",
   "/build?tab=biometrics",
   "/build?tab=combat",
+  "/build?tab=pets",
   "/all-effects",
   "/1-star",
   "/perks",
