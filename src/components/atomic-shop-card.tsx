@@ -21,8 +21,8 @@ const LINKS = [
 /** Link-only card: R.O.L.L. does not host or copy Atomic Shop data or images. */
 export default function AtomicShopCard() {
   return (
-    <section aria-labelledby="atomic-shop-heading" className="rounded-[var(--radius)] border border-border/40 bg-panel p-5 font-mono">
-      <div className="flex items-center justify-between gap-2">
+    <section aria-labelledby="atomic-shop-heading" className="min-w-0 rounded-[var(--radius)] border border-border/40 bg-panel p-5 font-mono">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="atomic-shop-heading" className="text-base font-bold text-foreground">
           Atomic Shop
         </h2>

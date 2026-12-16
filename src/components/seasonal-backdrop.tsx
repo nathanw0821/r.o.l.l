@@ -73,13 +73,13 @@ export default function SeasonalBackdrop() {
 
       <div
         ref={wrapRef}
-        className="fixed bottom-4 left-4 xl:left-auto xl:right-5 z-30 font-mono flex flex-col items-start xl:items-end gap-2"
+        className="fixed bottom-3 left-3 md:left-auto md:bottom-[1.4rem] md:right-[9.5rem] z-30 font-mono flex flex-col items-start md:items-end gap-2"
       >
         {menuOpen ? (
           <div
             role="dialog"
             aria-label="Season background & event flare controls"
-            className="w-72 rounded-lg border border-border/70 bg-panel/95 backdrop-blur-md p-3 shadow-2xl space-y-2.5 text-xs"
+            className="w-72 max-w-[calc(100vw-1.5rem)] rounded-lg border border-border bg-panel p-3 shadow-2xl space-y-2.5 text-xs"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-3xs uppercase tracking-wider font-bold text-accent">
@@ -166,20 +166,20 @@ export default function SeasonalBackdrop() {
           </div>
         ) : null}
 
-        <div className="inline-flex items-center rounded-full border border-border/60 bg-panel/85 backdrop-blur-md shadow-lg text-2xs text-foreground/80">
+        <div className="inline-flex items-center rounded-full border border-border bg-panel shadow-lg text-xs text-foreground">
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-label={`Change seasonal background (${bg.shortLabel})`}
-            className="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 rounded-l-full hover:text-foreground hover:bg-background/40 transition-colors cursor-pointer"
+            className="inline-flex min-h-9 items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-l-full hover:bg-background/40 transition-colors cursor-pointer"
           >
-            <ImageIcon className="h-3 w-3 text-accent shrink-0" aria-hidden="true" />
-            <span className="font-bold truncate max-w-[11rem]">
+            <ImageIcon className="h-3.5 w-3.5 text-accent shrink-0" aria-hidden="true" />
+            <span className="font-bold truncate max-w-[8.5rem] sm:max-w-[11rem]">
               {bg.shortLabel}
               {activeFlare && seasonBg === "auto" ? ` · ${activeFlare.shortLabel}` : ""}
             </span>
-            <SlidersHorizontal className="h-3 w-3 text-foreground/50 shrink-0" aria-hidden="true" />
+            <SlidersHorizontal className="h-3.5 w-3.5 text-foreground/70 shrink-0" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -188,8 +188,8 @@ export default function SeasonalBackdrop() {
               setSeasonBg("off");
             }}
             aria-label="Hide seasonal background"
-            title="Hide seasonal background (re-enable anytime in Appearance)"
-            className="inline-flex items-center justify-center px-2 py-1.5 rounded-r-full border-l border-border/50 text-foreground/60 hover:text-foreground hover:bg-background/50 transition-colors cursor-pointer"
+            title="Hide background (re-enable anytime in Appearance)"
+            className="inline-flex min-h-9 min-w-9 items-center justify-center px-2 py-1.5 rounded-r-full border-l border-border text-foreground/75 hover:text-foreground hover:bg-background/50 transition-colors cursor-pointer"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

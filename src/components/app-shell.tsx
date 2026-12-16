@@ -402,7 +402,6 @@ interface AccountLinksResponse {
 
   return (
     <div className="min-h-screen bg-background text-foreground pip-shell">
-      <SeasonalBackdrop />
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -705,6 +704,7 @@ interface AccountLinksResponse {
       </div>
       <MigrationNotice />
       {isSignedIn && <DeferredTermsModal userEmail={session?.user?.email} />}
+      <SeasonalBackdrop />
     </div>
   );
 }

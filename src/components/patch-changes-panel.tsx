@@ -18,7 +18,7 @@ export default function PatchChangesPanel({ limit, currentPath = "/" }: { limit?
   return (
     <section
       aria-labelledby="patch-changes-heading"
-      className="rounded-[var(--radius)] border border-border/40 bg-panel p-5 font-mono"
+      className="min-w-0 rounded-[var(--radius)] border border-border/40 bg-panel p-5 font-mono"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="patch-changes-heading" className="text-base font-bold text-foreground">
@@ -26,11 +26,11 @@ export default function PatchChangesPanel({ limit, currentPath = "/" }: { limit?
         </h2>
         <span className="text-xs text-foreground/50">Released {entry.released}. Site data checked {gameVersion.verifiedAt}.</span>
       </div>
-      <ul className="mt-3 space-y-2 text-sm text-foreground/80">
+      <ul className="mt-3 space-y-2.5 text-sm text-foreground/80">
         {changes.map((c) => (
-          <li key={c.text} className="flex gap-3">
-            <span className="w-32 shrink-0 text-foreground/50">{c.area}</span>
-            <span>
+          <li key={c.text} className="flex flex-col sm:flex-row gap-0.5 sm:gap-3 min-w-0">
+            <span className="sm:w-32 shrink-0 text-xs sm:text-sm font-bold sm:font-normal text-foreground/50">{c.area}</span>
+            <span className="min-w-0 break-words">
               <LinkifiedText text={c.text} currentPath={currentPath} />
               {c.href ? (
                 <>
