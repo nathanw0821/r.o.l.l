@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { applyFilters, expandQueryTokens, FilterState, FilterableRow, isNewMod, NEW_MODS, NEW_MOD_PATCH_FLOOR, CURRENT_GAME_PATCH } from "./filter-utils";
+import { applyFilters, expandQueryTokens, FilterState, FilterableRow, isNewMod, isUpdatedMod, NEW_MODS, UPDATED_MODS, NEW_MOD_PATCH_FLOOR, CURRENT_GAME_PATCH } from "./filter-utils";
 import { FALLBACK_LEGENDARY_EFFECTS } from "./static-fallback-catalog";
 
 describe("filter-utils acronym expansions", () => {
@@ -156,6 +156,51 @@ describe("isNewMod", () => {
     ).map((r) => r.effectName.toLowerCase());
     expect(Array.from(NEW_MODS).sort()).toEqual([...expected].sort());
     expect(expected).toContain("retaliator's");
+  });
+});
+
+describe("isUpdatedMod", () => {
+  it("flags all 15 Patch 72 (World Pets) changed mods as updated regardless of casing or whitespace", () => {
+    const updatedNames = [
+      "Bloodied",
+      "Bolstering",
+      "Stalker's",
+      "Fierce",
+      "Pyro-Technician's",
+      "HazMat",
+      "Poisoner's",
+      "Rapid",
+      "Cryologist's",
+      "Burning",
+      "Electrified",
+      "Frozen",
+      "Toxic",
+      "Icemen's",
+      "Stabilizer's",
+    ];
+    for (const name of updatedNames) {
+      expect(isUpdatedMod(name), name).toBe(true);
+    }
+    expect(isUpdatedMod("  pyro-technician's  ")).toBe(true);
+    expect(isUpdatedMod("ICEMEN'S")).toBe(true);
+  });
+
+  it("excludes NEW mods and untouched legacy mods", () => {
+    expect(isUpdatedMod("Retaliator's")).toBe(false);
+    expect(isUpdatedMod("Sawbones")).toBe(false);
+    expect(isUpdatedMod("Aegis")).toBe(false);
+    expect(isUpdatedMod("Unyielding")).toBe(false);
+  });
+
+  it("UPDATED_MODS matches every catalog row whose updatedIn is inside the window (excluding NEW_MODS)", () => {
+    const expected = FALLBACK_LEGENDARY_EFFECTS.filter(
+      (r) =>
+        typeof r.updatedIn === "number" &&
+        r.updatedIn >= NEW_MOD_PATCH_FLOOR &&
+        !NEW_MODS.has(r.effectName.trim().toLowerCase())
+    ).map((r) => r.effectName.toLowerCase());
+    expect(Array.from(UPDATED_MODS).sort()).toEqual([...expected].sort());
+    expect(expected.length).toBe(15);
   });
 });
 

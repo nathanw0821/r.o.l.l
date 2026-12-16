@@ -8,7 +8,7 @@ import { findLocalProgressEntry } from "@/lib/progress-lookup";
 import { formatEffectMathDeltas, listExtraEffectMathEntries } from "@/lib/builder/compatibility";
 import { sandboxLegendaryDescription } from "@/lib/builder/sandbox-mod-description";
 import { isGhoulDiscouragedLegendarySlug } from "@/lib/builder/ghoul-legendary-rules";
-import { isNewMod } from "@/lib/filter-utils";
+import { isNewMod, isUpdatedMod } from "@/lib/filter-utils";
 import { cn } from "@/lib/utils";
 import { trackerSearchHref } from "@/lib/links/cross-links";
 
@@ -163,6 +163,11 @@ const ModPickerOption = React.memo(function ModPickerOption({
             {isNewMod(mod.name) && (
               <span className="rounded border border-accent/40 bg-accent/30 px-1.5 py-0.5 text-[0.78rem] uppercase tracking-wider text-accent font-black animate-pulse">
                 New
+              </span>
+            )}
+            {!isNewMod(mod.name) && isUpdatedMod(mod.name) && (
+              <span className="mod-badge-updated rounded border px-1.5 py-0.5 text-[0.78rem] uppercase tracking-wider font-black">
+                Updated
               </span>
             )}
             {isRecommended && (

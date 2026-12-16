@@ -2525,6 +2525,17 @@ html[data-theme="light"][data-season="reclamation-day"] .pip-shell::after {
   opacity: 0.52;
 }
 
+.mod-badge-updated {
+  color: #7dd3fc;
+  background: color-mix(in srgb, #0284c7 22%, var(--color-panel));
+  border-color: color-mix(in srgb, #38bdf8 55%, transparent);
+}
+html[data-theme="light"] .mod-badge-updated {
+  color: #075985;
+  background: color-mix(in srgb, #0284c7 14%, var(--color-panel));
+  border-color: color-mix(in srgb, #0284c7 45%, transparent);
+}
+
 /* ---------------------------------------------------------------------------
  * Guides list (/wiki): search-first header, filter rail, result rows.
  * One accent (amber), no gradients or glow; Share Tech Mono for data, system

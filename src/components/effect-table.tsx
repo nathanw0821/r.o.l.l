@@ -12,7 +12,7 @@ import { useFilters } from "@/components/filter-context";
 import { useProgressHistory } from "@/components/progress-history-provider";
 import { useLocalProgress } from "@/components/use-local-progress";
 import { useThemeSettings } from "@/components/theme-provider";
-import { applyFilters, collectOriginOptions, isNewMod, type SelectionSource } from "@/lib/filter-utils";
+import { applyFilters, collectOriginOptions, isNewMod, isUpdatedMod, type SelectionSource } from "@/lib/filter-utils";
 import { getCraftComponentKind } from "@/lib/legendary-mod-sources";
 import { subscribeProgressChange, emitProgressChange } from "@/lib/progress-events";
 import { formatTierStarsWithLabel } from "@/lib/tier-format";
@@ -145,7 +145,7 @@ export default function EffectTable({
   // Local quick filters for the Tactical Armory toolbar
   const [selectedStarTab, setSelectedStarTab] = React.useState<"ALL" | "1 Star" | "2 Star" | "3 Star" | "4 Star">("ALL");
   const [selectedCategoryTab, setSelectedCategoryTab] = React.useState<"ALL" | "Weapon" | "Armor" | "Power Armor">("ALL");
-  const [selectedStatusTab, setSelectedStatusTab] = React.useState<"ALL" | "learned" | "seeking" | "locked" | "changed">("ALL");
+  const [selectedStatusTab, setSelectedStatusTab] = React.useState<"ALL" | "learned" | "seeking" | "locked" | "changed" | "updated">("ALL");
 
   React.useEffect(() => {
     const merged: EffectTierRow[] = rows.map((row, index) => {
@@ -220,6 +220,8 @@ export default function EffectTable({
       list = list.filter((r) => !r.unlocked && !r.isSeeking);
     } else if (selectedStatusTab === "changed") {
       list = list.filter((r) => isNewMod(r.effect.name));
+    } else if (selectedStatusTab === "updated") {
+      list = list.filter((r) => isUpdatedMod(r.effect.name));
     }
 
     return list;
@@ -500,6 +502,11 @@ export default function EffectTable({
                 New
               </span>
             )}
+            {!isNewMod(row.effect.name) && isUpdatedMod(row.effect.name) && (
+              <span className="mod-badge-updated rounded border px-1 py-0.2 text-3xs uppercase tracking-wider font-black">
+                Updated
+              </span>
+            )}
           </div>
           <Link
             href={builderModHref(row.effect.name, starFromTierLabel(row.tier?.label))}
@@ -643,6 +650,11 @@ export default function EffectTable({
               {isNewMod(row.effect.name) && (
                 <span className="rounded border border-accent/40 bg-accent/30 px-1.5 py-0.5 text-[0.78rem] uppercase tracking-wider text-accent font-black animate-pulse">
                   New
+                </span>
+              )}
+              {!isNewMod(row.effect.name) && isUpdatedMod(row.effect.name) && (
+                <span className="mod-badge-updated rounded border px-1.5 py-0.5 text-[0.78rem] uppercase tracking-wider font-black">
+                  Updated
                 </span>
               )}
             </div>
@@ -922,7 +934,7 @@ export default function EffectTable({
         {/* Status Filter Tabs */}
         <div className="flex flex-wrap items-center gap-1">
           <span className="text-dim text-3xs uppercase font-bold mr-1">Status:</span>
-          {(["ALL", "learned", "seeking", "locked", "changed"] as const).map((st) => (
+          {(["ALL", "learned", "seeking", "locked", "changed", "updated"] as const).map((st) => (
             <button
               key={st}
               onClick={() => setSelectedStatusTab(st)}
@@ -932,11 +944,13 @@ export default function EffectTable({
                     ? "bg-emerald-500 text-black border-emerald-400 font-black"
                     : st === "seeking"
                       ? "bg-amber-400 text-black border-amber-300 font-black"
-                      : "bg-slate-300 text-black border-white font-black"
+                      : st === "updated"
+                        ? "bg-sky-400 text-black border-sky-300 font-black"
+                        : "bg-slate-300 text-black border-white font-black"
                   : "bg-[#080d13] text-slate-400 border-slate-800 hover:text-white"
               }`}
             >
-              {st === "ALL" ? "All" : st === "learned" ? "Learned" : st === "seeking" ? "Wanted" : st === "locked" ? "Not learned" : "New this patch"}
+              {st === "ALL" ? "All" : st === "learned" ? "Learned" : st === "seeking" ? "Wanted" : st === "locked" ? "Not learned" : st === "changed" ? "New this patch" : "Updated"}
             </button>
           ))}
         </div>

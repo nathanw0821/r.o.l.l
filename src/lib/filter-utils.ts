@@ -426,3 +426,17 @@ export function isNewMod(name: string): boolean {
   return NEW_MODS.has(name.trim().toLowerCase());
 }
 
+/** Lower-cased effect names whose `updatedIn` is at or above NEW_MOD_PATCH_FLOOR (excluding NEW_MODS). */
+export const UPDATED_MODS: ReadonlySet<string> = new Set(
+  FALLBACK_LEGENDARY_EFFECTS.filter(
+    (row) =>
+      typeof row.updatedIn === "number" &&
+      row.updatedIn >= NEW_MOD_PATCH_FLOOR &&
+      !NEW_MODS.has(row.effectName.trim().toLowerCase())
+  ).map((row) => row.effectName.trim().toLowerCase())
+);
+
+export function isUpdatedMod(name: string): boolean {
+  return UPDATED_MODS.has(name.trim().toLowerCase());
+}
+

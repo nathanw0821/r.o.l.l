@@ -24,6 +24,8 @@ export interface StaticEffectRow {
   categoriesRel: { category: { name: string } }[];
   /** Game patch number that introduced this effect (drives the data-driven NEW badge; omitted for legacy effects). */
   introducedIn?: number;
+  /** Game patch number of the latest major gameplay/slot update (drives the data-driven UPDATED badge). */
+  updatedIn?: number;
 }
 
 export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
@@ -315,7 +317,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Weapon: Melee"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-1star-bolstering",
@@ -352,7 +355,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Power Armor"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-1star-chameleon",
@@ -1256,7 +1260,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Weapon: Melee"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-1star-suppressors",
@@ -1877,7 +1882,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Armor"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-2star-pyro-technicians",
@@ -1924,7 +1930,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Weapon: Melee"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-2star-glutton",
@@ -2045,7 +2052,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Weapon: Melee"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-2star-heavy-hitters",
@@ -2407,7 +2415,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Weapon: Melee"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-2star-powered",
@@ -2481,7 +2490,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Weapon: Melee"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-2star-riposting",
@@ -2736,7 +2746,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Weapon: Melee"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-3star-acrobats",
@@ -3061,7 +3072,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Weapon: Melee"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-3star-cavaliers",
@@ -3367,7 +3379,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Power Armor"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-3star-endurance",
@@ -3451,7 +3464,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Weapon: Melee"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-3star-ghosts",
@@ -4169,7 +4183,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Weapon: Melee"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-3star-v.a.t.s.-optimized",
@@ -4686,7 +4701,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Weapon: Melee"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-4star-limit-breaking",
@@ -5369,7 +5385,8 @@ export const FALLBACK_LEGENDARY_EFFECTS: StaticEffectRow[] = [
           "name": "Power Armor"
         }
       }
-    ]
+    ],
+    "updatedIn": 72
   },
   {
     "id": "effect-4star-tankys",
